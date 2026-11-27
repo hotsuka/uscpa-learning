@@ -32,6 +32,8 @@ const NON_TOPIC_LABELS = [
   "模試モード",
   "Module 9 Task-Based Simulation",
   "Recently Released Question",
+  // Grok Bot で出した問題の演習記録（単元をまたぐので問題セットに寄せられない）
+  "GrokBot",
 ];
 
 // 内容一致の重複を「二重登録」とみなす createdAt の近接幅（分）。
@@ -853,7 +855,12 @@ function fix() {
     if (!variantForms.has(r.from)) {
       errors.push(`subtopicRenames: 表記ゆれとして検出されていない from: "${r.from}"`);
     }
-    if (!vocab.byKey.has(normKey(r.to))) {
+    // 語彙に無い単元名（Grokbot/GrokBot など教材名のラベル）でも、記号・空白だけが違う綴り同士なら
+    // 実際に現れた綴りのどれかへ寄せてよい。集計が割れているのを1行に戻すだけで、意味は変わらない
+    const sameSplit = variants.spellingSplits.some(
+      (s) => s.forms.some(([f]) => f === r.from) && s.forms.some(([f]) => f === r.to),
+    );
+    if (!sameSplit && !vocab.byKey.has(normKey(r.to))) {
       errors.push(`subtopicRenames: to が正の語彙にありません: "${r.to}"`);
     }
     if (r.subject && !SUBJECTS.includes(r.subject)) {
