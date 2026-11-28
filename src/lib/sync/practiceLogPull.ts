@@ -132,14 +132,19 @@ export async function pullPracticeLog(): Promise<PullResult> {
   const { chunks }: { chunks: PracticeLogRemoteChunk[] } =
     await response.json();
 
-  const plan = planPracticeLogPull({ local: readLocal(), deviceId, remote: chunks });
+  const plan = planPracticeLogPull({
+    local: readLocal(),
+    deviceId,
+    remote: chunks,
+  });
   const result: PullResult = {
     added: plan.added,
     remoteChunks: chunks.length,
     unreadableChunks: plan.unreadableChunks,
     backedUp: false,
   };
-  const totalAdded = plan.added.mcq + plan.added.tbs + plan.added.mock + plan.added.flash;
+  const totalAdded =
+    plan.added.mcq + plan.added.tbs + plan.added.mock + plan.added.flash;
   if (totalAdded === 0) return result;
 
   // 書き込めずに途中で止まらないよう、足した後の容量を先に見積もる
@@ -167,19 +172,51 @@ export async function pullPracticeLog(): Promise<PullResult> {
   }
   result.backedUp = entries.length > 0;
 
-  // 関数形式で現在の状態に足すので、バックアップ中に解いた回答も失われない
-  useQuestionBankStore.setState((state) => ({
-    attempts: mergePracticeLog("mcq", state.attempts, plan.additions.mcq).items,
-  }));
-  useTBSBankStore.setState((state) => ({
-    attempts: mergePracticeLog("tbs", state.attempts, plan.additions.tbs).items,
-  }));
-  useMockExamStore.setState((state) => ({
-    results: mergePracticeLog("mock", state.results, plan.additions.mock).items,
-  }));
-  useFlashcardStore.setState((state) => ({
-    reviews: mergePracticeLog("flash", state.reviews, plan.additions.flash).items,
-  }));
+  // 足す直前の状態。ここから下は同期処理なので、この間に回答が増えることはない
+  const before = readLocal();
+  try {
+    // 関数形式で現在の状態に足すので、バックアップ中に解いた回答も失われない
+    useQuestionBankStore.setState((state) => ({
+      attempts: mergePracticeLog("mcq", state.attempts, plan.additions.mcq)
+        .items,
+    }));
+    useTBSBankStore.setState((state) => ({
+      attempts: mergePracticeLog("tbs", state.attempts, plan.additions.tbs)
+        .items,
+    }));
+    useMockExamStore.setState((state) => ({
+      results: mergePracticeLog("mock", state.results, plan.additions.mock)
+        .items,
+    }));
+    useFlashcardStore.setState((state) => ({
+      reviews: mergePracticeLog("flash", state.reviews, plan.additions.flash)
+        .items,
+    }));
+  } catch (error) {
+    if (!isQuotaExceededError(error)) throw error;
+    // 画面上だけ足された状態が残ると、以後の回答の保存も容量超過で失敗し続ける。
+    // 足す前の状態（元々保存できていた大きさ）に戻す
+    useQuestionBankStore.setState({ attempts: before.mcq });
+    useTBSBankStore.setState({ attempts: before.tbs });
+    useMockExamStore.setState({ results: before.mock });
+    useFlashcardStore.setState({ reviews: before.flash });
+    throw new Error(
+      `ブラウザの保存容量が足りないため、他の端末の回答 ${totalAdded.toLocaleString()} 件を取り込めませんでした`,
+    );
+  }
 
   return result;
+}
+
+/**
+ * localStorage の容量超過か。
+ * Safari（iPadのブラウザはすべて同じエンジン）は上限が約250万文字で、事前の見積もりをすり抜けて書き込みで超えることがある
+ */
+export function isQuotaExceededError(error: unknown): boolean {
+  if (!(error instanceof DOMException)) return false;
+  return (
+    error.name === "QuotaExceededError" ||
+    error.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
+    error.code === 22
+  );
 }

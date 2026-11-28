@@ -116,27 +116,46 @@ export async function runPracticeLogAutoSync(options: {
         added: 0,
         sent: 0,
       };
-      try {
-        if (options.pull) {
-          const pulled = await pullPracticeLog();
-          status.added =
-            pulled.added.mcq + pulled.added.tbs + pulled.added.mock;
-        }
-        const pushed = await pushPracticeLog();
-        status.sent = pushed.sent;
-        if (pushed.failed.length > 0) {
-          status.ok = false;
-          status.error = `${pushed.failed.length} ページを送れませんでした（${pushed.failed[0].error}）`;
-        }
-        syncedThisSession = true;
-      } catch (error) {
+      const errors: string[] = [];
+      const recordFailure = (label: string, error: unknown) => {
         if (error instanceof PracticeLogHttpError && error.status === 503) {
           notConfigured = true;
         }
         status.ok = false;
-        status.error = error instanceof Error ? error.message : String(error);
-        console.warn("[PracticeLog] 自動同期に失敗しました:", error);
+        errors.push(
+          `${label}${error instanceof Error ? error.message : String(error)}`,
+        );
+        console.warn(`[PracticeLog] 自動同期の${label}失敗しました:`, error);
+      };
+
+      // 取り込みに失敗しても送信は続ける。
+      // 取り込みだけが失敗し続ける端末（容量不足のiPadなど）で、その端末の回答まで送られなくなるのを防ぐ
+      if (options.pull) {
+        try {
+          const pulled = await pullPracticeLog();
+          status.added =
+            pulled.added.mcq + pulled.added.tbs + pulled.added.mock;
+        } catch (error) {
+          recordFailure("取り込みに", error);
+        }
       }
+      // 未設定（503）とわかったら送っても失敗するだけなので送らない
+      if (!notConfigured) {
+        try {
+          const pushed = await pushPracticeLog();
+          status.sent = pushed.sent;
+          if (pushed.failed.length > 0) {
+            status.ok = false;
+            errors.push(
+              `${pushed.failed.length} ページを送れませんでした（${pushed.failed[0].error}）`,
+            );
+          }
+          syncedThisSession = true;
+        } catch (error) {
+          recordFailure("送信に", error);
+        }
+      }
+      if (errors.length > 0) status.error = errors.join(" / ");
       // 送るだけのときは取り込みの時刻を進めない（起動時の取り込みを省かないため）
       if (options.pull) writeAutoSyncStatus(status);
       else {
