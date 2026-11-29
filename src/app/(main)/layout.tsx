@@ -6,6 +6,8 @@ import { SyncProvider } from "@/components/providers/SyncProvider";
 import { Loading } from "@/components/common/Loading";
 import { BackupReminderBanner } from "@/components/common/BackupReminderBanner";
 import { useHydration } from "@/hooks/useHydration";
+import { useSidebarCollapsed } from "@/hooks/useSidebarCollapsed";
+import { cn } from "@/lib/utils";
 
 export default function MainLayout({
   children,
@@ -13,6 +15,7 @@ export default function MainLayout({
   children: React.ReactNode;
 }) {
   const hydrated = useHydration();
+  const { collapsed, toggle } = useSidebarCollapsed();
 
   if (!hydrated) {
     return (
@@ -25,8 +28,13 @@ export default function MainLayout({
   return (
     <SyncProvider>
       <div className="min-h-screen bg-background">
-        <Sidebar />
-        <main className="md:ml-64 pb-20 md:pb-0">
+        <Sidebar collapsed={collapsed} onToggle={toggle} />
+        <main
+          className={cn(
+            "pb-20 md:pb-0 transition-[margin] duration-200",
+            collapsed ? "md:ml-16" : "md:ml-64",
+          )}
+        >
           <BackupReminderBanner />
           {children}
         </main>

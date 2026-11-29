@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Timer, BookOpen, FileText, BarChart3, Settings, GraduationCap, Keyboard } from "lucide-react"
+import { LayoutDashboard, Timer, BookOpen, FileText, BarChart3, Settings, GraduationCap, Keyboard, PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navItems = [
@@ -14,23 +14,49 @@ const navItems = [
   { href: "/settings", icon: Settings, label: "設定" },
 ]
 
-export function Sidebar() {
+interface SidebarProps {
+  /** 畳んでアイコンだけを表示する */
+  collapsed: boolean
+  onToggle: () => void
+}
+
+export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   const pathname = usePathname()
 
   // 教材詳細ページかどうか判定（/materials/[id] の形式）
   const isMaterialDetailPage = pathname.startsWith("/materials/") && pathname !== "/materials/"
 
+  const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose
+  const toggleLabel = collapsed ? "メニューを開く" : "メニューを畳む"
+
   return (
-    <aside className="hidden md:flex flex-col w-64 border-r bg-card h-screen fixed left-0 top-0">
-      <div className="flex items-center gap-2 p-6 border-b">
-        <GraduationCap className="h-8 w-8 text-primary" />
-        <div>
-          <h1 className="font-bold text-lg">USCPA学習管理</h1>
-          <p className="text-xs text-muted-foreground">Study Tracker</p>
-        </div>
+    <aside
+      className={cn(
+        "hidden md:flex flex-col border-r bg-card h-screen fixed left-0 top-0 transition-[width] duration-200",
+        collapsed ? "w-16" : "w-64"
+      )}
+    >
+      <div className={cn("flex items-center border-b", collapsed ? "flex-col gap-3 py-4" : "gap-2 p-6 pr-3")}>
+        <GraduationCap className="h-8 w-8 shrink-0 text-primary" />
+        {!collapsed && (
+          <div className="flex-1 min-w-0">
+            <h1 className="font-bold text-lg">USCPA学習管理</h1>
+            <p className="text-xs text-muted-foreground">Study Tracker</p>
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={onToggle}
+          title={toggleLabel}
+          aria-label={toggleLabel}
+          aria-expanded={!collapsed}
+          className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+        >
+          <ToggleIcon className="h-5 w-5" />
+        </button>
       </div>
 
-      <nav className="flex-1 p-4">
+      <nav className={cn("flex-1", collapsed ? "p-2" : "p-4")}>
         <ul className="space-y-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href
@@ -38,15 +64,18 @@ export function Sidebar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  title={collapsed ? item.label : undefined}
+                  aria-label={collapsed ? item.label : undefined}
                   className={cn(
-                    "flex items-center gap-3 px-4 py-3 rounded-lg transition-colors",
+                    "flex items-center rounded-lg py-3 transition-colors",
+                    collapsed ? "justify-center px-0" : "gap-3 px-4",
                     isActive
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   )}
                 >
-                  <item.icon className="h-5 w-5" />
-                  <span>{item.label}</span>
+                  <item.icon className="h-5 w-5 shrink-0" />
+                  {!collapsed && <span>{item.label}</span>}
                 </Link>
               </li>
             )
@@ -54,8 +83,8 @@ export function Sidebar() {
         </ul>
       </nav>
 
-      {/* 教材詳細ページのショートカット説明 */}
-      {isMaterialDetailPage && (
+      {/* 教材詳細ページのショートカット説明（畳んでいるときは出さない） */}
+      {isMaterialDetailPage && !collapsed && (
         <div className="p-4 border-t">
           <div className="flex items-center gap-2 mb-2 text-muted-foreground">
             <Keyboard className="h-4 w-4" />
@@ -94,11 +123,13 @@ export function Sidebar() {
         </div>
       )}
 
-      <div className="p-4 border-t">
-        <p className="text-xs text-muted-foreground text-center">
-          Powered by Notion API
-        </p>
-      </div>
+      {!collapsed && (
+        <div className="p-4 border-t">
+          <p className="text-xs text-muted-foreground text-center">
+            Powered by Notion API
+          </p>
+        </div>
+      )}
     </aside>
   )
 }
