@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { practiceStorage } from "@/lib/storage/practiceStorage";
 import type { TBSAttempt } from "@/types/tbs";
 
 interface TBSBankState {
@@ -55,6 +56,9 @@ export const useTBSBankStore = create<TBSBankState>()(
     }),
     {
       name: "uscpa-tbs-bank",
+      // localStorage はiPadで容量があふれたため IndexedDB に保存する（practiceStorage.ts）
+      storage: createJSONStorage(() => practiceStorage.stateStorage),
+      onRehydrateStorage: () => practiceStorage.onRehydrate("uscpa-tbs-bank"),
       version: 1,
     },
   ),

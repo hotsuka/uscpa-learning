@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { downloadCurrentStateAsJson } from "@/lib/backup/exportImport"
 import { readBackupMeta, writeBackupMeta } from "@/lib/backup/autoBackup"
 import { TARGET_KEYS } from "@/lib/backup/constants"
+import { readRawForBackup } from "@/lib/storage/practiceStorage"
 import { getJSTDateString } from "@/lib/utils"
 import { Download, X, AlertTriangle } from "lucide-react"
 
@@ -22,7 +23,7 @@ export function BackupReminderBanner() {
 
   useEffect(() => {
     // 保護対象データが無ければ表示しない
-    const hasData = TARGET_KEYS.some((key) => localStorage.getItem(key) !== null)
+    const hasData = TARGET_KEYS.some((key) => readRawForBackup(key) !== null)
     if (!hasData) return
 
     const meta = readBackupMeta()

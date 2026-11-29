@@ -1,11 +1,12 @@
 import { BACKUP_KEYS, type BackupKey } from "./constants"
 import { writeBackupMeta } from "./autoBackup"
+import { readRawForBackup, writeRawForRestore } from "@/lib/storage/practiceStorage"
 
 export interface ExportPayload {
   schema: "uscpa-backup"
   schemaVersion: 1
   exportedAt: string
-  data: Partial<Record<BackupKey, string>> // 各キーの localStorage 生文字列
+  data: Partial<Record<BackupKey, string>> // 各キーの保存値の生文字列（localStorage 時代と同じ形式）
 }
 
 const isBrowser = (): boolean => typeof window !== "undefined" && typeof localStorage !== "undefined"
@@ -16,14 +17,15 @@ const formatFilenameTimestamp = (d: Date): string => {
 }
 
 /**
- * 現在の localStorage のうちバックアップ対象（BACKUP_KEYS）の生文字列を JSON 化してダウンロードする。
+ * バックアップ対象（BACKUP_KEYS）の保存値の生文字列を JSON 化してダウンロードする。
+ * 問題演習系の4ストアは IndexedDB にあり、控えてある値を同期的に読む（Safari はダウンロードを操作の直後にしか許さないため）。
  * 問題演習の履歴に加え、学習記録・ノート・ページメモも含める。
  */
 export function downloadCurrentStateAsJson(): void {
   if (!isBrowser()) return
   const data: Partial<Record<BackupKey, string>> = {}
   for (const key of BACKUP_KEYS) {
-    const raw = localStorage.getItem(key)
+    const raw = readRawForBackup(key)
     if (raw !== null) data[key] = raw
   }
   const payload: ExportPayload = {
@@ -55,7 +57,7 @@ const isExportPayload = (obj: unknown): obj is ExportPayload => {
 }
 
 /**
- * JSON ファイルから localStorage を復元する。ファイルに含まれているデータだけを上書きする
+ * JSON ファイルから保存値を復元する（問題演習系の4ストアは IndexedDB、他は localStorage）。ファイルに含まれているデータだけを上書きする
  * （学習記録などを含まない古い書き出しファイルでは、それらは今のまま残る）。
  * 呼び出し側で `window.location.reload()` を行うこと。
  */
@@ -73,7 +75,7 @@ export async function importFromJsonFile(
     for (const key of BACKUP_KEYS) {
       const raw = parsed.data[key]
       if (typeof raw === "string") {
-        localStorage.setItem(key, raw)
+        await writeRawForRestore(key, raw)
         imported.push(key)
       }
     }

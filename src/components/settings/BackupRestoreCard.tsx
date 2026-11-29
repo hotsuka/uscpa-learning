@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef, useCallback } from "react"
+import { practiceStorage } from "@/lib/storage/practiceStorage"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -59,6 +60,7 @@ const labelOfSnapshotType = (item: IndexedDbBackupItem): string => {
   if (item.type === "manual") return "手動"
   if (item.type === "pre-migrate") return item.label ? `移行前(${item.label})` : "移行前"
   if (item.type === "pre-import") return "Notion取り込み前"
+  if (item.type === "pre-idb-move") return "保存先の移行前"
   return "自動"
 }
 
@@ -187,17 +189,23 @@ export function BackupRestoreCard() {
     window.location.reload()
   }
 
+  // 途中まで書き込んでいると回答履歴の保存が止まっているので、ページごと読み直す（止めたままだと新しい回答が残らない）
+  const reloadAfterFailure = (): void => {
+    if (practiceStorage.writesSuspended()) window.location.reload()
+    else reload()
+  }
+
   const handleConfirm = async (): Promise<void> => {
     if (!pendingAction) return
     try {
       if (pendingAction.type === "restore" && pendingAction.backupKey) {
         if (!(await takeSnapshotBeforeRestore())) return
-        const restored = restoreBackup(pendingAction.backupKey)
+        const restored = await restoreBackup(pendingAction.backupKey)
         if (restored) {
           finishRestore([pendingAction.title.replace(/を復元しますか？$/, "")])
         } else {
           alert("復元に失敗しました")
-          reload()
+          reloadAfterFailure()
         }
       } else if (pendingAction.type === "delete" && pendingAction.backupKey) {
         deleteBackup(pendingAction.backupKey)
@@ -209,7 +217,7 @@ export function BackupRestoreCard() {
           finishRestore(result.importedKeys.map(labelOfOriginalKey))
         } else {
           alert(`インポートに失敗しました: ${result.error ?? "不明なエラー"}`)
-          reload()
+          reloadAfterFailure()
         }
       } else if (pendingAction.type === "restore-auto" && pendingAction.backupKey) {
         if (!(await takeSnapshotBeforeRestore())) return
@@ -218,7 +226,7 @@ export function BackupRestoreCard() {
           finishRestore([pendingAction.title.replace(/をバックアップから復元しますか？$/, "")])
         } else {
           alert(`復元に失敗しました: ${result.error ?? "不明なエラー"}`)
-          reload()
+          reloadAfterFailure()
         }
       } else if (pendingAction.type === "delete-auto" && pendingAction.backupKey) {
         await deleteIndexedDbBackup(pendingAction.backupKey)
@@ -227,7 +235,7 @@ export function BackupRestoreCard() {
     } catch (error) {
       // ここで握りつぶすと「押したのに何も起きない」になる。必ず理由を表示する
       alert(`処理に失敗しました: ${error instanceof Error ? error.message : "不明なエラー"}`)
-      reload()
+      reloadAfterFailure()
     } finally {
       setPendingAction(null)
     }

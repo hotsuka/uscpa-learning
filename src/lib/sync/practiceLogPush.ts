@@ -3,6 +3,7 @@ import { useTBSBankStore } from "@/stores/tbsBankStore";
 import { useMockExamStore } from "@/stores/mockExamStore";
 import { useFlashcardStore } from "@/stores/flashcardStore";
 import { getDeviceId } from "@/lib/utils";
+import { assertPracticeStoresHydrated } from "@/lib/storage/practiceStoresHydration";
 import type {
   PracticeLogChunkInput,
   PracticeLogRemoteChunk,
@@ -219,6 +220,7 @@ export async function pushPracticeLog(options?: {
   force?: boolean;
   onProgress?: (progress: PushProgress) => void;
 }): Promise<PushResult> {
+  assertPracticeStoresHydrated();
   const deviceId = getDeviceId();
   const pushedHashes = readPushedHashes();
   const plan = planPracticeLogPush({

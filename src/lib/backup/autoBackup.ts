@@ -7,6 +7,7 @@
  */
 
 import { openDB, BACKUP_STORE_NAME } from "@/lib/indexeddb";
+import { readRawForBackup, writeRawForRestore } from "@/lib/storage/practiceStorage";
 import {
   BACKUP_KEYS,
   RECORD_ARRAY_PATH,
@@ -145,12 +146,12 @@ export async function saveSnapshots(
   await pruneOldSnapshots(db);
 }
 
-// バックアップ対象のうち、localStorageに値があるものを集める
+// バックアップ対象のうち、値があるものを集める（問題演習系の4ストアは IndexedDB から控えた値）
 export function collectBackupEntries(): SnapshotEntry[] {
   if (!isBrowser()) return [];
   const entries: SnapshotEntry[] = [];
   for (const key of BACKUP_KEYS) {
-    const raw = localStorage.getItem(key);
+    const raw = readRawForBackup(key);
     if (raw !== null) entries.push({ originalKey: key, data: raw });
   }
   return entries;
@@ -233,7 +234,7 @@ export async function restoreFromIndexedDbBackup(
       },
     );
     if (!backup) return { ok: false, error: "バックアップが見つかりません" };
-    localStorage.setItem(backup.originalKey, backup.data);
+    await writeRawForRestore(backup.originalKey, backup.data);
     return { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "復元エラー" };

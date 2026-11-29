@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { practiceStorage } from "@/lib/storage/practiceStorage";
 import type { QuestionAttempt } from "@/types/questions";
 import { farQuestionSets } from "@/data/questions/far";
 import { backupBeforeMigrate } from "@/lib/backup/utils";
@@ -157,6 +158,9 @@ export const useQuestionBankStore = create<QuestionBankState>()(
     }),
     {
       name: "uscpa-question-bank",
+      // localStorage はiPadで容量があふれたため IndexedDB に保存する（practiceStorage.ts）
+      storage: createJSONStorage(() => practiceStorage.stateStorage),
+      onRehydrateStorage: () => practiceStorage.onRehydrate("uscpa-question-bank"),
       version: 14,
       migrate: (persisted, version) => {
         // 破壊的処理の前に現在の localStorage 値を退避する
