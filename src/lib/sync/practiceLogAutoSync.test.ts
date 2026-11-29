@@ -64,6 +64,24 @@ describe("withPracticeLogLock", () => {
   })
 })
 
+// 4ストアの読み込み（jsdom には IndexedDB が無いので localStorage から）が終わるのを待つ
+const hydrateStores = async () => {
+  const stores = await Promise.all([
+    import("@/stores/questionBankStore").then((m) => m.useQuestionBankStore),
+    import("@/stores/tbsBankStore").then((m) => m.useTBSBankStore),
+    import("@/stores/mockExamStore").then((m) => m.useMockExamStore),
+    import("@/stores/flashcardStore").then((m) => m.useFlashcardStore),
+  ])
+  await Promise.all(stores.map((store) => store.persist.rehydrate()))
+}
+
+const remoteMcqChunk = async (item: { questionId: string; topic: string; selectedAnswer: string; isCorrect: boolean; attemptedAt: string }) => {
+  const { buildChunks, serializeChunk } = await import("./practiceLog")
+  const [chunk] = buildChunks("mcq", [item], "other-device")
+  const { segments, hash } = serializeChunk(chunk)
+  return { pageId: "p1", key: chunk.key, deviceId: "other-device", kind: "mcq", date: chunk.date, seq: chunk.seq, count: 1, hash, schemaVersion: 1, segments, lastEditedTime: "" }
+}
+
 describe("runPracticeLogAutoSync", () => {
   const fetchMock = vi.fn()
 
@@ -73,9 +91,13 @@ describe("runPracticeLogAutoSync", () => {
     fetchMock.mockReset()
     vi.stubGlobal("fetch", fetchMock)
   })
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
 
   it("一度も同期できていないうちは、回答後の送信をしない", async () => {
+    await hydrateStores()
     const { runPracticeLogAutoSync } = await import("./practiceLogAutoSync")
 
     expect(await runPracticeLogAutoSync({ pull: false })).toBeNull()
@@ -83,6 +105,7 @@ describe("runPracticeLogAutoSync", () => {
   })
 
   it("Notion側が未設定なら失敗を記録し、以後は試さない", async () => {
+    await hydrateStores()
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ error: "Practice log is not configured" }), { status: 503 }))
     const { runPracticeLogAutoSync, readAutoSyncStatus } = await import("./practiceLogAutoSync")
 
@@ -96,6 +119,7 @@ describe("runPracticeLogAutoSync", () => {
   })
 
   it("取り込むものも送るものも無ければ、Notionを読むだけで終わる", async () => {
+    await hydrateStores()
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ chunks: [] }), { status: 200 }))
     const { runPracticeLogAutoSync } = await import("./practiceLogAutoSync")
 
@@ -105,6 +129,7 @@ describe("runPracticeLogAutoSync", () => {
   })
 
   it("取り込みに失敗しても、この端末の回答は送る", async () => {
+    await hydrateStores()
     const { useQuestionBankStore } = await import("@/stores/questionBankStore")
     useQuestionBankStore.setState({
       attempts: [{ questionId: "q1", topic: "t", selectedAnswer: "A", isCorrect: true, attemptedAt: "2026-11-29T01:00:00.000Z" }],
@@ -120,12 +145,29 @@ describe("runPracticeLogAutoSync", () => {
 
     const status = await runPracticeLogAutoSync({ pull: true })
     expect(status).toMatchObject({ ok: false, sent: 1 })
-    expect(status?.error).toContain("取り込みに")
+    expect(status?.error).toContain("取り込みに失敗: ")
     expect(fetchMock.mock.calls.some(([, init]) => (init as RequestInit | undefined)?.method === "POST")).toBe(true)
+  })
+
+  it("回答履歴の読み込みに失敗したストアがあれば同期せず、壊れた保存値も上書きしない", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    localStorage.setItem("uscpa-question-bank", "{壊れたJSON")
+    await hydrateStores().catch(() => {})
+    const { useQuestionBankStore } = await import("@/stores/questionBankStore")
+    useQuestionBankStore.setState({
+      attempts: [{ questionId: "q1", topic: "t", selectedAnswer: "A", isCorrect: true, attemptedAt: "2026-11-29T01:00:00.000Z" }],
+    })
+    const { runPracticeLogAutoSync } = await import("./practiceLogAutoSync")
+
+    const status = await runPracticeLogAutoSync({ pull: true })
+    expect(status?.ok).toBe(false)
+    expect(status?.error).toContain("読み込みに失敗")
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(localStorage.getItem("uscpa-question-bank")).toBe("{壊れたJSON")
   })
 })
 
-describe("pullPracticeLog の容量超過", () => {
+describe("pullPracticeLog の保存", () => {
   const fetchMock = vi.fn()
 
   beforeEach(() => {
@@ -139,30 +181,20 @@ describe("pullPracticeLog の容量超過", () => {
     vi.restoreAllMocks()
   })
 
-  it("書き込みで容量を超えたら、足す前の状態に戻して日本語のエラーを出す", async () => {
-    const { buildChunks, serializeChunk } = await import("./practiceLog")
+  it("取り込んだ回答を、元の回答と一緒に保存先へ書く", async () => {
     const remoteItem = { questionId: "q2", topic: "t", selectedAnswer: "B", isCorrect: false, attemptedAt: "2026-11-28T01:00:00.000Z" }
-    const [chunk] = buildChunks("mcq", [remoteItem], "other-device")
-    const { segments, hash } = serializeChunk(chunk)
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({
-      chunks: [{ pageId: "p1", key: chunk.key, deviceId: "other-device", kind: "mcq", date: chunk.date, seq: chunk.seq, count: 1, hash, schemaVersion: 1, segments, lastEditedTime: "" }],
-    }), { status: 200 }))
-
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ chunks: [await remoteMcqChunk(remoteItem)] }), { status: 200 }))
+    const own = { questionId: "q1", topic: "t", selectedAnswer: "A", isCorrect: true, attemptedAt: "2026-11-29T01:00:00.000Z" }
+    localStorage.setItem("uscpa-question-bank", JSON.stringify({ state: { attempts: [own] }, version: 14 }))
+    await hydrateStores()
     const autoBackup = await import("@/lib/backup/autoBackup")
     vi.spyOn(autoBackup, "saveSnapshots").mockResolvedValue()
-    const { useQuestionBankStore } = await import("@/stores/questionBankStore")
-    const own = { questionId: "q1", topic: "t", selectedAnswer: "A", isCorrect: true, attemptedAt: "2026-11-29T01:00:00.000Z" }
-    useQuestionBankStore.setState({ attempts: [own] })
-
-    // 足した後の大きさだけ保存できない（Safariで上限に当たった状態）
-    const realSetItem = Storage.prototype.setItem
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (this: Storage, key: string, value: string) {
-      if (key === "uscpa-question-bank" && value.includes("q2")) throw new DOMException("The quota has been exceeded.", "QuotaExceededError")
-      realSetItem.call(this, key, value)
-    })
 
     const { pullPracticeLog } = await import("./practiceLogPull")
-    await expect(pullPracticeLog()).rejects.toThrow("保存容量が足りない")
-    expect(useQuestionBankStore.getState().attempts).toEqual([own])
+    const result = await pullPracticeLog()
+
+    expect(result.added.mcq).toBe(1)
+    const saved = JSON.parse(localStorage.getItem("uscpa-question-bank") ?? "{}") as { state: { attempts: { questionId: string }[] } }
+    expect(saved.state.attempts.map((a) => a.questionId).sort()).toEqual(["q1", "q2"])
   })
 })

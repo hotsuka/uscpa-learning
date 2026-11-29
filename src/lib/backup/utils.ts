@@ -7,6 +7,11 @@ import {
   type TargetKey,
 } from "./constants";
 import { collectBackupEntries, saveSnapshots } from "./autoBackup";
+import {
+  isPracticeKey,
+  practiceStorage,
+  writeRawForRestore,
+} from "@/lib/storage/practiceStorage";
 
 export interface BackupItem {
   originalKey: TargetKey;
@@ -41,7 +46,8 @@ const byteSizeOf = (s: string | null): number => (s ? s.length : 0);
 
 /**
  * migrate 関数の冒頭で呼ぶ。
- * 現在の localStorage の生の文字列を、移行前バックアップとしてIndexedDBに退避する。
+ * 現在の保存値の生の文字列を、移行前バックアップとしてIndexedDBに退避する。
+ * 問題演習系の4ストアは IndexedDB に保存しているので、読み込み時に控えた値（peekRaw）を使う。
  * localStorageに退避すると容量上限（約5MB）を圧迫し、本体データの保存が失敗するため使わない。
  * 値はここで同期的に読み取るので、書き込み完了前にmigrateが進んでも移行前の内容が残る。
  * 失敗しても migrate を止めないように握る。
@@ -49,7 +55,9 @@ const byteSizeOf = (s: string | null): number => (s ? s.length : 0);
 export function backupBeforeMigrate(key: string, fromVersion: number): void {
   if (!isBrowser()) return;
   try {
-    const current = localStorage.getItem(key);
+    const current = isPracticeKey(key)
+      ? practiceStorage.peekRaw(key)
+      : localStorage.getItem(key);
     if (!current) return;
     saveSnapshots("pre-migrate", [{ originalKey: key, data: current }], `v${fromVersion}`).catch(
       (error) => console.error("[Backup] 移行前バックアップの保存に失敗:", key, error),
@@ -125,7 +133,9 @@ export function listBackups(): BackupItem[] {
  * 呼び出し側で `window.location.reload()` を行うこと。
  * 戻り値: 復元成功時の元キー、失敗時は null
  */
-export function restoreBackup(backupKey: string): TargetKey | null {
+export async function restoreBackup(
+  backupKey: string,
+): Promise<TargetKey | null> {
   if (!isBrowser()) return null;
   const originalKey = TARGET_KEYS.find(
     (k) =>
@@ -136,7 +146,7 @@ export function restoreBackup(backupKey: string): TargetKey | null {
   try {
     const raw = localStorage.getItem(backupKey);
     if (raw === null) return null;
-    localStorage.setItem(originalKey, raw);
+    await writeRawForRestore(originalKey, raw);
     return originalKey;
   } catch {
     return null;

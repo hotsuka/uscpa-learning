@@ -24,6 +24,7 @@ import {
   type AutoSyncStatus,
 } from "@/lib/sync/practiceLogAutoSync";
 import type { PracticeLogKind } from "@/lib/sync/practiceLog";
+import { practiceStorage } from "@/lib/storage/practiceStorage";
 
 const KIND_LABEL: Record<PracticeLogKind, string> = {
   mcq: "四択MC",
@@ -48,10 +49,21 @@ export function PracticeLogSyncCard() {
   );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [autoStatus, setAutoStatus] = useState<AutoSyncStatus | null>(null);
+  // 回答履歴（IndexedDB）の読み込み・保存の失敗。黙って失われないよう画面に出す
+  const [storageProblem, setStorageProblem] = useState<string | null>(null);
 
   // localStorage を読むのでマウント後に表示する（サーバー描画と食い違わないように）
   useEffect(() => {
     setAutoStatus(readAutoSyncStatus());
+    const failed = practiceStorage.failedKeys();
+    const writeError = practiceStorage.lastWriteError();
+    if (failed.length > 0) {
+      setStorageProblem(
+        `回答履歴の読み込みに失敗したため、保存を止めています（${failed.join(", ")}）`,
+      );
+    } else if (writeError) {
+      setStorageProblem(`回答履歴を保存できませんでした: ${writeError}`);
+    }
   }, []);
 
   const handlePush = async (force: boolean) => {
@@ -145,6 +157,10 @@ export function PracticeLogSyncCard() {
             すべて送り直す
           </Button>
         </div>
+
+        {storageProblem && (
+          <p className="text-sm text-destructive">{storageProblem}</p>
+        )}
 
         {autoStatus && (
           <p

@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { practiceStorage } from "@/lib/storage/practiceStorage";
 import type { MockExamArea, MockExamSubject } from "@/lib/mockExam";
 
 export interface MockExamAnswer {
@@ -65,6 +66,9 @@ export const useMockExamStore = create<MockExamState>()(
     }),
     {
       name: "uscpa-mock-exams",
+      // localStorage はiPadで容量があふれたため IndexedDB に保存する（practiceStorage.ts）
+      storage: createJSONStorage(() => practiceStorage.stateStorage),
+      onRehydrateStorage: () => practiceStorage.onRehydrate("uscpa-mock-exams"),
       version: 1,
     },
   ),

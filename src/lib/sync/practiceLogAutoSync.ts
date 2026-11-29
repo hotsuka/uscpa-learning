@@ -123,9 +123,9 @@ export async function runPracticeLogAutoSync(options: {
         }
         status.ok = false;
         errors.push(
-          `${label}${error instanceof Error ? error.message : String(error)}`,
+          `${label}に失敗: ${error instanceof Error ? error.message : String(error)}`,
         );
-        console.warn(`[PracticeLog] 自動同期の${label}失敗しました:`, error);
+        console.warn(`[PracticeLog] 自動同期の${label}に失敗しました:`, error);
       };
 
       // 取り込みに失敗しても送信は続ける。
@@ -136,7 +136,7 @@ export async function runPracticeLogAutoSync(options: {
           status.added =
             pulled.added.mcq + pulled.added.tbs + pulled.added.mock;
         } catch (error) {
-          recordFailure("取り込みに", error);
+          recordFailure("取り込み", error);
         }
       }
       // 未設定（503）とわかったら送っても失敗するだけなので送らない
@@ -152,7 +152,7 @@ export async function runPracticeLogAutoSync(options: {
           }
           syncedThisSession = true;
         } catch (error) {
-          recordFailure("送信に", error);
+          recordFailure("送信", error);
         }
       }
       if (errors.length > 0) status.error = errors.join(" / ");
