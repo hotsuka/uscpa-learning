@@ -11,9 +11,16 @@ import {
   barOwnAreaIIIIIQuestionSets,
   barQuestionSets,
 } from "@/data/questions/bar";
-import { regQuestionSets } from "@/data/questions/reg";
+import {
+  regFreshMockQuestionSets,
+  regQuestionSets,
+} from "@/data/questions/reg";
 import { allTBSQuestions, getTBSMockSetsBySubject } from "@/data/tbs";
-import { MOCK_EXAM_AREA_QUOTA, MOCK_EXAM_MINUTES } from "@/lib/mockExam";
+import {
+  getMockExamMinutes,
+  MOCK_EXAM_AREA_QUOTA,
+  MOCK_EXAM_MINUTES,
+} from "@/lib/mockExam";
 import type { FARQuestion } from "@/types/questions";
 import {
   BAR_EXAM_TOTAL_MINUTES,
@@ -37,6 +44,7 @@ export function allMcqQuestions(): FARQuestion[] {
     ...barOwnAreaIIIIIQuestionSets,
     ...barFreshMockQuestionSets.map(({ set }) => set),
     ...regQuestionSets,
+    ...regFreshMockQuestionSets.map(({ set }) => set),
   ];
   const seen = new Set<string>();
   return sets
@@ -58,6 +66,20 @@ export function barFreshMockPool(): McqMockPool {
   };
 }
 
+/** REG初見模試（4択）の出題元 */
+export function regFreshMockPool(): McqMockPool {
+  const pools: Record<string, FARQuestion[]> = {};
+  for (const { set, area } of regFreshMockQuestionSets) {
+    pools[area] = [...(pools[area] ?? []), ...set.questions];
+  }
+  return {
+    id: "reg-fresh-mock",
+    quota: MOCK_EXAM_AREA_QUOTA.REG,
+    pools,
+    limitMinutes: getMockExamMinutes("REG"),
+  };
+}
+
 export function collectIssues(): LintIssue[] {
   const issues: LintIssue[] = [];
   for (const q of allMcqQuestions())
@@ -70,6 +92,12 @@ export function collectIssues(): LintIssue[] {
   const tbsLimit = BAR_EXAM_TOTAL_MINUTES - MOCK_EXAM_MINUTES;
   for (const set of getTBSMockSetsBySubject("BAR")) {
     issues.push(...lintTbsMockTime(set.id, set.questions, tbsLimit));
+  }
+  // REGも本番4時間から4択の時間を引いた残りがTBSの持ち時間（試験時間は全科目4時間）
+  issues.push(...lintMcqMockTime(regFreshMockPool()));
+  const regTbsLimit = BAR_EXAM_TOTAL_MINUTES - getMockExamMinutes("REG");
+  for (const set of getTBSMockSetsBySubject("REG")) {
+    issues.push(...lintTbsMockTime(set.id, set.questions, regTbsLimit));
   }
   return issues;
 }

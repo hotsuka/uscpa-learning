@@ -1,14 +1,16 @@
 import type { TBSQuestion } from "@/types/tbs";
 import { farTBSQuestions } from "./far";
 import { barMockTBSSets, barTBSQuestions, type TBSMockSet } from "./bar";
+import { regMockTBSSets, regTBSQuestions } from "./reg";
 
 /** TBSを持つ科目。問題が用意できた科目だけを並べる */
-export const TBS_SUBJECTS = ["FAR", "BAR"] as const;
+export const TBS_SUBJECTS = ["FAR", "BAR", "REG"] as const;
 export type TBSSubject = (typeof TBS_SUBJECTS)[number];
 
 const questionsBySubject: Record<TBSSubject, TBSQuestion[]> = {
   FAR: farTBSQuestions,
   BAR: barTBSQuestions,
+  REG: regTBSQuestions,
 };
 
 export const getTBSQuestionsBySubject = (subject: TBSSubject): TBSQuestion[] =>
@@ -18,6 +20,7 @@ export const getTBSQuestionsBySubject = (subject: TBSSubject): TBSQuestion[] =>
 const mockSetsBySubject: Record<TBSSubject, TBSMockSet[]> = {
   FAR: [],
   BAR: barMockTBSSets,
+  REG: regMockTBSSets,
 };
 
 export const getTBSMockSetsBySubject = (subject: TBSSubject): TBSMockSet[] =>
@@ -28,6 +31,8 @@ export const allTBSQuestions: TBSQuestion[] = [
   ...farTBSQuestions,
   ...barTBSQuestions,
   ...barMockTBSSets.flatMap((set) => set.questions),
+  ...regTBSQuestions,
+  ...regMockTBSSets.flatMap((set) => set.questions),
 ];
 
 export const findTBSQuestionById = (id: string): TBSQuestion | undefined =>

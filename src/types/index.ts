@@ -77,6 +77,11 @@ export const SUBJECT_SUBTOPICS: Record<Subject, string[]> = {
     "Business Structure",
     "Agency",
     "Federal Laws & Regulations",
+    "New Drill: Ethics & Tax Procedures",
+    "New Drill: Business Law",
+    "New Drill: Property Transactions",
+    "New Drill: Individual Taxation",
+    "New Drill: Entity Taxation",
   ],
   BAR: [
     "Data Analytics",

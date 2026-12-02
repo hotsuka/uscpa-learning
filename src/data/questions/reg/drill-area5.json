@@ -1,0 +1,372 @@
+{
+  "id": "reg-drill-area5",
+  "name": "New Drill: Entity Taxation",
+  "topic": "New Drill: Entity Taxation",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "reg-drill5-001",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Direction of temporary differences",
+      "stem": "Which of the following increases taxable income relative to book income on a C corporation's current-year Schedule M-3 and is expected to reverse in a later year?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "A litigation loss accrued for books on a tort claim that has not been paid"
+        },
+        {
+          "label": "B",
+          "text": "A fine paid to a city for violating a safety ordinance"
+        },
+        {
+          "label": "C",
+          "text": "Installment sale gain recognized for books but reported for tax as payments are received"
+        },
+        {
+          "label": "D",
+          "text": "Amortization of acquired customer lists that is greater for tax than for books"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A tort liability is deductible only as payment is made, so the accrual is added back now and deducted later: an increase that reverses. A fine increases taxable income but is permanent. Installment gain and faster tax amortization are temporary, but in the current year each makes taxable income lower than book income.",
+      "explanationJa": "不法行為の賠償債務は支払時に初めて経済的履行があったとされるので、当期は加算し、支払年に減算する（逆転する加算）。罰金は加算だが永久差異。割賦販売益と税務上早い償却は一時差異だが、当期の課税所得を帳簿利益より小さくする方向である。",
+      "references": ["IRC §461(h)(2)(C)", "IRC §453", "IRC §162(f)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-002",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Life insurance proceeds - supporting documents",
+      "stem": "Marsten Corp. collected $300,000 on the death of an insured executive. All employer-owned life insurance notice and consent requirements were met. The books recorded a $220,000 gain after removing the policy's $80,000 cash surrender value, and insurance expense of $9,000 for the policy's final premiums. What net adjustment to book income is needed to compute taxable income?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$220,000 decrease"
+        },
+        {
+          "label": "B",
+          "text": "$229,000 decrease"
+        },
+        {
+          "label": "C",
+          "text": "$211,000 decrease"
+        },
+        {
+          "label": "D",
+          "text": "$291,000 decrease"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The proceeds are excluded under §101(a), so the $220,000 gain in book income is removed. The premiums are not deductible because Marsten is the beneficiary, so $9,000 is added back. Net: −$220,000 + $9,000 = −$211,000. The $220,000 figure ignores the premiums, $229,000 subtracts the premiums instead of adding them, and $291,000 removes the full $300,000 of proceeds although only $220,000 was in book income.",
+      "explanationJa": "死亡保険金は§101(a)で非課税なので、帳簿利益に入っている$220,000を減算する。会社が受取人の保険料$9,000は控除できないので加算する。合計−$220,000＋$9,000＝−$211,000。$220,000は保険料を無視、$229,000は保険料の符号が逆、$291,000は帳簿に入っているのが$220,000だけなのに保険金全額$300,000を減算した値。",
+      "references": ["IRC §101(a)", "IRC §101(j)", "IRC §264(a)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-003",
+      "topic": "C Corporations",
+      "subtopic": "DRD - NOL exception",
+      "stem": "Umbra Corp., a C corporation, had a 2025 loss from operations of $130,000 before considering $200,000 of dividends from a 30%-owned, unaffiliated domestic corporation. Holding-period requirements are met and there are no carryovers. What net operating loss does Umbra report for 2025?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$0"
+        },
+        {
+          "label": "B",
+          "text": "$30,000"
+        },
+        {
+          "label": "C",
+          "text": "$130,000"
+        },
+        {
+          "label": "D",
+          "text": "$60,000"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Taxable income before the DRD is $200,000 − $130,000 = $70,000. The DRD for 20%-or-more ownership is 65% × $200,000 = $130,000. Because deducting it in full produces a loss, the 65%-of-taxable-income limit does not apply. NOL: $70,000 − $130,000 = −$60,000. A zero NOL comes from wrongly capping the DRD at taxable income. The $30,000 figure uses the 50% DRD, and $130,000 is the loss from operations (also the DRD) without combining it with the dividends.",
+      "explanationJa": "DRD前課税所得は$200,000−$130,000＝$70,000。20%以上保有なのでDRDは$200,000×65%＝$130,000。全額控除すると損失になるため課税所得の65%の限度は適用されず、NOLは$70,000−$130,000＝−$60,000。$0はDRDを課税所得で打ち切った誤り、$30,000は50%のDRDを使った値、$130,000は配当を考慮しない営業損失の額。",
+      "references": ["IRC §243(c)", "IRC §246(b)(2)", "IRC §172(d)(5)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-004",
+      "topic": "C Corporations",
+      "subtopic": "Charitable contribution floor base",
+      "stem": "For 2026, Belhaven Corp., a C corporation, has taxable income of $600,000 before any charitable deduction and before a $100,000 dividends-received deduction. It contributed $45,000 cash to public charities during 2026 and has no NOL or other carryovers. What charitable deduction is allowed for 2026?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$40,000"
+        },
+        {
+          "label": "B",
+          "text": "$45,000"
+        },
+        {
+          "label": "C",
+          "text": "$60,000"
+        },
+        {
+          "label": "D",
+          "text": "$39,000"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "For tax years beginning after 2025, a corporation deducts contributions only to the extent they exceed 1% of taxable income, subject to the 10% ceiling. Taxable income for this purpose is computed before the charitable deduction and the dividends-received deduction: $600,000. The floor is 1% × $600,000 = $6,000, and the $45,000 contributed is below the 10% amount of $60,000. Deduction = $45,000 − $6,000 = $39,000. The $40,000 figure applies 1% to $500,000, after the dividends-received deduction. The $45,000 figure ignores the floor. The $60,000 figure is the 10% ceiling, which exceeds the amount contributed.",
+      "explanationJa": "2026年以後に開始する課税年度では、法人の寄附金は課税所得の1%を超える部分だけが、10%の上限の範囲で控除できる。この計算の課税所得は、寄附金控除と受取配当控除（DRD）を差し引く前の $600,000。1%の下限は $600,000×1%＝$6,000 で、寄附額 $45,000 は10%の $60,000 に届かない。控除額は $45,000−$6,000＝$39,000。$40,000 はDRD控除後の $500,000 に1%を掛けた誤り。$45,000 は下限を無視した誤り。$60,000 は10%の上限額そのもので、実際の寄附額を超えている。",
+      "references": ["IRC §170(b)(2)(A)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-005",
+      "topic": "C Corporations",
+      "subtopic": "NOL carryover rules",
+      "stem": "Stormont Corp., a calendar-year C corporation that is neither a farming business nor an insurance company, incurs a net operating loss in 2025. Which statement describes the use of this loss?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "It may not be carried back, and its carryforward has no expiration date"
+        },
+        {
+          "label": "B",
+          "text": "It may be carried back two years and forward 20 years"
+        },
+        {
+          "label": "C",
+          "text": "It may be carried back five years, and its carryforward has no expiration date"
+        },
+        {
+          "label": "D",
+          "text": "It may not be carried back, and its carryforward expires after 20 years"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "NOLs arising in tax years beginning after 2020 generally have no carryback (except for farming losses and certain insurers) and carry forward indefinitely, subject to the 80% of taxable income limit. Two back and 20 forward was the pre-2018 rule, the five-year carryback applied to 2018–2020 losses, and the 20-year expiration no longer applies.",
+      "explanationJa": "2020年より後に始まる年度のNOLは、農業や一定の保険会社を除き繰戻しができず、80%制限の下で無期限に繰り越せる。2年繰戻し・20年繰越しは2018年前の規定、5年繰戻しは2018〜2020年の損失の特例であり、20年の期限は現在はない。",
+      "references": ["IRC §172(b)(1)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-006",
+      "topic": "State & Local Tax",
+      "subtopic": "State modifications and single-sales factor",
+      "stem": "Rowanby Corp. has federal taxable income of $500,000, after deducting $20,000 of State M income tax and including $12,000 of U.S. Treasury interest. State M disallows the deduction for its income tax, exempts Treasury interest, and apportions all remaining income using a single sales factor. State M sales are $2,000,000 of total sales of $5,000,000. What is State M taxable income?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$200,000"
+        },
+        {
+          "label": "B",
+          "text": "$208,000"
+        },
+        {
+          "label": "C",
+          "text": "$203,200"
+        },
+        {
+          "label": "D",
+          "text": "$212,800"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "State base: $500,000 + $20,000 − $12,000 = $508,000. Sales factor: $2,000,000 ÷ $5,000,000 = 40%. 40% × $508,000 = $203,200. The $200,000 figure makes no modifications, $208,000 omits the Treasury interest subtraction, and $212,800 adds the Treasury interest instead of subtracting it.",
+      "explanationJa": "州の課税ベース＝$500,000＋州所得税$20,000−米国債利息$12,000＝$508,000。売上比率40%を掛けて$203,200。$200,000は調整なし、$208,000は米国債利息の減算漏れ、$212,800は米国債利息を逆に加算した値。",
+      "references": ["UDITPA §15", "31 U.S.C. §3124"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-007",
+      "topic": "S Corporations",
+      "subtopic": "Distribution in excess of basis with a loss",
+      "stem": "Yolanda owns all the stock of an S corporation that has never had earnings and profits. Her stock basis was $14,000 on January 1, 2025, and she has no debt basis. For 2025 the corporation reports a long-term capital gain of $6,000 and an ordinary business loss of $10,000, and it distributes $23,000 cash to her. What does she report from the distribution and the loss?\n\nGain from distribution | Deductible ordinary loss",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$13,000 | $0"
+        },
+        {
+          "label": "B",
+          "text": "$3,000 | $0"
+        },
+        {
+          "label": "C",
+          "text": "$9,000 | $0"
+        },
+        {
+          "label": "D",
+          "text": "$0 | $10,000"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Basis increases to $20,000 for the capital gain. The distribution is applied next: $20,000 is tax free and $3,000 is gain. No basis remains, so the $10,000 loss is suspended. Reporting $13,000 of gain subtracts the loss before the distribution, $9,000 omits the capital gain increase, and allowing the loss ignores that distributions reduce basis before losses.",
+      "explanationJa": "キャピタルゲインでbasisは$20,000になり、次に分配$23,000を充てるので$20,000は非課税、$3,000が利得。basisが残らないため損失$10,000は全額繰越し。利得$13,000は損失を先に引いた値、$9,000はキャピタルゲインによる増加を漏らした値。損失を認める答えは、分配が損失より先にbasisを減らす順序を無視している。",
+      "references": ["IRC §1368(b)", "IRC §1367(a)", "IRC §1366(d)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-008",
+      "topic": "S Corporations",
+      "subtopic": "Debt basis restoration before repayment",
+      "stem": "Emeric's S corporation stock basis is zero. His $30,000 note from the corporation had a basis of $12,000 on January 1, 2025, because of prior losses. His share of 2025 ordinary income was $10,000, there were no other items or distributions, and on December 31, 2025, the corporation repaid $15,000 of the note. What gain does he recognize on the repayment?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$0"
+        },
+        {
+          "label": "B",
+          "text": "$9,000"
+        },
+        {
+          "label": "C",
+          "text": "$4,000"
+        },
+        {
+          "label": "D",
+          "text": "$15,000"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The net increase for the year first restores debt basis: $12,000 + $10,000 = $22,000. Gain: $15,000 × ($30,000 − $22,000) ÷ $30,000 = $4,000. The $9,000 figure uses the unrestored $12,000 basis, a zero gain treats the repayment as first recovering basis, and $15,000 gives no effect to basis.",
+      "explanationJa": "当年の純増加額はまず債権のbasisを回復させ、$12,000＋$10,000＝$22,000になる。利得＝$15,000×($30,000−$22,000)÷$30,000＝$4,000。$9,000は回復前の$12,000を使った値、$0はbasisから先に回収すると考えた値、$15,000はbasisを全く考慮しない値。",
+      "references": ["IRC §1367(b)(2)(B)", "Treas. Reg. §1.1367-2"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-009",
+      "topic": "S Corporations",
+      "subtopic": "Classification on Form 1120-S",
+      "stem": "An S corporation operates a retail store. How should each of the following be reported on its Form 1120-S?\n\nOrdinary recapture on store equipment sale | Net §1231 gain on store land sale",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Included in ordinary business income | Separately stated"
+        },
+        {
+          "label": "B",
+          "text": "Separately stated | Included in ordinary business income"
+        },
+        {
+          "label": "C",
+          "text": "Included in ordinary business income | Included in ordinary business income"
+        },
+        {
+          "label": "D",
+          "text": "Separately stated | Separately stated"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Recapture on business equipment is ordinary income that does not vary by shareholder, so it is part of ordinary business income. A net §1231 gain is separately stated because each shareholder nets it with his or her own §1231 items to determine character. Treating both alike, or reversing them, misses that distinction.",
+      "explanationJa": "事業用設備の償却の取戻し（recapture）は株主によって扱いが変わらない通常所得なのでOBIに含める。純§1231利得は、各株主が自分の他の§1231項目と合算して性質を決めるため別記する。両方を同じ扱いにしたり逆にしたりするのは誤り。",
+      "references": [
+        "IRC §1366(a)(1)",
+        "IRC §1245(a)",
+        "Form 1120-S, Schedule K"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-010",
+      "topic": "Partnerships",
+      "subtopic": "Loss limited to basis with liability increase",
+      "stem": "Ottoline, a 40% general partner who materially participates, had an outside basis of $10,000 on January 1, 2025. During 2025 the partnership borrowed $35,000 under a recourse note, shared 40% by Ottoline and unpaid at year-end; its liabilities were otherwise unchanged. Her share of the 2025 ordinary loss was $30,000. There were no distributions. How much of the loss may she deduct, considering only basis?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$10,000"
+        },
+        {
+          "label": "B",
+          "text": "$24,000"
+        },
+        {
+          "label": "C",
+          "text": "$30,000"
+        },
+        {
+          "label": "D",
+          "text": "$14,000"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Her share of the new liability is 40% × $35,000 = $14,000, treated as a cash contribution. Basis before loss: $10,000 + $14,000 = $24,000, so $24,000 is deductible and $6,000 carries forward. The $10,000 figure ignores the liability, $14,000 counts only the liability, and $30,000 ignores the limit.",
+      "explanationJa": "新たな負債の負担分40%×$35,000＝$14,000は金銭の出資とみなされる。損失前のbasisは$24,000なので$24,000まで控除でき、$6,000は繰越し。$10,000は負債を無視、$14,000は負債分だけ、$30,000は限度を無視した値。",
+      "references": ["IRC §704(d)", "IRC §752(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-011",
+      "topic": "Partnerships",
+      "subtopic": "OBI reconstruction from book income",
+      "stem": "Saffron Partnership's 2025 book net income of $118,000 was computed after a $36,000 guaranteed payment for use of a partner's capital and a $7,000 charitable contribution, and includes a $15,000 net §1231 gain. All amounts are the same for book and tax, and the guaranteed payment is a deductible business expense. What is ordinary business income?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$96,000"
+        },
+        {
+          "label": "B",
+          "text": "$110,000"
+        },
+        {
+          "label": "C",
+          "text": "$103,000"
+        },
+        {
+          "label": "D",
+          "text": "$146,000"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "$118,000 + $7,000 contribution − $15,000 §1231 gain = $110,000. The guaranteed payment stays deducted, since payments for the use of capital, like those for services, reduce ordinary business income. The $96,000 figure subtracts the contribution instead of adding it back, $103,000 leaves the contribution deducted, and $146,000 adds back the guaranteed payment.",
+      "explanationJa": "$118,000＋寄附金$7,000−§1231利得$15,000＝$110,000。資本の使用に対する保証給付も役務の場合と同じくOBIの計算で控除されるので、足し戻さない。$96,000は寄附金をさらに引いた値、$103,000は寄附金を控除したまま、$146,000は保証給付を足し戻した値。",
+      "references": ["IRC §707(c)", "IRC §702(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-012",
+      "topic": "Partnerships",
+      "subtopic": "Events affecting outside basis",
+      "stem": "How does each of the following affect a general partner's outside basis?\n\nShare of nondeductible fines | Share of increase in partnership liabilities",
+      "choices": [
+        {
+          "label": "A",
+          "text": "No effect | Increase"
+        },
+        {
+          "label": "B",
+          "text": "Decrease | No effect"
+        },
+        {
+          "label": "C",
+          "text": "No effect | No effect"
+        },
+        {
+          "label": "D",
+          "text": "Decrease | Increase"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Nondeductible expenditures that are not capital expenditures reduce basis under §705(a)(2), so the partner does not later obtain a tax benefit from them. An increase in a partner's share of liabilities is treated as a contribution of money under §752(a) and increases basis. Treating either as having no effect overlooks these adjustments.",
+      "explanationJa": "資本的支出でない損金不算入の支出は§705(a)(2)によりbasisを減らす（後で税効果を得ることを防ぐため）。負債の負担分の増加は§752(a)により金銭の出資とみなされbasisを増やす。どちらかを「影響なし」とするのは誤り。",
+      "references": ["IRC §705(a)(2)(B)", "IRC §752(a)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    }
+  ]
+}

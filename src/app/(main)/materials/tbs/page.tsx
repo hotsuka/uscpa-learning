@@ -42,7 +42,7 @@ const getListQuestions = (subject: TBSSubject) => [
 ];
 
 export default function TBSListPage() {
-  const [subject, setSubject] = useState<TBSSubject>("BAR");
+  const [subject, setSubject] = useState<TBSSubject>("REG");
   const [topic, setTopic] = useState<string>("all");
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("all");
   const [status, setStatus] = useState<StatusFilter>("all");

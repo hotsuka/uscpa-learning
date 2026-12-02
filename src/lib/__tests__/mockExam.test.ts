@@ -9,7 +9,7 @@ import {
 } from "@/lib/mockExam"
 import { getBarScopeForQuestion } from "@/data/questions/bar/barScope"
 import { barFreshMockQuestionSets, barQuestionSets } from "@/data/questions/bar"
-import { getRegQuestionById, regQuestionSets } from "@/data/questions/reg"
+import { getRegQuestionById, regFreshMockQuestionSets, regQuestionSets } from "@/data/questions/reg"
 import {
   getRegAreaForQuestion,
   getRegScopeForQuestion,
@@ -161,6 +161,29 @@ describe("buildMockExam（REG）", () => {
     for (const entry of buildMockExam({}, "REG")) {
       expect(getRegQuestionById(entry.question.id)?.stem).toBe(entry.question.stem)
     }
+  })
+})
+
+describe("buildFreshMockExam（REG初見模試）", () => {
+  it("未解答の専用問題だけで72問を2回分、重複なく本番のArea配分で組める", () => {
+    const freshIds = new Set(
+      regFreshMockQuestionSets.flatMap(({ set }) => set.questions.map((q) => q.id)),
+    )
+    expect(countFreshMockRuns(new Set(), "REG")).toBe(2)
+    const attempted = new Set<string>()
+    for (let run = 0; run < 2; run++) {
+      const exam = buildFreshMockExam(attempted, "REG")!
+      expect(exam).toHaveLength(72)
+      const byArea: Record<string, number> = {}
+      for (const { question, area } of exam) {
+        expect(freshIds.has(question.id)).toBe(true)
+        expect(attempted.has(question.id)).toBe(false)
+        byArea[area] = (byArea[area] ?? 0) + 1
+      }
+      expect(byArea).toEqual({ I: 11, II: 14, III: 7, IV: 19, V: 21 })
+      for (const { question } of exam) attempted.add(question.id)
+    }
+    expect(buildFreshMockExam(attempted, "REG")).toBeNull()
   })
 })
 

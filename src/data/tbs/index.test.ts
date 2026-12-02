@@ -7,10 +7,14 @@ import {
 } from "./index";
 
 describe("通し模試用TBS", () => {
-  const mockQuestions = getTBSMockSetsBySubject("BAR").flatMap((set) => set.questions);
+  const mockQuestions = (["BAR", "REG"] as const).flatMap((s) =>
+    getTBSMockSetsBySubject(s).flatMap((set) => set.questions),
+  );
 
   it("演習用の問題と重複させない（一覧に二重に並ぶため）", () => {
-    const practiceIds = new Set(getTBSQuestionsBySubject("BAR").map((q) => q.id));
+    const practiceIds = new Set(
+      (["BAR", "REG"] as const).flatMap((s) => getTBSQuestionsBySubject(s).map((q) => q.id)),
+    );
     expect(mockQuestions.filter((q) => practiceIds.has(q.id)).map((q) => q.id)).toEqual([]);
   });
 
@@ -24,6 +28,13 @@ describe("通し模試用TBS", () => {
     for (const set of getTBSMockSetsBySubject("BAR")) {
       expect(set.questions.length).toBeLessThanOrEqual(7);
       expect(set.questions.every((q) => q.subject === "BAR")).toBe(true);
+    }
+  });
+
+  it("REGの1回分は本番と同じ8問で、REGの問題だけ", () => {
+    for (const set of getTBSMockSetsBySubject("REG")) {
+      expect(set.questions).toHaveLength(8);
+      expect(set.questions.every((q) => q.subject === "REG")).toBe(true);
     }
   });
 });

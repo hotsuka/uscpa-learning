@@ -96,6 +96,12 @@ export const REG_AREA_BY_SET_ID: Record<string, RegArea> = {
   "reg-individual-taxation": "IV",
   "reg-corporate-taxation": "V",
   "reg-partnership-taxation": "V",
+  // 補強用・Area ごとに作問
+  "reg-drill-area1": "I",
+  "reg-drill-area2": "II",
+  "reg-drill-area3": "III",
+  "reg-drill-area4": "IV",
+  "reg-drill-area5": "V",
   // 範囲内に残る5問のうち4問は免税団体（Area V-F）。寄附金控除の1問は下の個別指定で IV
   "reg-trusts-gift-exempt": "V",
 };

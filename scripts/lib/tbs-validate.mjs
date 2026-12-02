@@ -108,7 +108,7 @@ export function validateQuestion(q, ctx = {}) {
 
   // --- 基本フィールド ---
   // BAR版TBS（bar-tbs-...）も同じ検証ロジックを通すためidの科目接頭辞を許容する
-  if (!/^(far|bar)-tbs-[a-z0-9-]+-\d{3}$/.test(q.id ?? "")) {
+  if (!/^(far|bar|reg)-tbs-[a-z0-9-]+-\d{3}$/.test(q.id ?? "")) {
     err(qid, `id形式が不正: ${q.id}`);
   }
   if (ctx.existingIds?.has(q.id)) err(qid, `id が既存問題と衝突: ${q.id}`);
@@ -124,8 +124,13 @@ export function validateQuestion(q, ctx = {}) {
     q.estimatedMinutes > 40
   )
     err(qid, `estimatedMinutes不正: ${q.estimatedMinutes}`);
-  else if (q.estimatedMinutes < 20 || q.estimatedMinutes > 30)
-    warn(qid, `estimatedMinutesが推奨範囲(20〜30)外: ${q.estimatedMinutes}`);
+  // REGは1科目8問・約120分なので、1問の目安が FAR/BAR より短い
+  else if (
+    q.subject === "REG"
+      ? q.estimatedMinutes < 14 || q.estimatedMinutes > 16
+      : q.estimatedMinutes < 20 || q.estimatedMinutes > 30
+  )
+    warn(qid, `estimatedMinutesが推奨範囲外: ${q.estimatedMinutes}`);
   if (!q.topic) err(qid, "topicが空");
   if (!q.title) err(qid, "titleが空");
   if (!q.scenario) err(qid, "scenarioが空");
@@ -148,8 +153,9 @@ export function validateQuestion(q, ctx = {}) {
     err(qid, "tasksが空");
     return { errors, warnings };
   }
-  if (q.tasks.length < 5 || q.tasks.length > 7)
-    warn(qid, `タスク数が推奨範囲(5〜7)外: ${q.tasks.length}個`);
+  const [minTasks, maxTasks] = q.subject === "REG" ? [4, 6] : [5, 7];
+  if (q.tasks.length < minTasks || q.tasks.length > maxTasks)
+    warn(qid, `タスク数が推奨範囲(${minTasks}〜${maxTasks})外: ${q.tasks.length}個`);
 
   const usedTypes = new Set(q.tasks.map((t) => t.answerType));
   if (usedTypes.size === 1)
@@ -328,8 +334,8 @@ export function validateQuestion(q, ctx = {}) {
         `${t.title} ${t.instruction} ${(t.options ?? []).join(" ")} ${t.explanation}`,
     ),
   ].join("\n");
-  // FAR範囲外リストは BAR では逆に出題対象なので、BARの問題には適用しない
-  if (q.subject !== "BAR") {
+  // FAR範囲外リストは BAR では逆に出題対象で、REGとは無関係なので、FARの問題にだけ適用する
+  if (q.subject !== "BAR" && q.subject !== "REG") {
     for (const { re, label } of OUT_OF_SCOPE) {
       if (re.test(wholeText))
         advise(qid, `FAR範囲外の可能性(${label}) — 出題論点になっていないか確認`);

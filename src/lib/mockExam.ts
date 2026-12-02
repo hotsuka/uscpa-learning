@@ -19,7 +19,10 @@ import {
   getBarAreaForSet,
 } from "@/data/questions/bar";
 import { getBarScopeForQuestion } from "@/data/questions/bar/barScope";
-import { regQuestionSets } from "@/data/questions/reg";
+import {
+  regFreshMockQuestionSets,
+  regQuestionSets,
+} from "@/data/questions/reg";
 import {
   getRegAreaForQuestion,
   getRegScopeForQuestion,
@@ -249,33 +252,48 @@ export function buildMockExam(
   return shuffleArray(result);
 }
 
+/** 初見模試用の問題を用意した科目 */
+export type FreshMockSubject = "BAR" | "REG";
+
+export const hasFreshMock = (
+  subject: MockExamSubject,
+): subject is FreshMockSubject => subject === "BAR" || subject === "REG";
+
+const FRESH_MOCK_SETS: Record<
+  FreshMockSubject,
+  { set: QuestionSet; area: MockExamArea }[]
+> = { BAR: barFreshMockQuestionSets, REG: regFreshMockQuestionSets };
+
 /** 初見模試用の問題のうち、まだ一度も解いていないものを Area ごとに集める */
 function collectUnseenFreshPools(
   attemptedIds: ReadonlySet<string>,
-): Record<FarArea, FARQuestion[]> {
-  const pools: Record<FarArea, FARQuestion[]> = { I: [], II: [], III: [] };
-  for (const { set, area } of barFreshMockQuestionSets) {
-    pools[area].push(...set.questions.filter((q) => !attemptedIds.has(q.id)));
+  subject: FreshMockSubject,
+): Partial<Record<MockExamArea, FARQuestion[]>> {
+  const pools: Partial<Record<MockExamArea, FARQuestion[]>> = {};
+  for (const { set, area } of FRESH_MOCK_SETS[subject]) {
+    (pools[area] ??= []).push(...set.questions.filter((q) => !attemptedIds.has(q.id)));
   }
   return pools;
 }
 
 /**
- * BARの初見模試を何回分組めるか。Area ごとの「未解答数 ÷ 出題数」の最小値。
+ * 初見模試を何回分組めるか。Area ごとの「未解答数 ÷ 出題数」の最小値。
  * attemptedIds は演習・模試を問わず一度でも解いた問題ID（問題バンクの解答履歴）。
  */
-export function countFreshMockRuns(attemptedIds: ReadonlySet<string>): number {
-  const pools = collectUnseenFreshPools(attemptedIds);
-  const quota = MOCK_EXAM_AREA_QUOTA.BAR;
+export function countFreshMockRuns(
+  attemptedIds: ReadonlySet<string>,
+  subject: FreshMockSubject = "BAR",
+): number {
+  const pools = collectUnseenFreshPools(attemptedIds, subject);
   return Math.min(
-    ...(["I", "II", "III"] as FarArea[]).map((area) =>
-      Math.floor(pools[area].length / quota[area]),
+    ...areaQuotaOf(subject).map(([area, count]) =>
+      Math.floor((pools[area]?.length ?? 0) / count),
     ),
   );
 }
 
 /**
- * BARの初見模試（50問）を組む。一度も解いていない初見模試用の問題だけから出題する。
+ * 初見模試（BAR 50問・REG 72問）を組む。一度も解いていない初見模試用の問題だけから出題する。
  * どれかの Area で未解答が出題数に満たなければ null（解いたことのある問題で埋めない）。
  * 初見模試用の問題は過去問の論点比率に合わせて問題数を配分してあるため、
  * Area 内ではテーマごとの未解答数に比例して出題数を割り当てる（最大剰余法）。
@@ -283,19 +301,20 @@ export function countFreshMockRuns(attemptedIds: ReadonlySet<string>): number {
  */
 export function buildFreshMockExam(
   attemptedIds: ReadonlySet<string>,
+  subject: FreshMockSubject = "BAR",
 ): MockExamQuestionEntry[] | null {
-  if (countFreshMockRuns(attemptedIds) < 1) return null;
-  const pools = collectUnseenFreshPools(attemptedIds);
-  const quota = MOCK_EXAM_AREA_QUOTA.BAR;
+  if (countFreshMockRuns(attemptedIds, subject) < 1) return null;
+  const pools = collectUnseenFreshPools(attemptedIds, subject);
 
   const result: MockExamQuestionEntry[] = [];
-  for (const area of ["I", "II", "III"] as FarArea[]) {
+  for (const [area, count] of areaQuotaOf(subject)) {
+    const unseen = pools[area] ?? [];
     const byTopic = new Map<string, FARQuestion[]>();
-    for (const q of pools[area])
+    for (const q of unseen)
       byTopic.set(q.topic, [...(byTopic.get(q.topic) ?? []), q]);
-    const total = pools[area].length;
+    const total = unseen.length;
     const shares = shuffleArray([...byTopic.values()]).map((qs) => {
-      const exact = (quota[area] * qs.length) / total;
+      const exact = (count * qs.length) / total;
       return {
         qs,
         count: Math.floor(exact),
@@ -303,7 +322,7 @@ export function buildFreshMockExam(
       };
     });
     // 切り捨てで足りない分は、端数の大きいテーマから1問ずつ足す
-    let shortfall = quota[area] - shares.reduce((sum, s) => sum + s.count, 0);
+    let shortfall = count - shares.reduce((sum, s) => sum + s.count, 0);
     for (const share of [...shares].sort((a, b) => b.remainder - a.remainder)) {
       if (shortfall <= 0) break;
       share.count += 1;
