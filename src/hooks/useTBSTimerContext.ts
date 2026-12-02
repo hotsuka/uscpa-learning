@@ -10,6 +10,7 @@ import type { TBSSubject } from "@/data/tbs";
 export const TBS_TIMER_SUBTOPICS: Record<TBSSubject, string> = {
   FAR: "Module 9 Task-Based Simulation",
   BAR: "Task-Based Simulation",
+  REG: "Task-Based Simulation",
 };
 
 export function useTBSTimerContext(subject: TBSSubject) {

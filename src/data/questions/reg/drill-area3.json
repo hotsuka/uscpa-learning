@@ -1,0 +1,441 @@
+{
+  "id": "reg-drill-area3",
+  "name": "New Drill: Property Transactions",
+  "topic": "New Drill: Property Transactions",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "reg-drill3-001",
+      "topic": "Basis of Assets",
+      "subtopic": "Basis of purchased building with assumed debt",
+      "stem": "In 2026, Lindqvist Corp. bought a warehouse and land for $150,000 cash plus assumption of the seller's $350,000 mortgage. Lindqvist also paid $12,000 of real estate taxes owed by the seller for periods before the sale, without reimbursement, and $4,000 for title insurance. It paid $6,000 to obtain a separate line of credit. What is the total initial basis of the property?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$504,000"
+        },
+        {
+          "label": "B",
+          "text": "$516,000"
+        },
+        {
+          "label": "C",
+          "text": "$522,000"
+        },
+        {
+          "label": "D",
+          "text": "$166,000"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Cost includes cash, assumed debt, seller taxes paid without reimbursement, and title costs: $150,000 + $350,000 + $12,000 + $4,000 = $516,000. $504,000 omits the seller's taxes, which are part of the price because they were the seller's liability. $522,000 adds the line-of-credit fee, which is a loan cost recovered over the life of the loan. $166,000 omits the assumed mortgage.",
+      "explanationJa": "現金・引き受けた負債・立て替えて精算されない売主の固定資産税・権原保険料を合計する。$150,000 + $350,000 + $12,000 + $4,000 = $516,000。$504,000 は売主負担の税を落とした誤り（買主が払えば購入代価の一部）。$522,000 は融資枠の手数料を含めた誤りで、これは借入費用として借入期間で償却する。$166,000 は引き受けた抵当債務を落とした誤り。",
+      "references": [
+        "IRC §1012",
+        "Treas. Reg. §1.1012-1(b)",
+        "Treas. Reg. §1.446-5"
+      ],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-002",
+      "topic": "Basis of Assets",
+      "subtopic": "Converted property: dual basis on sale",
+      "stem": "Ingrid bought camera gear for personal use for $5,200. She later converted it to use in her photography business, when it was worth $3,000. She properly deducted $800 of depreciation after conversion and then sold the gear. What adjusted basis is used to compute a gain, and what adjusted basis is used to compute a loss?\n\nGain basis | Loss basis",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$4,400 | $4,400"
+        },
+        {
+          "label": "B",
+          "text": "$2,200 | $2,200"
+        },
+        {
+          "label": "C",
+          "text": "$5,200 | $3,000"
+        },
+        {
+          "label": "D",
+          "text": "$4,400 | $2,200"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "For gain, start with original cost: $5,200 − $800 = $4,400. For loss, start with the lesser of adjusted basis or value at conversion: $3,000 − $800 = $2,200. A sale between these amounts gives no gain or loss. Using $4,400 for both would allow the pre-conversion personal decline to be deducted. Using $2,200 for both would tax recovery of original cost as gain. $5,200 and $3,000 ignore post-conversion depreciation.",
+      "explanationJa": "gain 用は元の取得原価から出発し $5,200 − $800 = $4,400。loss 用は転用時の調整後 basis と時価の低い方から出発し $3,000 − $800 = $2,200。この間で売れば損益なし。両方 $4,400 とすると私用期間の値下がりまで控除することになる。両方 $2,200 とすると原価の回収に課税してしまう。$5,200 と $3,000 は転用後の減価償却を引いていない。",
+      "references": ["Treas. Reg. §1.165-9(b)", "IRC §1016(a)(2)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-003",
+      "topic": "Basis of Assets",
+      "subtopic": "Gift of depreciated property",
+      "stem": "In 2026, Benoit gave his cousin Amara stock that he had bought for $48,000. The stock was worth $39,000 on the gift date, and no gift tax was paid. Amara later sold the stock for $43,000. How is the sale treated?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "No gain or loss, because the price falls between the two bases"
+        },
+        {
+          "label": "B",
+          "text": "A $4,000 gain, because the lower gift-date value is her basis"
+        },
+        {
+          "label": "C",
+          "text": "A $5,000 loss, because the donor's basis carries over to her"
+        },
+        {
+          "label": "D",
+          "text": "A $9,000 loss, because the donor's decline in value passes to her"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "When value at the gift date is below the donor's basis, gain is measured from the donor's basis ($48,000) and loss from the gift-date value ($39,000). At $43,000, the gain basis gives no gain and the loss basis gives no loss. The $4,000 gain uses the loss basis to measure gain. The $5,000 loss uses the gain basis to measure loss. The $9,000 loss lets the donee deduct a decline that happened while the donor owned the stock.",
+      "explanationJa": "贈与時の時価が贈与者の basis を下回るときは、gain は贈与者の basis $48,000、loss は贈与時の時価 $39,000 で測る。$43,000 はその間なので損益なし。$4,000 の gain は loss 用の basis で gain を測った誤り。$5,000 の loss は gain 用の basis で loss を測った誤り。$9,000 の loss は贈与者の保有中の値下がりを受贈者が控除する誤り。",
+      "references": ["IRC §1015(a)", "Treas. Reg. §1.1015-1(a)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-004",
+      "topic": "Basis of Assets",
+      "subtopic": "Appreciated property returned to donor at death",
+      "stem": "In February 2026, Delphine gave her ill father land with a basis of $35,000 and a value of $120,000. No gift tax was paid. Her father made no improvements, and died in October 2026, when the land was worth $128,000. He left the land to Delphine. What is her basis in the inherited land?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Stepped-up basis of $128,000, because the land passed at death"
+        },
+        {
+          "label": "B",
+          "text": "Gift-date value of $120,000, because the gift preceded death"
+        },
+        {
+          "label": "C",
+          "text": "Carryover basis of $35,000, because death came within one year of the gift"
+        },
+        {
+          "label": "D",
+          "text": "Combined basis of $43,000, reflecting appreciation after the gift"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A special rule denies the step-up when appreciated property is given to a person who dies within one year and the property passes back to the donor or the donor's spouse. Delphine takes her father's adjusted basis immediately before death, which was his $35,000 carryover basis. $128,000 applies the general step-up rule. $120,000 uses gift-date value, which is not a donee's gain basis for appreciated property. $43,000 adds $8,000 of unrealized appreciation, which does not increase basis.",
+      "explanationJa": "値上がり資産の贈与を受けた人が1年以内に死亡し、その資産が贈与者（または配偶者）に戻る場合は step-up が否定される。父の死亡直前の調整後 basis（引き継いだ $35,000）が Delphine の basis。$128,000 は原則の step-up を適用した誤り。$120,000 は贈与時の時価で、値上がり資産の basis にはならない。$43,000 は未実現の値上がり $8,000 を加算した誤り。",
+      "references": ["IRC §1014(e)", "IRC §1015(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-005",
+      "topic": "Basis of Assets",
+      "subtopic": "Valid alternate valuation election",
+      "stem": "Galen died on January 12, 2026. His executor validly elected alternate valuation. Galen's heir received the stock in May 2026 and the land in December 2026. No estate property was sold. Values were:\nAsset | At death | At May distribution | Six months after\nStock | $90,000 | $84,000 | $79,000\nLand | $560,000 | $550,000 | $500,000\nWhat is the heir's total basis in both assets?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$579,000"
+        },
+        {
+          "label": "B",
+          "text": "$650,000"
+        },
+        {
+          "label": "C",
+          "text": "$634,000"
+        },
+        {
+          "label": "D",
+          "text": "$584,000"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Under alternate valuation, property distributed within six months of death is valued on its distribution date, and property still held is valued six months after death. Stock was distributed in May: $84,000. Land was still in the estate at six months: $500,000. Total: $84,000 + $500,000 = $584,000. $579,000 uses the six-month value for stock ($79,000 + $500,000). $650,000 uses values at death, which the valid election replaced. $634,000 uses May values for both assets, but the land was not distributed in May.",
+      "explanationJa": "alternate valuation では、死亡後6か月以内に分配した資産は分配日の時価、残る資産は6か月後の時価を使う。株式は5月分配なので $84,000、土地は6か月後の $500,000 で、$84,000 + $500,000 = $584,000。$579,000 は株式も6か月後の値（$79,000 + $500,000）にした誤り。$650,000 は死亡日の時価で、有効な選択により使えない。$634,000 は5月に分配されていない土地も5月の値にした誤り。",
+      "references": ["IRC §1014(a)(2)", "IRC §2032(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-006",
+      "topic": "Basis of Assets",
+      "subtopic": "Wash sale with replacement before the sale",
+      "stem": "Yusuf owned 200 shares of Pinecrest stock bought in February 2026 for $60 per share. On October 1, 2026, he bought 200 more shares for $52 per share. On October 20, 2026, he sold the 200 February shares, specifically identified, for $50 per share. He made no other purchases. What is his total basis in the October shares?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$12,400"
+        },
+        {
+          "label": "B",
+          "text": "$10,400"
+        },
+        {
+          "label": "C",
+          "text": "$12,000"
+        },
+        {
+          "label": "D",
+          "text": "$10,800"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "The wash sale window covers 30 days before and after the sale, so the October 1 purchase is a replacement. The disallowed loss is 200 × ($60 − $50) = $2,000, and basis is 200 × $52 + $2,000 = $12,400. $10,400 ignores the disallowed loss on the belief that only later purchases count. $12,000 carries over the cost of the sold shares without adjusting for the $2-per-share price difference. $10,800 adds only that difference, $400, to cost instead of the $2,000 disallowed loss.",
+      "explanationJa": "wash sale の期間は売却の前後30日なので、10月1日の購入も対象。否認損失は 200 × ($60 − $50) = $2,000、basis は 200 × $52 + $2,000 = $12,400。$10,400 は売却後の購入だけが対象と考えて加算しなかった誤り。$12,000 は売った株の原価を引き継ぐだけで、売値と買値の差（1株$2）を調整していない。$10,800 は否認損失 $2,000 でなく、その差額 $400 だけを原価に加えた誤り。",
+      "references": ["IRC §1091(a)", "IRC §1091(d)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-007",
+      "topic": "Basis of Assets",
+      "subtopic": "Unamortized start-up costs",
+      "stem": "Calendar-year sole proprietor Renske incurred $51,800 of qualifying start-up expenditures and opened her business on September 1, 2026. She deducts and amortizes the costs under the general rules. The first-year allowance is $5,000, reduced by costs above $50,000, and the balance is amortized over 180 months. What is the unamortized balance at December 31, 2026?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$45,760"
+        },
+        {
+          "label": "B",
+          "text": "$45,360"
+        },
+        {
+          "label": "C",
+          "text": "$47,520"
+        },
+        {
+          "label": "D",
+          "text": "$48,600"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The immediate deduction is $5,000 − ($51,800 − $50,000) = $3,200, leaving $48,600. Amortization is $48,600 / 180 = $270 per month for four months, or $1,080. The balance is $48,600 − $1,080 = $47,520. $45,760 deducts the full $5,000 without the reduction. $45,360 takes a full year of amortization although the business opened in September. $48,600 omits 2026 amortization.",
+      "explanationJa": "即時控除は $5,000 − ($51,800 − $50,000) = $3,200、残り $48,600。償却は $48,600 ÷ 180 = 月 $270 で4か月分 $1,080。残高は $48,600 − $1,080 = $47,520。$45,760 は $5,000 を減額せず控除した誤り。$45,360 は9月開業なのに1年分償却した誤り。$48,600 は2026年の償却を忘れた値。",
+      "references": ["IRC §195(b)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-008",
+      "topic": "Cost Recovery",
+      "subtopic": "Mid-quarter test base",
+      "stem": "A calendar-year corporation is applying the MACRS 40% test to equipment contracted for and placed in service in 2026. It expenses part of the cost of some equipment under Section 179 and claims 100% bonus depreciation on other equipment. Which amount reduces depreciable basis when applying the test?\n\nSection 179 amount | Bonus depreciation",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Yes | Yes"
+        },
+        {
+          "label": "B",
+          "text": "Yes | No"
+        },
+        {
+          "label": "C",
+          "text": "No | Yes"
+        },
+        {
+          "label": "D",
+          "text": "No | No"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "For the mid-quarter test, depreciable basis is reduced by amounts expensed under Section 179 but not by bonus depreciation. A Section 179 election for fourth-quarter assets can therefore prevent mid-quarter, while claiming bonus on them cannot. Answers that let bonus reduce the base overlook that current-year depreciation is not subtracted for this test. Answers that keep the Section 179 amount in the base overlook the required reduction.",
+      "explanationJa": "mid-quarter の40%テストの basis は、§179 で費用化した額を差し引くが、ボーナス償却額は差し引かない。したがって第4四半期の資産に §179 を使えば mid-quarter を避けられるが、ボーナスでは避けられない。ボーナスも引くとする答えは、当年の償却を差し引かないルールの見落とし。§179 を引かないとする答えは必要な減額の見落とし。",
+      "references": ["IRC §168(d)(3)", "Treas. Reg. §1.168(d)-1(b)(4)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-009",
+      "topic": "Cost Recovery",
+      "subtopic": "Qualified improvement property",
+      "stem": "In March 2026, Ostrava Corp. contracted for a $360,000 interior remodel of an office building it had owned and used since 2018. The work was placed in service in July 2026 and did not enlarge the building or affect elevators, escalators, or structural framework. Ostrava elected out of bonus depreciation, claimed no Section 179 deduction, and half-year applies. What is 2026 MACRS depreciation on the remodel?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$4,231"
+        },
+        {
+          "label": "B",
+          "text": "$24,000"
+        },
+        {
+          "label": "C",
+          "text": "$18,000"
+        },
+        {
+          "label": "D",
+          "text": "$12,000"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "The remodel is qualified improvement property: 15-year, straight-line, with half-year here. Depreciation is $360,000 / 15 × 1/2 = $12,000. $4,231 treats it as 39-year property under mid-month ($360,000 / 39 × 5.5 / 12). $24,000 takes a full year and ignores the half-year convention. $18,000 applies the 5% first-year rate of the 150% declining balance method, which applies to land improvements but not to this property.",
+      "explanationJa": "この内装改修は QIP なので15年・定額、本問では half-year。$360,000 ÷ 15 × 1/2 = $12,000。$4,231 は39年・mid-month で計算した誤り（$360,000 ÷ 39 × 5.5 ÷ 12）。$24,000 は half-year を適用せず1年分とした誤り。$18,000 は150%定率法の初年度率5%を使った誤りで、これは land improvement などの方法。",
+      "references": ["IRC §168(e)(6)", "IRC §168(b)(3)(G)", "IRC §168(d)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-010",
+      "topic": "Cost Recovery",
+      "subtopic": "Depreciation in year of disposition",
+      "stem": "Pemberton Co. contracted for and placed in service a $50,000 delivery truck, 5-year property, in April 2024. It elected out of bonus depreciation, took no Section 179 deduction, and used half-year. It sold the truck on August 14, 2026. Table rates are 20.00%, 32.00%, and 19.20% for the first three years. Ignoring passenger automobile limits, what is 2026 depreciation?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$4,800"
+        },
+        {
+          "label": "B",
+          "text": "$9,600"
+        },
+        {
+          "label": "C",
+          "text": "$6,000"
+        },
+        {
+          "label": "D",
+          "text": "$5,600"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Half-year also applies in the year of disposition, regardless of the sale date. The third-year rate applies: $50,000 × 19.20% × 1/2 = $4,800. $9,600 takes a full third year. $6,000 prorates for 7.5 months and $5,600 prorates for seven months, but personal property under half-year is not prorated by month. Monthly counting is used for real property under mid-month.",
+      "explanationJa": "half-year は処分年度にも適用され、売却日は関係ない。3年目の率で $50,000 × 19.20% × 1/2 = $4,800。$9,600 は1年分取った誤り。$6,000 は7.5か月、$5,600 は7か月の月割りだが、half-year の動産は月割りしない。月数で数えるのは mid-month の不動産。",
+      "references": ["IRC §168(d)(1)", "IRC §168(d)(4)(A)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-011",
+      "topic": "Cost Recovery",
+      "subtopic": "Property eligible for bonus depreciation",
+      "stem": "Sable Logistics, Inc. contracted for and placed in service each of the following for business use in March 2026. It had never used any of the items before. Which is eligible for 100% bonus depreciation?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "A used truck bought from its wholly owned subsidiary"
+        },
+        {
+          "label": "B",
+          "text": "A new apartment building bought from an unrelated developer"
+        },
+        {
+          "label": "C",
+          "text": "A used forklift bought from an unrelated dealer"
+        },
+        {
+          "label": "D",
+          "text": "A vacant lot bought from an unrelated owner"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Used property qualifies if the taxpayer did not use it before and buys it from an unrelated seller. The forklift also has a recovery period of 20 years or less. The truck is bought from a related, controlled corporation, so the acquisition is not a qualifying purchase. The apartment building has a 27.5-year recovery period, which is over 20 years. Land is not depreciable.",
+      "explanationJa": "中古資産も、以前に自分で使ったことがなく、非関連者から購入すれば対象。フォークリフトは回収期間が20年以下なので適格。トラックは100%子会社（関連者）からの購入で purchase の要件を満たさない。アパートは27.5年資産で20年を超える。土地は償却資産ではない。",
+      "references": [
+        "IRC §168(k)(2)(A)",
+        "IRC §168(k)(2)(E)(ii)",
+        "IRC §179(d)(2)"
+      ],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-012",
+      "topic": "Cost Recovery",
+      "subtopic": "Section 179 limits and carryforward",
+      "stem": "In 2026, Tidewater Corp. contracted for and placed in service $4,390,000 of Section 179 property and elected the maximum amount under the dollar limits. For 2026, the maximum is $2,560,000, and the phase-out threshold is $4,090,000. Its taxable income from active business before Section 179 was $2,000,000. What Section 179 amount carries forward to 2027?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$560,000"
+        },
+        {
+          "label": "B",
+          "text": "$260,000"
+        },
+        {
+          "label": "C",
+          "text": "$300,000"
+        },
+        {
+          "label": "D",
+          "text": "$0"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The dollar limit is reduced by the excess over the threshold: $2,560,000 − ($4,390,000 − $4,090,000) = $2,260,000. The business income limit allows $2,000,000, so $2,260,000 − $2,000,000 = $260,000 carries forward. $560,000 omits the phase-out ($2,560,000 − $2,000,000). $300,000 is the phase-out itself, which is never carried forward under Section 179. $0 ignores that the income-limited amount carries forward.",
+      "explanationJa": "上限額は閾値超過分だけ減る。$2,560,000 − ($4,390,000 − $4,090,000) = $2,260,000。事業所得制限により控除は $2,000,000 なので、$2,260,000 − $2,000,000 = $260,000 を繰り越す。$560,000 は上限の減額を忘れた値（$2,560,000 − $2,000,000）。$300,000 は減額分そのもので、§179 としては繰り越せない。$0 は所得制限による超過額が繰り越せる点の見落とし。",
+      "references": [
+        "IRC §179(b)(1)",
+        "IRC §179(b)(2)",
+        "IRC §179(b)(3)(B)",
+        "Rev. Proc. 2025-32"
+      ],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-013",
+      "topic": "Cost Recovery",
+      "subtopic": "Review of amortization schedule",
+      "stem": "A reviewer examines a 2026 amortization schedule. The customer list and goodwill came from separate business acquisitions. The software was bought at retail, and bonus was elected out.\nItem | Cost | Start | Amortization\nGoodwill | $270,000 | April | $13,500\nCustomer list, five-year estimated life | $108,000 | August | $9,000\nTen-year loan fee | $18,000 | July | $900\nOff-the-shelf software | $21,600 | October | $1,800\nWhich item is misstated?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Goodwill"
+        },
+        {
+          "label": "B",
+          "text": "Loan fee"
+        },
+        {
+          "label": "C",
+          "text": "Software"
+        },
+        {
+          "label": "D",
+          "text": "Customer list"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A customer list acquired with a business is a Section 197 intangible, so its five-year estimated life is ignored. Correct amortization is $108,000 / 180 × 5 = $3,000, and the schedule overstates it by $6,000. Goodwill is correct: $270,000 / 180 × 9 = $13,500. The loan fee is correct over the 120-month loan: $18,000 / 120 × 6 = $900. Off-the-shelf software is correct over 36 months: $21,600 / 36 × 3 = $1,800.",
+      "explanationJa": "事業とともに取得した顧客リストは §197 資産なので、見積耐用年数5年は使わず180か月で償却する。正しくは $108,000 ÷ 180 × 5 = $3,000 で、$6,000 の過大。goodwill は $270,000 ÷ 180 × 9 = $13,500 で正しい。融資手数料は120か月で $18,000 ÷ 120 × 6 = $900、市販ソフトウェアは36か月で $21,600 ÷ 36 × 3 = $1,800 で、いずれも正しい。",
+      "references": ["IRC §197", "IRC §167(f)(1)", "Treas. Reg. §1.446-5"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-014",
+      "topic": "Cost Recovery",
+      "subtopic": "Diagnostic: mid-quarter warning from data entry",
+      "stem": "Tax software flags that mid-quarter applies to 2026. Its input, using the correct placed-in-service months, is:\nAsset | Cost | Class entered | Month\nEquipment | $150,000 | 5-year | May\nFixtures | $50,000 | 7-year | November\nPurchased warehouse building | $400,000 | 7-year | December\nAll costs, and the equipment and fixtures classes, are correct. Bonus was elected out and Section 179 was not used. How should the preparer resolve the warning?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Keep the entries; mid-quarter applies to all three assets"
+        },
+        {
+          "label": "B",
+          "text": "Enter the building as 39-year property; mid-quarter applies to the rest"
+        },
+        {
+          "label": "C",
+          "text": "Enter the building as 39-year property; half-year applies to the rest"
+        },
+        {
+          "label": "D",
+          "text": "Enter the building as 15-year property; mid-quarter applies to all three"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A purchased warehouse is 39-year property and is excluded from the 40% test. After correction, the fourth-quarter share is $50,000 / ($150,000 + $50,000) = 25%, which does not exceed 40%, so half-year applies to the equipment and fixtures, and mid-month applies to the building. Keeping the entries leaves the building misclassified. Keeping mid-quarter after correction ignores the removal of the building from the test. Fifteen-year life fits qualified improvement property or land improvements, not a purchased building.",
+      "explanationJa": "購入した倉庫建物は39年資産で、40%テストの対象外。訂正後の第4四半期の割合は $50,000 ÷ ($150,000 + $50,000) = 25% で40%を超えないので、設備と什器は half-year、建物は mid-month。入力をそのままにすると建物の区分誤りが残る。訂正後も mid-quarter とするのは、建物がテストから外れる点の見落とし。15年は QIP や land improvement の年数で、購入した建物には使わない。",
+      "references": ["IRC §168(c)", "IRC §168(d)(2)", "IRC §168(d)(3)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    }
+  ]
+}

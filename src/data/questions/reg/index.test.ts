@@ -4,7 +4,9 @@ import { describe, it, expect } from "vitest";
 import { farQuestionSets } from "@/data/questions/far";
 import { barPracticeQuestionSets } from "@/data/questions/bar";
 import { SUBJECT_SUBTOPICS } from "@/types";
-import { regQuestionSets } from "./index";
+import { getRegQuestionById, regFreshMockQuestionSets, regQuestionSets } from "./index";
+
+const allSets = [...regQuestionSets, ...regFreshMockQuestionSets.map(({ set }) => set)];
 
 describe("REG問題バンク", () => {
   it("フォルダ内の問題JSONが全てindexに登録されている", () => {
@@ -12,7 +14,7 @@ describe("REG問題バンク", () => {
     const files = readdirSync(join(__dirname)).filter(
       (f) => f.endsWith(".json") && !f.startsWith("_") && !f.includes(".bak"),
     );
-    expect(regQuestionSets.length).toBe(files.length);
+    expect(regQuestionSets.length + regFreshMockQuestionSets.length).toBe(files.length);
   });
 
   it("テーマ名が衝突しない（画面のテーマ選択は topic をキーにしている）", () => {
@@ -29,13 +31,13 @@ describe("REG問題バンク", () => {
     const otherIds = new Set(
       [...farQuestionSets, ...barPracticeQuestionSets].flatMap((s) => s.questions.map((q) => q.id)),
     );
-    const regIds = regQuestionSets.flatMap((s) => s.questions.map((q) => q.id));
+    const regIds = allSets.flatMap((s) => s.questions.map((q) => q.id));
     expect(new Set(regIds).size).toBe(regIds.length);
     expect(regIds.filter((id) => otherIds.has(id))).toEqual([]);
   });
 
   it("全問が4択で、正解ラベルが選択肢に存在する", () => {
-    for (const q of regQuestionSets.flatMap((s) => s.questions)) {
+    for (const q of allSets.flatMap((s) => s.questions)) {
       expect(q.choices.map((c) => c.label), q.id).toEqual(["A", "B", "C", "D"]);
       expect(["A", "B", "C", "D"], q.id).toContain(q.correctAnswer);
     }
@@ -43,10 +45,20 @@ describe("REG問題バンク", () => {
 
   it("解説で選択肢をラベル（Choice B 等）で参照しない（画面で選択肢をシャッフルするため）", () => {
     const labelRef = /\bChoices? [A-D]\b|選択肢[A-D]|\b[A-D]は(?:正|誤)/;
-    const offenders = regQuestionSets
+    const offenders = allSets
       .flatMap((s) => s.questions)
       .filter((q) => labelRef.test(q.explanation) || labelRef.test(q.explanationJa))
       .map((q) => q.id);
     expect(offenders).toEqual([]);
+  });
+
+  it("初見模試用の問題は演習画面に出さず、IDから本文を引ける", () => {
+    const practiceIds = new Set(regQuestionSets.flatMap((s) => s.questions.map((q) => q.id)));
+    for (const { set } of regFreshMockQuestionSets) {
+      for (const q of set.questions) {
+        expect(practiceIds.has(q.id), q.id).toBe(false);
+        expect(getRegQuestionById(q.id)).toBe(q);
+      }
+    }
   });
 });

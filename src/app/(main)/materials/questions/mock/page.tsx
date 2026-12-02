@@ -18,6 +18,7 @@ import {
   countSeenQuestions,
   getMockExamMinutes,
   getMockExamQuestionCount,
+  hasFreshMock,
   MOCK_EXAM_AREA_QUOTA,
   MOCK_EXAM_TARGET_RATE,
   type MockExamQuestionEntry,
@@ -68,7 +69,7 @@ const formatDateTime = (iso: string): string =>
 export default function MockExamPage() {
   const [phase, setPhase] = useState<Phase>("intro")
   const [subject, setSubject] = useState<MockExamSubject>("FAR")
-  // BARのみ: 一度も解いていない初見模試用の問題だけで組むか
+  // BAR・REG: 一度も解いていない初見模試用の問題だけで組むか
   const [freshMode, setFreshMode] = useState(false)
   const [runningFresh, setRunningFresh] = useState(false)
   const [entries, setEntries] = useState<MockExamQuestionEntry[]>([])
@@ -92,10 +93,10 @@ export default function MockExamPage() {
   const addAttempt = useQuestionBankStore((s) => s.addAttempt)
   const questionAttempts = useQuestionBankStore((s) => s.attempts)
   const freshRunsLeft =
-    subject === "BAR"
-      ? countFreshMockRuns(new Set(questionAttempts.map((a) => a.questionId)))
+    hasFreshMock(subject)
+      ? countFreshMockRuns(new Set(questionAttempts.map((a) => a.questionId)), subject)
       : 0
-  const useFresh = subject === "BAR" && freshMode && freshRunsLeft > 0
+  const useFresh = freshMode && freshRunsLeft > 0
   const addResult = useMockExamStore((s) => s.addResult)
   const allResults = useMockExamStore((s) => s.results)
   // 履歴と出題済み判定は選択中の科目の結果だけで行う
@@ -105,11 +106,6 @@ export default function MockExamPage() {
   const areaQuotaText = Object.entries(MOCK_EXAM_AREA_QUOTA[subject])
     .map(([area, count]) => `${area}:${count}問`)
     .join(" / ")
-  // REGは問題バンクの全問が演習画面にも出ている（初見模試用の問題が無い）
-  const allPracticedNote =
-    subject === "REG"
-      ? "演習画面で解いた問題からも出題します（初見の実力より点数が高めに出ます）。過去の模試で出題済みの問題は後回しにします。"
-      : null
 
   // 問題バンク画面から ?subject=BAR で来たときはその科目で開く。
   // useSearchParams は静的生成時に Suspense 境界を要求するため、マウント後に読む
@@ -121,8 +117,11 @@ export default function MockExamPage() {
   const handleStart = (): void => {
     // 学習タイマーの記録が別科目・別単元で保存されないよう、模試の科目に合わせる
     useTimerStore.getState().setQuestionBankContext(subject, "模試モード")
-    if (useFresh) {
-      const fresh = buildFreshMockExam(new Set(questionAttempts.map((a) => a.questionId)))
+    if (useFresh && hasFreshMock(subject)) {
+      const fresh = buildFreshMockExam(
+        new Set(questionAttempts.map((a) => a.questionId)),
+        subject
+      )
       if (!fresh) return
       setEntries(fresh)
     } else {
@@ -426,7 +425,7 @@ export default function MockExamPage() {
                     （Shift併用で減算）
                   </span>
                 </div>
-                {subject === "BAR" && (
+                {hasFreshMock(subject) && (
                   <div className="pt-2 space-y-1.5">
                     <div className="flex gap-1">
                       {[
@@ -453,9 +452,6 @@ export default function MockExamPage() {
                       通常: 演習で解いた問題も含めて出題します（点数は実力より高めに出ます）。
                     </p>
                   </div>
-                )}
-                {allPracticedNote && (
-                  <p className="pt-2 text-xs text-muted-foreground">{allPracticedNote}</p>
                 )}
                 <Button onClick={handleStart} className="w-full mt-2">
                   {useFresh ? "初見模試を開始する" : "模試を開始する"}

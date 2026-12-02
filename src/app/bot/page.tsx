@@ -8,7 +8,7 @@ import { getPracticeLogChunks, isPracticeLogConfigured } from "@/lib/notion/prac
 import { mergePracticeLog, parseChunkPayload } from "@/lib/sync/practiceLog";
 import { getJSTDateString } from "@/lib/utils";
 import { farQuestionSets } from "@/data/questions/far";
-import { regQuestionSets } from "@/data/questions/reg";
+import { regFreshMockQuestionSets, regQuestionSets } from "@/data/questions/reg";
 import {
   barFreshMockQuestionSets,
   barOwnAreaIIIIIQuestionSets,
@@ -52,7 +52,7 @@ const MAX_REVIEW_LIMIT = 50;
 const DEFAULT_CARD_LIMIT = 10;
 
 const questionIndex = buildQuestionIndex([
-  ["REG", regQuestionSets],
+  ["REG", [...regQuestionSets, ...regFreshMockQuestionSets.map((m) => m.set)]],
   ["BAR", [...barQuestionSets, ...barOwnAreaIIIIIQuestionSets, ...barFreshMockQuestionSets.map((m) => m.set)]],
   ["FAR", farQuestionSets],
 ]);
