@@ -191,19 +191,38 @@ export const useSettingsStore = create<SettingsState>()(
           const response = await fetch("/api/notion/settings")
           if (response.ok) {
             const data = await response.json()
-            // Notionから取得した試験日をローカルに反映
-            // totalTargetHoursはNotionの目標学習時間（合計）
-            // 科目別の時間はローカルで管理するため、ここでは更新しない
-            set({
-              notionPageId: data.id,
-              examDates: {
-                FAR: data.examDates?.FAR || "",
-                AUD: data.examDates?.AUD || "",
-                REG: data.examDates?.REG || "",
-                BAR: data.examDates?.BAR || "",
-              },
-              lastSyncedAt: new Date().toISOString(),
-            })
+            const remoteExamDates = {
+              FAR: data.examDates?.FAR || "",
+              AUD: data.examDates?.AUD || "",
+              REG: data.examDates?.REG || "",
+              BAR: data.examDates?.BAR || "",
+            }
+            const hasRemoteExamDate = Object.values(remoteExamDates).some(
+              (date) => date !== ""
+            )
+
+            if (hasRemoteExamDate) {
+              // Notionから取得した試験日をローカルに反映
+              // totalTargetHoursはNotionの目標学習時間（合計）
+              // 科目別の時間はローカルで管理するため、ここでは更新しない
+              set({
+                notionPageId: data.id,
+                examDates: remoteExamDates,
+                lastSyncedAt: new Date().toISOString(),
+              })
+            } else {
+              // 試験日が全て空のレスポンスは、設定DBの空ページを引いた可能性が高い。
+              // ローカルデータ保護のため examDates は上書きしない
+              console.warn(
+                "設定の取得結果に試験日が含まれていないため、ローカルの試験日を保持します"
+              )
+              set((state) => ({
+                // 既にローカルで同期先ページを持つ場合はそれを維持する。
+                // 未設定の場合のみ、ページ重複を避けるため取得したページIDを採用する
+                notionPageId: state.notionPageId ?? data.id ?? null,
+                lastSyncedAt: new Date().toISOString(),
+              }))
+            }
           }
         } catch (error) {
           console.error("Failed to fetch settings from Notion:", error)

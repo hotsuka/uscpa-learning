@@ -8,7 +8,9 @@ export interface NotionSettings {
   examDates: Record<Subject, string | null>
 }
 
-// 設定を取得（最初の1件のみ）
+// 設定を取得（最も新しく編集された1件）
+// 設定DBに複数ページが存在しても返るページが変わらないよう、
+// last_edited_time の降順で明示的にソートする
 export async function getSettings(): Promise<NotionSettings | null> {
   const notion = getNotionClient()
   const dbIds = getDbIds()
@@ -19,11 +21,22 @@ export async function getSettings(): Promise<NotionSettings | null> {
 
   const response = await notion.databases.query({
     database_id: dbIds.settings,
-    page_size: 1,
+    // 複数ページ検出のため2件取得する（採用するのは先頭の1件のみ）
+    page_size: 2,
+    sorts: [{ timestamp: "last_edited_time", direction: "descending" }],
   })
 
   if (response.results.length === 0) {
     return null
+  }
+
+  if (response.results.length > 1 || response.has_more) {
+    console.warn(
+      "[notion/settings] 設定DBに複数ページが存在します。" +
+        "最終編集が最も新しいページを使用します: " +
+        response.results.map((r) => r.id).join(", ") +
+        (response.has_more ? " (他にも存在)" : "")
+    )
   }
 
   const page = response.results[0] as any
