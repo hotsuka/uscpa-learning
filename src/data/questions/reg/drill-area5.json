@@ -2,7 +2,7 @@
   "id": "reg-drill-area5",
   "name": "New Drill: Entity Taxation",
   "topic": "New Drill: Entity Taxation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "questions": [
     {
       "id": "reg-drill5-001",
@@ -365,6 +365,469 @@
       "explanation": "Nondeductible expenditures that are not capital expenditures reduce basis under §705(a)(2), so the partner does not later obtain a tax benefit from them. An increase in a partner's share of liabilities is treated as a contribution of money under §752(a) and increases basis. Treating either as having no effect overlooks these adjustments.",
       "explanationJa": "資本的支出でない損金不算入の支出は§705(a)(2)によりbasisを減らす（後で税効果を得ることを防ぐため）。負債の負担分の増加は§752(a)により金銭の出資とみなされbasisを増やす。どちらかを「影響なし」とするのは誤り。",
       "references": ["IRC §705(a)(2)(B)", "IRC §752(a)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-013",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Allowance versus specific charge-off",
+      "stem": "Dunmore Corp., an accrual-basis C corporation, recorded bad debt expense of $28,000 on its 2025 books. Its allowance for uncollectible trade receivables was $40,000 on January 1 and $46,000 on December 31. There were no recoveries, and the receivables had been included in income. What 2025 Schedule M-1 adjustment to book income is needed?",
+      "choices": [
+        { "label": "A", "text": "$28,000 increase" },
+        { "label": "B", "text": "$6,000 increase" },
+        { "label": "C", "text": "$6,000 decrease" },
+        { "label": "D", "text": "$22,000 decrease" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Tax allows only specific charge-offs. Charge-offs = $40,000 + $28,000 − $46,000 = $22,000. Book expense of $28,000 exceeds the $22,000 deduction, so taxable income is $6,000 higher (temporary). The $28,000 increase allows no deduction, the $6,000 decrease reverses the direction, and the $22,000 decrease deducts the charge-offs on top of book expense.",
+      "explanationJa": "税務は個別の貸倒れ（直接償却）のみ控除できる。貸倒額＝$40,000＋$28,000−$46,000＝$22,000。帳簿費用$28,000との差$6,000を加算する（一時差異）。$28,000加算は控除を全く認めない計算、$6,000減算は方向が逆、$22,000減算は帳簿費用に貸倒額を二重に引いた値。",
+      "references": ["IRC §166(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-014",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Goodwill impairment and tax amortization",
+      "stem": "On July 1, 2025, Corvane Corp., a calendar-year C corporation, bought the assets of an unrelated business in a taxable purchase that included $540,000 of goodwill. For 2025, its books recorded a $50,000 goodwill impairment loss and no goodwill amortization. What net 2025 book-tax adjustment to book income does the goodwill require?",
+      "choices": [
+        { "label": "A", "text": "$14,000 increase" },
+        { "label": "B", "text": "$50,000 increase" },
+        { "label": "C", "text": "$68,000 increase" },
+        { "label": "D", "text": "$32,000 increase" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "The impairment is not deductible: +$50,000. Tax amortization is straight-line over 180 months from the month of acquisition: $540,000 ÷ 180 × 6 = $18,000, not on the books: −$18,000. Net: +$32,000. The $14,000 figure deducts a full year ($36,000), $50,000 omits amortization, and $68,000 adds the amortization.",
+      "explanationJa": "減損は損金にならず＋$50,000。税務上の償却は取得月から180か月定額で$540,000÷180×6＝$18,000、帳簿にないので−$18,000。純額＋$32,000。$14,000は1年分$36,000を控除、$50,000は償却漏れ、$68,000は償却の符号が逆。",
+      "references": ["IRC §197(a)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-015",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Meals and entertainment trial balance review",
+      "stem": "Tarkwell Corp.'s adjusted 2025 book trial balance, for which documentation is complete, shows:\n\nRestaurant meals with clients | $24,000\nTheater tickets for clients | 10,000\nHoliday party open to all employees | 16,000\n\nThe theater tickets included no meals. All amounts are reasonable, and none were treated as compensation. What amount is added back to book income?",
+      "choices": [
+        { "label": "A", "text": "$22,000" },
+        { "label": "B", "text": "$17,000" },
+        { "label": "C", "text": "$30,000" },
+        { "label": "D", "text": "$34,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Client meals are 50% deductible, so $12,000 is added back. Client entertainment is nondeductible: $10,000. A holiday party open to all employees is a recreational expense primarily benefiting rank-and-file employees and is fully deductible. $12,000 + $10,000 = $22,000. The $17,000 figure allows half of the tickets, $30,000 also limits the party to 50%, and $34,000 disallows all client spending.",
+      "explanationJa": "顧客との飲食は50%控除なので$12,000を加算。顧客の娯楽費$10,000は全額否認。全従業員対象の懇親会は全額控除。$12,000＋$10,000＝$22,000。$17,000はチケットの半額を控除、$30,000は懇親会も50%に制限、$34,000は顧客向けを全額否認した値。",
+      "references": ["IRC §274(a)(1)", "IRC §274(n)(1)", "IRC §274(e)(4)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-016",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Accruals to related cash-basis payees",
+      "stem": "Pellbrook Corp., an accrual-basis, calendar-year C corporation, accrued the following expenses on its December 31, 2025, books. Each liability was fixed, reasonable in amount, and for services or use of money already received in 2025. Which accrual creates a 2025 book-tax difference?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "A bonus paid March 2, 2026, to a cash-basis manager who owns no Pellbrook stock"
+        },
+        {
+          "label": "B",
+          "text": "Interest paid January 20, 2026, to an unrelated cash-basis lender"
+        },
+        {
+          "label": "C",
+          "text": "A bonus paid February 10, 2026, to its cash-basis 60% shareholder-officer"
+        },
+        {
+          "label": "D",
+          "text": "Wages paid January 6, 2026, to cash-basis hourly workers who own no Pellbrook stock"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A corporation and an individual owning more than 50% in value of its stock are related. An amount owed to a related cash-basis payee is deductible only when the payee includes it in income, so the shareholder's bonus is added back in 2025 and deducted in 2026. Compensation to unrelated employees paid within 2½ months, and interest accrued to an unrelated lender, are deductible in 2025.",
+      "explanationJa": "50%超の株主個人と法人は関連者。現金主義の関連者への未払額は、相手が所得に含めた年に控除するので、株主役員の賞与は2025年に加算し2026年に控除する。非関連従業員への2.5か月以内の支払、非関連貸手への未払利息は2025年に控除でき、差異は生じない。",
+      "references": [
+        "IRC §267(a)(2)",
+        "IRC §267(b)(2)",
+        "Treas. Reg. §1.404(b)-1T"
+      ],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-017",
+      "topic": "C Corporations",
+      "subtopic": "Capital loss carryback amount",
+      "stem": "Lunsford Corp., a calendar-year C corporation, incurred its first net capital loss, $40,000, in 2025. Its net capital gains were $9,000 in 2022, $14,000 in 2023, and $0 in 2024. Taxable income in each of those years exceeded $100,000. After all permitted carrybacks, what capital loss is carried forward to 2026?",
+      "choices": [
+        { "label": "A", "text": "$40,000" },
+        { "label": "B", "text": "$26,000" },
+        { "label": "C", "text": "$37,000" },
+        { "label": "D", "text": "$17,000" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A C corporation carries a net capital loss back three years, earliest year first, then forward five. Carryback used: $9,000 + $14,000 = $23,000. Carryforward: $40,000 − $23,000 = $17,000. The $40,000 figure ignores the carryback, $26,000 uses only 2023, and $37,000 applies the individual $3,000 ordinary deduction.",
+      "explanationJa": "C法人の純キャピタルロスは古い年から3年繰戻し、その後5年繰越す。繰戻し$9,000＋$14,000＝$23,000、繰越し$40,000−$23,000＝$17,000。$40,000は繰戻し無視、$26,000は2023年分のみ使用、$37,000は個人の$3,000控除を適用した値。",
+      "references": ["IRC §1211(a)", "IRC §1212(a)(1)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-018",
+      "topic": "C Corporations",
+      "subtopic": "DRD - mixed ownership levels",
+      "stem": "Galverne Corp., a C corporation, received these 2025 dividends from taxable domestic corporations:\n\nPayor ownership | Dividend\n12% | $40,000\n25% | 60,000\n85%, affiliated group member | 30,000\n\nNo consolidated return is filed, the 100% deduction election applies where available, holding periods are met, no stock is debt financed, and taxable income limits do not bind. What amount remains in taxable income after the DRD?",
+      "choices": [
+        { "label": "A", "text": "$41,000" },
+        { "label": "B", "text": "$45,500" },
+        { "label": "C", "text": "$50,000" },
+        { "label": "D", "text": "$65,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "DRD = 50% × $40,000 + 65% × $60,000 + 100% × $30,000 = $20,000 + $39,000 + $30,000 = $89,000. Remaining: $130,000 − $89,000 = $41,000. The $45,500 figure applies 65% to every dividend, $50,000 applies 50% to the dividend from the 25%-owned payor, and $65,000 applies 50% to every dividend.",
+      "explanationJa": "DRD＝50%×$40,000＋65%×$60,000＋100%×$30,000＝$89,000。課税所得に残るのは$130,000−$89,000＝$41,000。$45,500は全配当に65%、$50,000は25%保有分に50%、$65,000は全配当に50%を適用した値。",
+      "references": ["IRC §243(a)", "IRC §243(b)", "IRC §243(c)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-019",
+      "topic": "C Corporations",
+      "subtopic": "Pre-2018 and post-2017 NOL carryforwards",
+      "stem": "Hollister Corp., a calendar-year C corporation that is neither an insurance company nor a farming business, has 2025 taxable income of $240,000 before any NOL deduction. It has unexpired NOL carryforwards of $40,000 from 2017 and $310,000 from 2022. What is its 2025 NOL deduction?",
+      "choices": [
+        { "label": "A", "text": "$192,000" },
+        { "label": "B", "text": "$232,000" },
+        { "label": "C", "text": "$200,000" },
+        { "label": "D", "text": "$160,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The 2017 NOL is fully deductible: $40,000. The 2022 NOL is limited to 80% of taxable income remaining after the 2017 NOL: 80% × ($240,000 − $40,000) = $160,000. Total: $40,000 + $160,000 = $200,000. The $192,000 figure limits both losses to 80%, $232,000 does not subtract the 2017 NOL before applying 80%, and $160,000 omits the 2017 NOL.",
+      "explanationJa": "2017年NOLは80%制限の対象外で$40,000全額控除。2022年NOLは2017年分控除後の80%、80%×($240,000−$40,000)＝$160,000が上限。合計$200,000。$192,000は両方に80%制限、$232,000は80%計算前に2017年分を引いていない、$160,000は2017年分漏れ。",
+      "references": ["IRC §172(a)(2)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-020",
+      "topic": "C Corporations",
+      "subtopic": "Accrual-basis charitable pledge deadline",
+      "stem": "On December 10, 2025, the board of Ferncastle Corp., an accrual-basis, calendar-year C corporation, authorized a cash gift to a public charity. Ferncastle obtained an extension to file its 2025 Form 1120. If it makes the required election, by what date must it pay the gift to treat it as made in 2025?",
+      "choices": [
+        { "label": "A", "text": "December 31, 2025" },
+        { "label": "B", "text": "April 15, 2026" },
+        { "label": "C", "text": "March 15, 2026" },
+        { "label": "D", "text": "October 15, 2026" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "An accrual-basis corporation may elect to treat a board-authorized gift as paid in the authorization year if it pays by the 15th day of the fourth month after year-end: April 15, 2026. A filing extension does not extend the payment date, so October 15 is too late. March 15 is the 2½-month compensation date, and December 31 is the rule without the election.",
+      "explanationJa": "発生主義法人は、取締役会が年内に承認した寄附を期末後4か月目の15日（2026年4月15日）までに支払えば、選択により承認年の寄附とできる。申告期限の延長は支払期限を延ばさないので10月15日は不可。3月15日は報酬の2.5か月ルール、12月31日は選択をしない場合の扱い。",
+      "references": ["IRC §170(a)(2)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-021",
+      "topic": "C Corporations",
+      "subtopic": "Foreign tax credit limitation",
+      "stem": "Ostrander Corp., a U.S. C corporation, has worldwide taxable income of $800,000 for 2025, computed without deducting foreign income taxes. This includes $200,000 of foreign-source general category taxable income, on which it paid $55,000 of creditable foreign income tax. It elects the credit and has no other credits or carryovers. At a 21% rate, what is its U.S. tax after the credit?",
+      "choices": [
+        { "label": "A", "text": "$126,000" },
+        { "label": "B", "text": "$113,000" },
+        { "label": "C", "text": "$156,450" },
+        { "label": "D", "text": "$168,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Tax before the credit is 21% × $800,000 = $168,000. The limit is $168,000 × $200,000 ÷ $800,000 = $42,000, below the $55,000 paid. Tax = $168,000 − $42,000 = $126,000. The $113,000 figure ignores the limit, $156,450 deducts the foreign tax instead, and $168,000 gives no relief.",
+      "explanationJa": "控除前税額は21%×$800,000＝$168,000。限度額は$168,000×$200,000÷$800,000＝$42,000で、支払額$55,000より小さい。税額は$168,000−$42,000＝$126,000。$113,000は限度額無視、$156,450は外国税を損金算入した場合、$168,000は控除なし。",
+      "references": ["IRC §901(a)", "IRC §904(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-022",
+      "topic": "C Corporations",
+      "subtopic": "Order of general business credit use",
+      "stem": "For 2025, a C corporation's general business credit limitation is less than its total available general business credits. These consist of credits carried forward from 2023, credits earned in 2025, and credits carried back from 2026. In what order are the credits used against 2025 tax?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "2025 credits, then 2023 credits, then 2026 credits"
+        },
+        {
+          "label": "B",
+          "text": "2025 credits, then 2026 credits, then 2023 credits"
+        },
+        {
+          "label": "C",
+          "text": "2023 credits, then 2025 credits, then 2026 credits"
+        },
+        {
+          "label": "D",
+          "text": "2026 credits, then 2025 credits, then 2023 credits"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 38 counts carryforwards first, then the current-year credit, then carrybacks, so the oldest credits are absorbed first: 2023, 2025, 2026. Orders that begin with the current-year or the carried-back credit would let older credits move closer to expiration.",
+      "explanationJa": "§38は繰越分→当年分→繰戻し分の順に並べ、古いものから使うので2023年→2025年→2026年。当年分や繰戻し分から始める順序は、古い控除を期限切れに近づけることになり誤り。",
+      "references": ["IRC §38(a)", "IRC §39(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-023",
+      "topic": "C Corporations",
+      "subtopic": "Current-year NOL computation",
+      "stem": "For 2025, Brackwater Corp., a C corporation, had these items:\n\nGross profit | $300,000\nDeductible operating expenses | 370,000\nCapital gains | 20,000\nCapital losses | 32,000\nCash gifts to public charities | 5,000\nNOL carryforward from 2024 | 25,000\n\nThere were no other items. What is Brackwater's 2025 net operating loss?",
+      "choices": [
+        { "label": "A", "text": "$75,000" },
+        { "label": "B", "text": "$82,000" },
+        { "label": "C", "text": "$95,000" },
+        { "label": "D", "text": "$70,000" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Operating loss = $300,000 − $370,000 = −$70,000. Capital losses offset only capital gains, so the $12,000 excess is not deductible. Contributions are limited by taxable income, which is negative, so none is allowed. The 2024 NOL is not part of the 2025 NOL. NOL = $70,000. Adding the gifts gives $75,000, adding the net capital loss gives $82,000, and adding the carryforward gives $95,000.",
+      "explanationJa": "営業損失は$300,000−$370,000＝−$70,000。キャピタルロスは同ゲインの範囲でのみ控除でき、超過$12,000は不算入。寄附は課税所得がマイナスなので控除ゼロ。2024年のNOLは当年のNOLに含めない。NOLは$70,000。$75,000は寄附、$82,000は純キャピタルロス、$95,000は繰越NOLを加えた値。",
+      "references": [
+        "IRC §172(c)",
+        "IRC §172(d)(1)",
+        "IRC §1211(a)",
+        "IRC §170(b)(2)"
+      ],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-024",
+      "topic": "C Corporations",
+      "subtopic": "Treasury stock and governmental grants",
+      "stem": "In 2025, Nordhaven Corp., a C corporation that is not a regulated utility, sold treasury stock for cash above cost and received an unrestricted cash grant from a city to relocate there. The city owns no Nordhaven stock. Is each of the following included in gross income?\n\nExcess over treasury stock cost | City grant",
+      "choices": [
+        { "label": "A", "text": "No | No" },
+        { "label": "B", "text": "No | Yes" },
+        { "label": "C", "text": "Yes | No" },
+        { "label": "D", "text": "Yes | Yes" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A corporation recognizes no gain or loss on dealing in its own stock, so the excess is excluded. A contribution by a governmental entity that is not acting as a shareholder is not an excludable contribution to capital, so the grant is taxable. Excluding the grant follows pre-2018 law.",
+      "explanationJa": "自己株式の取引では損益を認識しないので、取得原価超過額は総所得に含めない。株主でない政府機関からの拠出は「資本への拠出」の除外対象にならず、補助金は総所得に含める。補助金を除外するのは2017年以前の扱い。",
+      "references": ["IRC §1032(a)", "IRC §118(b)(2)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-025",
+      "topic": "State & Local Tax",
+      "subtopic": "Double-weighted sales factor",
+      "stem": "Iverton Corp. has $640,000 of apportionable income and no allocable income. State Q uses property, payroll, and a double-weighted sales factor. Only the factor amounts below are in thousands:\n\nFactor | State Q | Everywhere\nProperty | $300 | $1,000\nPayroll | 100 | 500\nSales | 900 | 2,000\n\nWhat is Iverton's State Q taxable income?",
+      "choices": [
+        { "label": "A", "text": "$224,000" },
+        { "label": "B", "text": "$202,667" },
+        { "label": "C", "text": "$288,000" },
+        { "label": "D", "text": "$298,667" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Factors: property 30%, payroll 20%, sales 45%. With sales counted twice: (30% + 20% + 45% + 45%) ÷ 4 = 35%. $640,000 × 35% = $224,000. Equal weighting gives $202,667, sales alone gives $288,000, and dividing the double-weighted sum by 3 gives $298,667.",
+      "explanationJa": "財産30%、給与20%、売上45%。売上を2倍にして(30＋20＋45＋45)÷4＝35%。$640,000×35%＝$224,000。$202,667は均等加重、$288,000は売上のみ、$298,667は2倍加重の合計を3で割った値。",
+      "references": ["UDITPA §9 (as modified by state law)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-026",
+      "topic": "S Corporations",
+      "subtopic": "Termination by excess passive income",
+      "stem": "Aldermoor Corp., a calendar-year S corporation, had accumulated earnings and profits from C corporation years at the end of 2023, 2024, and 2025. Passive investment income exceeded 25% of gross receipts in each of those years, the first time this occurred. It requested no relief. When does its S election terminate?",
+      "choices": [
+        { "label": "A", "text": "December 31, 2025" },
+        { "label": "B", "text": "January 1, 2025" },
+        { "label": "C", "text": "It does not terminate" },
+        { "label": "D", "text": "January 1, 2026" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "An election terminates when, for three consecutive years, the corporation has accumulated earnings and profits at year-end and passive investment income over 25% of gross receipts. Termination takes effect on the first day of the next year, January 1, 2026. It does not occur during the third year, and the corporate tax on excess passive income does not prevent it.",
+      "explanationJa": "3年連続で期末にC法人時代のE&Pがあり、かつ受動的投資所得が総収入の25%を超えると、翌年初日（2026年1月1日）にS選択は終了する。3年目の期中や期末ではない。超過受動所得税を払っても終了は避けられない。",
+      "references": ["IRC §1362(d)(3)", "IRC §1375"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-027",
+      "topic": "S Corporations",
+      "subtopic": "Distribution exceeding AAA - dividend portion",
+      "stem": "Thessaly is the sole shareholder of Marrow Corp., an S corporation with accumulated earnings and profits of $10,000 and an AAA of $12,000 on January 1, 2025. Thessaly's stock basis was $40,000. In 2025, Marrow had ordinary business income of $20,000, no other items, and distributed $50,000 cash. No special elections were made. How much of the distribution is a dividend?",
+      "choices": [
+        { "label": "A", "text": "$0" },
+        { "label": "B", "text": "$10,000" },
+        { "label": "C", "text": "$18,000" },
+        { "label": "D", "text": "$38,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "AAA before the distribution is $12,000 + $20,000 = $32,000. Of the $50,000, $32,000 is from AAA (not taxed, given basis of $60,000), the next $10,000 is a dividend from E&P, and the last $8,000 reduces remaining basis of $28,000. Dividend = $10,000. The $0 figure treats basis as the only test, $18,000 taxes the entire excess over AAA, and $38,000 is the excess over beginning AAA.",
+      "explanationJa": "分配前AAAは$12,000＋$20,000＝$32,000。分配$50,000のうち$32,000はAAAから（basis$60,000の範囲で非課税）、次の$10,000がE&Pからの配当、残り$8,000は残存basis$28,000を減らす。配当は$10,000。$0はbasisだけで判定、$18,000はAAA超過分を全額配当とし、$38,000は期首AAA超過分とした値。",
+      "references": ["IRC §1368(c)", "IRC §1368(e)(1)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-028",
+      "topic": "S Corporations",
+      "subtopic": "Stock basis - loans and guarantees",
+      "stem": "Wilhelmina, the sole shareholder of an S corporation that has never been a C corporation, had a stock basis of $25,000 on January 1, 2025. During 2025, she contributed $10,000 cash, lent the corporation $8,000, and guaranteed its $20,000 bank loan. The corporation reported ordinary business income of $22,000 and tax-exempt interest of $3,000, and distributed $17,000 cash. What is her year-end stock basis?",
+      "choices": [
+        { "label": "A", "text": "$40,000" },
+        { "label": "B", "text": "$51,000" },
+        { "label": "C", "text": "$43,000" },
+        { "label": "D", "text": "$63,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "$25,000 + $10,000 + $22,000 + $3,000 − $17,000 = $43,000. Omitting tax-exempt interest gives $40,000. The loan creates debt basis, so adding it to stock basis ($51,000) is wrong. A guarantee without payment creates no basis, so $63,000 is wrong.",
+      "explanationJa": "$25,000＋$10,000＋$22,000＋$3,000−$17,000＝$43,000。$40,000は非課税利息の漏れ。貸付は負債basisであり株式basisに入らない（$51,000は誤り）。保証だけではbasisは生じない（$63,000は誤り）。",
+      "references": ["IRC §1367(a)", "IRC §1366(d)(1)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-029",
+      "topic": "S Corporations",
+      "subtopic": "Automated diagnostic - charitable limitation",
+      "stem": "A diagnostic on a 2025 Form 1120-S notes that cash gifts to public charities on Schedule K are less than the amount in the ledger. The preparer limited the gifts to 10% of income and recorded the excess as a corporate carryover. The ledger amount is fully substantiated. How should the difference be resolved?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Report all of the gifts on Schedule K as a separately stated item"
+        },
+        {
+          "label": "B",
+          "text": "Keep the Schedule K amount and carry the excess forward for five years"
+        },
+        {
+          "label": "C",
+          "text": "Move the gifts to page 1 and deduct all of them from ordinary business income"
+        },
+        {
+          "label": "D",
+          "text": "Keep the Schedule K amount and report the excess as a nondeductible expense"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Charitable gifts of an S corporation are separately stated in full, and the limits are applied by each shareholder. The 10% limit and five-year corporate carryover apply to C corporations. Gifts are not part of ordinary business income, and the excess is not a nondeductible expense at the entity level.",
+      "explanationJa": "S法人の寄附は全額を個別記載項目として株主に通し、限度は株主側で適用する。10%制限と5年繰越はC法人の規定。寄附は通常事業所得では控除せず、超過額を法人段階で損金不算入費用にもしない。",
+      "references": ["IRC §1366(a)(1)(A)", "IRC §1363(b)(2)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-030",
+      "topic": "Partnerships",
+      "subtopic": "Outside basis with a guaranteed payment",
+      "stem": "Casimir, a general partner who shares all ordinary income 25%, had an outside basis of $44,000 on January 1, 2025. The partnership's 2025 ordinary income was $120,000 before deducting a $30,000 guaranteed payment for his services, paid in cash. The payment is a deductible business expense. He also received a $12,000 cash distribution. Liabilities did not change. What is his outside basis at year-end?",
+      "choices": [
+        { "label": "A", "text": "$24,500" },
+        { "label": "B", "text": "$62,000" },
+        { "label": "C", "text": "$54,500" },
+        { "label": "D", "text": "$84,500" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Ordinary income = $120,000 − $30,000 = $90,000; Casimir's share is 25% × $90,000 = $22,500. Basis = $44,000 + $22,500 − $12,000 = $54,500. The guaranteed payment is income to him but is not a distribution and does not itself adjust basis. The $24,500 figure subtracts it, $84,500 adds it, and $62,000 uses his share of income before the payment.",
+      "explanationJa": "通常所得は$120,000−$30,000＝$90,000、持分25%で$22,500。basis＝$44,000＋$22,500−$12,000＝$54,500。保証支払は本人の所得になるが分配ではなく、それ自体はbasisを増減させない。$24,500は保証支払を減算、$84,500は加算、$62,000は控除前所得の持分を使った値。",
+      "references": ["IRC §705(a)", "IRC §707(c)", "IRC §733"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-031",
+      "topic": "Partnerships",
+      "subtopic": "Ordinary income - partner health premiums",
+      "stem": "Juniper Grove Partners, a retail business, reports for 2025:\n\nGross profit | $310,000\nWages and rent | 130,000\nGuaranteed payment for services | 24,000\nHealth premiums for partners | 8,000\nSection 179 expense | 16,000\nInvestment interest expense | 5,000\n\nThe premiums were paid for partners' services without regard to partnership income. What is ordinary business income?",
+      "choices": [
+        { "label": "A", "text": "$132,000" },
+        { "label": "B", "text": "$148,000" },
+        { "label": "C", "text": "$143,000" },
+        { "label": "D", "text": "$156,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Premiums paid for services without regard to income are treated as guaranteed payments and are deductible: $310,000 − $130,000 − $24,000 − $8,000 = $148,000. Section 179 expense and investment interest are separately stated. Deducting §179 gives $132,000, deducting investment interest gives $143,000, and omitting the premiums gives $156,000.",
+      "explanationJa": "所得と無関係に役務の対価として払うパートナーの健康保険料は保証支払として控除できる。$310,000−$130,000−$24,000−$8,000＝$148,000。§179と投資利息は個別記載。$132,000は§179を控除、$143,000は投資利息を控除、$156,000は保険料の控除漏れ。",
+      "references": ["IRC §707(c)", "IRC §702(a)", "Rev. Rul. 91-26"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-032",
+      "topic": "Partnerships",
+      "subtopic": "Organization and syndication costs",
+      "stem": "A partnership that began business in 2025 properly made any needed election for organization costs. In reviewing its Form 1065, how should each cost be treated over its first years of operation?\n\nLegal fee for partnership agreement | Commission to sell interests",
+      "choices": [
+        { "label": "A", "text": "Amortizable | Amortizable" },
+        { "label": "B", "text": "Not deductible | Amortizable" },
+        { "label": "C", "text": "Not deductible | Not deductible" },
+        { "label": "D", "text": "Amortizable | Not deductible" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Drafting the partnership agreement is an organization cost, deductible up to the first-year limit with the remainder amortized over 180 months. Commissions for selling interests are syndication costs, which must be capitalized and can be neither deducted nor amortized.",
+      "explanationJa": "パートナーシップ契約書の作成費用は組織費で、初年度控除と残額の180か月償却ができる。持分の販売手数料はシンジケーション費用で、資産計上のままとなり控除も償却もできない。",
+      "references": ["IRC §709(a)", "IRC §709(b)", "Treas. Reg. §1.709-2"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-033",
+      "topic": "Partnerships",
+      "subtopic": "Automated diagnostic - capital accounts",
+      "stem": "A 2025 Form 1065 diagnostic shows that ending capital on Schedule M-2 is $9,000 more than total ending capital on the Schedules K-1. Both are kept on the tax basis. The ledger supports M-2, which includes $9,000 of municipal bond interest that was omitted from Schedules K and K-1. How should this be resolved?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Report it as taxable interest on Schedules K and K-1 and add it to K-1 capital"
+        },
+        {
+          "label": "B",
+          "text": "Subtract it from Schedule M-2, because nontaxable income does not affect partner capital"
+        },
+        {
+          "label": "C",
+          "text": "Report it as tax-exempt interest on Schedules K and K-1 and add it to K-1 capital"
+        },
+        {
+          "label": "D",
+          "text": "Leave all schedules unchanged, because nontaxable income is not reported on Schedule K-1"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Tax-exempt interest is separately reported on Schedules K and K-1 and increases each partner's basis and tax-basis capital, so total K-1 capital must be increased by $9,000. It is not taxable interest. Removing it from M-2 would make the correct schedule wrong, and leaving the schedules unchanged omits a required item.",
+      "explanationJa": "非課税利息もSchedule K・K-1に個別記載し、各パートナーのbasisと税務基準の資本を増やす。したがってK-1側の資本合計を$9,000増やす。課税利息ではない。M-2から除くと正しい側を誤らせ、何もしないと必要な記載が漏れる。",
+      "references": [
+        "IRC §705(a)(1)(B)",
+        "IRC §702(a)",
+        "Instructions for Form 1065"
+      ],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-034",
+      "topic": "LLC Classification",
+      "subtopic": "LLC wholly owned by a corporation",
+      "stem": "Quillmark Corp., a domestic C corporation, forms a domestic LLC and owns 100% of it. The LLC does not file Form 8832. For federal income tax purposes, how are the LLC's activities treated?",
+      "choices": [
+        { "label": "A", "text": "As those of a partnership with one partner" },
+        { "label": "B", "text": "As those of a division of Quillmark" },
+        { "label": "C", "text": "As those of a separate C corporation" },
+        {
+          "label": "D",
+          "text": "As those of an S corporation owned by Quillmark"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A domestic LLC with one owner is disregarded by default, so a corporate owner reports the activities as its own division. A partnership needs at least two members, corporate treatment would require an election, and a C corporation cannot be an S corporation shareholder.",
+      "explanationJa": "所有者が1人の国内LLCは既定で無視される事業体となり、所有者が法人なら支店・部門として扱う。パートナーシップは2人以上が必要、法人扱いには選択が必要、C法人はS法人の株主になれない。",
+      "references": [
+        "Treas. Reg. §301.7701-3(b)(1)(ii)",
+        "Treas. Reg. §301.7701-2(a)"
+      ],
       "difficulty": "basic",
       "source": "Original - REG Practice"
     }

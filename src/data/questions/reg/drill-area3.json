@@ -2,7 +2,7 @@
   "id": "reg-drill-area3",
   "name": "New Drill: Property Transactions",
   "topic": "New Drill: Property Transactions",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "questions": [
     {
       "id": "reg-drill3-001",
@@ -435,6 +435,429 @@
       "explanationJa": "購入した倉庫建物は39年資産で、40%テストの対象外。訂正後の第4四半期の割合は $50,000 ÷ ($150,000 + $50,000) = 25% で40%を超えないので、設備と什器は half-year、建物は mid-month。入力をそのままにすると建物の区分誤りが残る。訂正後も mid-quarter とするのは、建物がテストから外れる点の見落とし。15年は QIP や land improvement の年数で、購入した建物には使わない。",
       "references": ["IRC §168(c)", "IRC §168(d)(2)", "IRC §168(d)(3)"],
       "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-015",
+      "topic": "Basis of Assets",
+      "subtopic": "Bargain purchase from employer",
+      "stem": "Harlow Media sold a used van worth $15,500 to its employee, Odalys, for $9,000. The discount was compensation and was included in her wages. Odalys also paid a $400 title transfer fee. She uses the van only in her own side business. What is her initial tax basis in the van?",
+      "choices": [
+        { "label": "A", "text": "$15,500" },
+        { "label": "B", "text": "$15,900" },
+        { "label": "C", "text": "$9,400" },
+        { "label": "D", "text": "$9,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Basis equals the amount paid plus the compensation income recognized on the bargain element, plus acquisition costs: $9,000 + ($15,500 - $9,000) + $400 = $15,900. $15,500 omits the title fee, $9,400 omits the taxed discount, and $9,000 omits both.",
+      "explanationJa": "取得価額＝支払額＋給与として課税された割引額＋取得費用。$9,000 + ($15,500 − $9,000) + $400 = $15,900。$15,500 は名義変更料の漏れ、$9,400 は課税済みの割引額の漏れ、$9,000 は両方の漏れ。",
+      "references": [
+        "IRC §1012",
+        "Treas. Reg. §1.83-4(b)",
+        "Treas. Reg. §1.61-2(d)(2)"
+      ],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-016",
+      "topic": "Basis of Assets",
+      "subtopic": "Demolition of a business structure",
+      "stem": "Corvane Corp. owns land with a basis of $400,000. On the land is a storage building used in its business, with an adjusted basis of $72,000. In 2026, Corvane pays $30,000 to demolish the building so that it can construct a new plant there. How should Corvane treat the $72,000 and the $30,000?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Add both amounts to the basis of the new plant"
+        },
+        {
+          "label": "B",
+          "text": "Deduct the $72,000 and add the $30,000 to the land basis"
+        },
+        {
+          "label": "C",
+          "text": "Deduct the $72,000 and add the $30,000 to the plant basis"
+        },
+        { "label": "D", "text": "Add both amounts to the basis of the land" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Under IRC §280B, neither the demolition cost nor the loss on the demolished structure is deductible. Both are capitalized to the land, giving a land basis of $400,000 + $72,000 + $30,000 = $502,000. A deduction for the $72,000 is barred, and the plant's basis includes neither amount, even though the site was cleared for it.",
+      "explanationJa": "IRC §280B により、取壊し費用も残存簿価の損失も控除できず、両方を土地の取得価額に加算する（$400,000 + $72,000 + $30,000 = $502,000）。$72,000 の控除は認められず、新工場のための取壊しでも工場の取得価額には入らない。",
+      "references": ["IRC §280B"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-017",
+      "topic": "Basis of Assets",
+      "subtopic": "Capital improvement versus repair: adaptation",
+      "stem": "During 2026, Nakoma Foods paid the following amounts for a building it has long owned and used as a warehouse. No elections or safe harbors apply, and the work was not part of a larger project. Which cost must Nakoma capitalize?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Converting one wing from storage space to a retail showroom"
+        },
+        {
+          "label": "B",
+          "text": "Patching a leak in a small section of the existing roof"
+        },
+        {
+          "label": "C",
+          "text": "Repainting the worn interior walls of the storage area"
+        },
+        {
+          "label": "D",
+          "text": "Replacing cracked panes in three of the eighty windows"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "An amount paid to adapt a unit of property to a new or different use is an improvement and must be capitalized. Turning warehouse space into a showroom is such an adaptation. Patching a small roof leak, repainting walls, and replacing a few panes keep the building in ordinary operating condition without a betterment or the replacement of a major component, so they are repairs.",
+      "explanationJa": "資産を新しい用途・異なる用途へ適合させる支出（adaptation）は改良として資本化する。倉庫の一部をショールームに変える工事がこれに当たる。小さな雨漏りの補修、壁の塗り直し、ガラス数枚の交換は通常の使用状態を保つ修繕で、性能向上や主要部品の交換ではない。",
+      "references": [
+        "Treas. Reg. §1.263(a)-3(j), (k), (l)",
+        "Treas. Reg. §1.162-4"
+      ],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-018",
+      "topic": "Basis of Assets",
+      "subtopic": "Costs before and after placing an asset in service",
+      "stem": "Brightwell Haulage bought a used truck with a defective transmission. Before putting the truck into service, it paid to replace the transmission. After a year of use, it paid for a routine replacement of the truck's worn brake pads. No elections or safe harbors apply. How should Brightwell treat these costs?\n\nTransmission | Brake pads",
+      "choices": [
+        { "label": "A", "text": "Deduct | Capitalize" },
+        { "label": "B", "text": "Deduct | Deduct" },
+        { "label": "C", "text": "Capitalize | Deduct" },
+        { "label": "D", "text": "Capitalize | Capitalize" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Correcting a defect that existed when the property was acquired, before it is placed in service, is part of the cost of acquiring it and is capitalized. Replacing worn brake pads after a year of use keeps the truck in ordinary operating condition and replaces no major component, so it is a deductible repair. Deducting the transmission treats it as ordinary maintenance, and capitalizing the pads treats routine upkeep as an improvement.",
+      "explanationJa": "取得時からあった欠陥を使用開始前に直す費用は、取得価額として資本化する。1年使用後の摩耗したブレーキパッドの定期交換は通常の使用状態を保つもので主要部品の交換でもないため、修繕費として控除する。変速機を控除するのは通常の維持と見る誤り、パッドを資本化するのは日常の手入れを改良と見る誤り。",
+      "references": [
+        "Treas. Reg. §1.263(a)-2(d)",
+        "Treas. Reg. §1.263(a)-3(j)",
+        "Treas. Reg. §1.162-4"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-019",
+      "topic": "Basis of Assets",
+      "subtopic": "De minimis safe harbor election",
+      "stem": "Elowen LLC has no applicable financial statement. For 2026 it properly elects the de minimis safe harbor, which applies to items costing up to $2,500 each, and meets every other requirement. One invoice lists 10 desks at $1,900 each and 2 scanners at $3,000 each. All items are used in its business and last several years. What amount must be capitalized?",
+      "choices": [
+        { "label": "A", "text": "$25,000" },
+        { "label": "B", "text": "$1,000" },
+        { "label": "C", "text": "$6,000" },
+        { "label": "D", "text": "$0" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The limit is tested item by item when the invoice substantiates each item. Each $1,900 desk qualifies and is deducted. Each $3,000 scanner exceeds the limit, so its entire cost falls outside the safe harbor: 2 × $3,000 = $6,000. $25,000 wrongly tests the whole invoice, $1,000 wrongly capitalizes only the excess over the limit (2 × $500), and $0 wrongly deducts the scanners.",
+      "explanationJa": "請求書で1点ごとの金額が分かるときは1点ずつ判定する。机（各 $1,900）は控除できる。スキャナー（各 $3,000）は限度額を超えるので全額が対象外となり、2 × $3,000 = $6,000 を資本化する。$25,000 は請求書の総額で判定、$1,000 は超過分（2 × $500）だけの資本化、$0 はスキャナーまで控除した誤り。",
+      "references": ["Treas. Reg. §1.263(a)-1(f)", "Notice 2015-82"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-020",
+      "topic": "Basis of Assets",
+      "subtopic": "Holding period of gift when loss basis applies",
+      "stem": "Tobias bought stock in 2019 for $30,000. In February 2026, when the stock was worth $22,000, he gave it to his niece, Saoirse. No gift tax was paid. In November 2026, Saoirse sold the stock for $19,000. Before netting, what loss does she recognize?",
+      "choices": [
+        { "label": "A", "text": "$3,000 long-term loss" },
+        { "label": "B", "text": "$3,000 short-term loss" },
+        { "label": "C", "text": "$11,000 long-term loss" },
+        { "label": "D", "text": "$11,000 short-term loss" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Value at the gift was below the donor's basis, so the basis for loss is the gift-date value: $19,000 - $22,000 = $(3,000). Because her basis is determined by that value and not by the donor's basis, the donor's holding period does not tack. Her period begins after the gift in February 2026, so the loss is short-term. $11,000 uses the donor's $30,000 basis, and long-term treatment wrongly adds the donor's ownership period.",
+      "explanationJa": "贈与時の時価が贈与者の取得価額を下回るので、損失の計算には時価を使う：$19,000 − $22,000 = −$3,000。basis が時価で決まるため贈与者の保有期間は通算されず、2026年2月の贈与の後から数えて短期となる。$11,000 は贈与者の $30,000 を使った誤り、長期は保有期間を通算した誤り。",
+      "references": ["IRC §1015(a)", "IRC §1223(2)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-021",
+      "topic": "Basis of Assets",
+      "subtopic": "Part gift, part sale: transferee basis",
+      "stem": "Lucinda sold land to her nephew, Anton, for $95,000 cash. The land was worth $150,000, and Lucinda's adjusted basis was $70,000. The difference between value and price was a gift on which no gift tax was paid. What is Anton's initial basis in the land?",
+      "choices": [
+        { "label": "A", "text": "$150,000" },
+        { "label": "B", "text": "$70,000" },
+        { "label": "C", "text": "$125,000" },
+        { "label": "D", "text": "$95,000" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "In a transfer that is part sale and part gift, the transferee's initial basis is the greater of the amount paid ($95,000) or the transferor's adjusted basis ($70,000), plus any gift tax adjustment. The basis is therefore $95,000. $150,000 uses fair value, $70,000 applies the pure gift carryover rule, and $125,000 adds the $55,000 gift element to the donor's basis.",
+      "explanationJa": "一部売買・一部贈与では、譲受人の basis は支払額 $95,000 と譲渡人の adjusted basis $70,000 の大きい方（＋贈与税の調整）。よって $95,000。$150,000 は時価、$70,000 は全部が贈与の場合の引継ぎ、$125,000 は贈与部分 $55,000 を贈与者の basis に足した誤り。",
+      "references": ["IRC §1015(a)", "Treas. Reg. §1.1015-4(a)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-022",
+      "topic": "Basis of Assets",
+      "subtopic": "Inherited interest held jointly by spouses",
+      "stem": "Priya and Daniel, married U.S. citizens in a state without community property law, bought a lake house in 2010 for $180,000 as joint tenants with right of survivorship. It was never depreciated or improved. Daniel died in 2026, when it was worth $460,000. Alternate valuation was not elected. What is Priya's basis after his death?",
+      "choices": [
+        { "label": "A", "text": "$320,000" },
+        { "label": "B", "text": "$460,000" },
+        { "label": "C", "text": "$230,000" },
+        { "label": "D", "text": "$180,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "For a qualified joint interest of spouses, half of the property is included in the decedent's estate. Priya keeps her own half at cost, $180,000 × 50% = $90,000, and takes Daniel's half at its value at death, $460,000 × 50% = $230,000. Total basis is $320,000. $460,000 steps up both halves, as in a community property state; $230,000 omits her own half; and $180,000 gives no step-up.",
+      "explanationJa": "夫婦の適格共有では半分だけが被相続人の遺産に含まれる。Priya 自身の半分は $180,000 × 50% = $90,000、Daniel の半分は死亡時時価 $460,000 × 50% = $230,000、合計 $320,000。$460,000 は夫婦共有財産州のように全体を時価にした誤り、$230,000 は自分の半分の漏れ、$180,000 は時価への修正をしない誤り。",
+      "references": ["IRC §1014(b)(9)", "IRC §2040(b)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-023",
+      "topic": "Basis of Assets",
+      "subtopic": "Inherited stock: basis and holding period",
+      "stem": "Emeric bought stock for $52,000 two months before he died in 2026. The stock was worth $47,000 at his death. His estate did not elect alternate valuation. His daughter received the stock when it was worth $49,000 and sold it four months after his death. What are her basis and her holding period?\n\nBasis | Holding period",
+      "choices": [
+        { "label": "A", "text": "$47,000 | Long-term" },
+        { "label": "B", "text": "$47,000 | Short-term" },
+        { "label": "C", "text": "$49,000 | Short-term" },
+        { "label": "D", "text": "$52,000 | Long-term" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Inherited property takes its value at the date of death, $47,000, even when that is lower than the decedent's cost. Property with a basis set under IRC §1014 is treated as held for more than one year, so the holding period is long-term regardless of actual ownership. $49,000 uses the distribution-date value, and $52,000 carries over the decedent's cost. Short-term treatment counts only the months actually held.",
+      "explanationJa": "相続財産の basis は死亡日の時価 $47,000（被相続人の取得価額より低くても同じ）。§1014 で basis が決まる財産は1年超保有とみなされ、実際の期間に関係なく長期。$49,000 は分配日の時価、$52,000 は被相続人の取得価額を使った誤り。短期は実際の保有月数だけを数えた誤り。",
+      "references": ["IRC §1014(a)", "IRC §1223(9)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-024",
+      "topic": "Basis of Assets",
+      "subtopic": "Wash sale: acquisitions that trigger the rule",
+      "stem": "On March 10, 2026, Jovana sold 100 shares of Tesmond Corp. common stock at a loss. She considered four possible purchases, each from an unrelated party. Which purchase, if it were her only one, would cause the loss to be disallowed?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "100 Tesmond common shares, bought February 5 and still owned"
+        },
+        {
+          "label": "B",
+          "text": "Nonconvertible Tesmond bonds due in 2036, bought March 12"
+        },
+        {
+          "label": "C",
+          "text": "A call option on 100 Tesmond common shares, bought March 30"
+        },
+        {
+          "label": "D",
+          "text": "Common shares of a direct Tesmond competitor, bought March 11"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A wash sale arises when substantially identical securities, or a contract or option to acquire them, are acquired within 30 days before or after the loss sale. A call option bought on March 30, 20 days later, is covered. Shares bought on February 5 were bought 33 days earlier, outside the window. Nonconvertible bonds and the shares of a different company are not substantially identical to the common stock.",
+      "explanationJa": "損失売却の前後30日以内に、実質的に同一の証券またはその取得契約・オプションを取得すると wash sale になる。20日後（3月30日）のコールオプションは該当する。2月5日の株式は33日前で期間外。転換できない社債や他社の株式は実質的に同一でない。",
+      "references": ["IRC §1091(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-025",
+      "topic": "Basis of Assets",
+      "subtopic": "Sale of replacement shares after a wash sale",
+      "stem": "Magnus bought 100 Arvell shares on October 1, 2025, for $4,000 and sold them on March 10, 2026, for $3,100. He bought 100 Arvell shares on March 25, 2026, for $3,300 and sold them on December 15, 2026, for $5,000. He made no other Arvell trades. What is his gain on the December sale?",
+      "choices": [
+        { "label": "A", "text": "$800 short-term gain" },
+        { "label": "B", "text": "$800 long-term gain" },
+        { "label": "C", "text": "$1,700 short-term gain" },
+        { "label": "D", "text": "$1,700 long-term gain" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The March loss of $900 ($4,000 - $3,100) is disallowed because replacement shares were bought within 30 days. Their basis is $3,300 + $900 = $4,200, so the gain is $5,000 - $4,200 = $800. The holding period of the original shares (more than 5 months) tacks to that of the replacement shares (more than 8 months), exceeding one year. Short-term treatment ignores the tacking, and $1,700 ignores the disallowed loss ($5,000 - $3,300).",
+      "explanationJa": "3月の損失 $900（$4,000 − $3,100）は30日以内の買戻しで否認され、新株の basis は $3,300 + $900 = $4,200。利益は $5,000 − $4,200 = $800。旧株の保有期間（5か月超）は新株（8か月超）に通算されて1年を超え、長期となる。短期は通算の漏れ、$1,700 は否認損失の加算漏れ（$5,000 − $3,300）。",
+      "references": ["IRC §1091(a), (d)", "IRC §1223(3)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-026",
+      "topic": "Basis of Assets",
+      "subtopic": "Depreciation after conversion of a personal workshop",
+      "stem": "Rosalind built a detached workshop on her land for $117,000 and later added a $39,000 improvement, using both personally. The land is separate from these costs. In May 2026, she converted the entire workshop to use as the office of her sole proprietorship. The workshop alone was then worth $195,000. Using 39-year straight-line recovery without table rounding, what is 2026 depreciation?",
+      "choices": [
+        { "label": "A", "text": "$3,125" },
+        { "label": "B", "text": "$1,875" },
+        { "label": "C", "text": "$2,667" },
+        { "label": "D", "text": "$2,500" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Depreciable basis at conversion is the lower of adjusted basis, $117,000 + $39,000 = $156,000, or value, $195,000. Annual depreciation is $156,000 / 39 = $4,000. Under the mid-month convention, May through December is 7.5 months: $4,000 × 7.5/12 = $2,500. $3,125 uses the $195,000 value, $1,875 omits the improvement, and $2,667 counts 8 full months.",
+      "explanationJa": "転用時の償却の基礎は adjusted basis $117,000 + $39,000 = $156,000 と時価 $195,000 の低い方。年額は $156,000 ÷ 39 = $4,000。mid-month では5〜12月は7.5か月で、$4,000 × 7.5/12 = $2,500。$3,125 は時価を使用、$1,875 は改良費の漏れ、$2,667 は8か月で計算した誤り。",
+      "references": [
+        "Treas. Reg. §1.167(g)-1",
+        "Treas. Reg. §1.168(i)-4(b)",
+        "IRC §168(c), (d)(2)"
+      ],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-027",
+      "topic": "Cost Recovery",
+      "subtopic": "Second-year depreciation under mid-quarter",
+      "stem": "A calendar-year retailer's only 2025 purchase was 7-year shelving costing $80,000, placed in service on November 10, 2025. The retailer elected out of bonus depreciation, used no Section 179, and bought nothing in 2026. The relevant MACRS rates are:\nRecovery year | Half-year | Mid-Q 4th qtr\nYear 1 | 14.29% | 3.57%\nYear 2 | 24.49% | 27.55%\nWhat is depreciation on the shelving for 2026?",
+      "choices": [
+        { "label": "A", "text": "$19,592" },
+        { "label": "B", "text": "$2,856" },
+        { "label": "C", "text": "$24,896" },
+        { "label": "D", "text": "$22,040" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "All 2025 additions fell in the fourth quarter (100% > 40%), so mid-quarter applies, and that convention stays with the property for its whole recovery period. Year 2: $80,000 × 27.55% = $22,040. $19,592 switches to the half-year rate because nothing was bought in 2026, $2,856 is the 2025 amount, and $24,896 is the two-year total.",
+      "explanationJa": "2025年の取得はすべて第4四半期（100% > 40%）なので mid-quarter を使い、その convention は耐用年数の最後まで変わらない。2年目は $80,000 × 27.55% = $22,040。$19,592 は2026年に取得が無いことを理由に half-year の率へ切り替えた誤り、$2,856 は2025年分、$24,896 は2年間の合計。",
+      "references": ["IRC §168(d)(3)", "Rev. Proc. 87-57"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-028",
+      "topic": "Cost Recovery",
+      "subtopic": "Conventions for land improvements and buildings",
+      "stem": "In May 2026, Dunmore Corp. placed in service a warehouse building and, as a separate asset, an asphalt parking lot (15-year land improvement). Of the year's property tested for the mid-quarter rule, 22% was placed in service in the fourth quarter. Which MACRS conventions apply?\n\nWarehouse building | Parking lot",
+      "choices": [
+        { "label": "A", "text": "Mid-month | Half-year" },
+        { "label": "B", "text": "Mid-month | Mid-month" },
+        { "label": "C", "text": "Half-year | Half-year" },
+        { "label": "D", "text": "Half-year | Mid-month" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A warehouse is nonresidential real property, which uses the mid-month convention. A parking lot is a 15-year land improvement, not nonresidential real property for MACRS, so it follows the general convention. With 22% placed in service in the fourth quarter, not more than 40%, that convention is half-year. Giving the lot mid-month treats it as part of the building, and giving the building half-year ignores the rule for real property.",
+      "explanationJa": "倉庫は非居住用不動産なので mid-month。駐車場は15年の土地改良で、MACRS上の非居住用不動産ではなく原則の convention に従う。第4四半期の割合は22%で40%を超えないため half-year。駐車場を mid-month にするのは建物の一部と見る誤り、建物を half-year にするのは不動産の規定を見落とした誤り。",
+      "references": ["IRC §168(d)(1)–(4)", "Rev. Proc. 87-56"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-029",
+      "topic": "Cost Recovery",
+      "subtopic": "Mid-month convention in year of sale",
+      "stem": "Fairlane Corp. placed an office building in service in 2021. The building's cost, excluding land, was $1,170,000. It is recovered over 39 years using the straight-line method and the mid-month convention. Fairlane sold the building on September 3, 2026. Without table rounding, what is 2026 depreciation on the building?",
+      "choices": [
+        { "label": "A", "text": "$22,500" },
+        { "label": "B", "text": "$15,000" },
+        { "label": "C", "text": "$21,250" },
+        { "label": "D", "text": "$20,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Annual depreciation is $1,170,000 / 39 = $30,000. Under mid-month, property sold at any time in September is treated as sold in the middle of that month, so it is held 8.5 months in 2026: $30,000 × 8.5/12 = $21,250. $22,500 counts 9 full months, $15,000 uses a half year, and $20,000 counts only the 8 months before the sale month.",
+      "explanationJa": "年額は $1,170,000 ÷ 39 = $30,000。mid-month では9月のどの日に売っても月の中央で売ったとみなし、2026年は8.5か月：$30,000 × 8.5/12 = $21,250。$22,500 は9か月、$15,000 は半年、$20,000 は売却月を除く8か月で計算した誤り。",
+      "references": ["IRC §168(c), (d)(2), (d)(4)(B)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-030",
+      "topic": "Cost Recovery",
+      "subtopic": "Identifying qualified improvement property",
+      "stem": "Each expenditure below was made by the building's owner and placed in service in 2026, several years after the building was first placed in service. Each is a structural component of its building. Which is qualified improvement property?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "New interior walls and ceilings in an apartment unit"
+        },
+        {
+          "label": "B",
+          "text": "New interior walls and ceilings in a retail store"
+        },
+        {
+          "label": "C",
+          "text": "A new passenger elevator inside an office building"
+        },
+        {
+          "label": "D",
+          "text": "A new steel internal support frame in a warehouse"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Qualified improvement property is an improvement made by the taxpayer to an interior portion of nonresidential real property after the building was first placed in service. It excludes enlargements, elevators or escalators, and the internal structural framework. Walls and ceilings in a retail store qualify. The apartment unit is residential rental property, the elevator is expressly excluded, and the steel support frame is internal structural framework.",
+      "explanationJa": "QIP は、納税者が非居住用不動産の内部に、建物の使用開始後に行った改良。増床、エレベーター・エスカレーター、内部の構造骨組みは除かれる。小売店の内壁・天井は該当する。アパートは居住用、エレベーターは明文で除外、鋼製の支持枠は構造骨組みに当たる。",
+      "references": ["IRC §168(e)(6)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-031",
+      "topic": "Cost Recovery",
+      "subtopic": "Combining bonus, Section 179 and an election out",
+      "stem": "In April 2026, Solenne Corp. contracted for and placed in service a new $80,000 machine (7-year) and a new $50,000 computer system (5-year). It claimed 100% bonus depreciation on the machine, elected out of bonus for 5-year property, and expensed $20,000 of the computer system under Section 179. No limits apply. The half-year rate for 5-year property is 20%. What is the total 2026 deduction?",
+      "choices": [
+        { "label": "A", "text": "$130,000" },
+        { "label": "B", "text": "$110,000" },
+        { "label": "C", "text": "$106,000" },
+        { "label": "D", "text": "$86,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The election out of bonus is made class by class, so the machine still gets 100%: $80,000. The computer system gets $20,000 under Section 179, and the remaining $30,000 is depreciated: $30,000 × 20% = $6,000. Total: $106,000. $130,000 ignores the election out, $110,000 computes MACRS on the full $50,000, and $86,000 omits the Section 179 expense.",
+      "explanationJa": "bonus の不適用選択は耐用年数の区分ごとなので、機械には100%（$80,000）が残る。コンピューターは §179 で $20,000、残り $30,000 × 20% = $6,000。合計 $106,000。$130,000 は不適用選択の無視、$110,000 は $50,000 全額に通常償却、$86,000 は §179 の漏れ。",
+      "references": ["IRC §168(k)(1), (k)(7)", "IRC §179(a)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-032",
+      "topic": "Cost Recovery",
+      "subtopic": "Section 179: acquisition by purchase",
+      "stem": "In 2026, Cormac, a sole proprietor, acquired four used machines and placed each in service in his business, which he actively conducts. He had never used any of them before. Which machine is eligible for a Section 179 deduction?",
+      "choices": [
+        { "label": "A", "text": "A machine bought for cash from his sister" },
+        { "label": "B", "text": "A machine bought for cash from his father" },
+        { "label": "C", "text": "A machine inherited from his late uncle" },
+        {
+          "label": "D",
+          "text": "A machine bought from his wholly owned corporation"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Section 179 property must be acquired by purchase. A purchase excludes acquisitions from related persons, but family for this purpose includes only a spouse, ancestors, and lineal descendants. A sister is none of these, so her machine qualifies, and used property is allowed. A father is an ancestor, a wholly owned corporation is a related person, and inherited property is not acquired by purchase because its basis is set under IRC §1014.",
+      "explanationJa": "§179 資産は「購入」で取得する必要がある。関連者からの取得は除かれるが、ここでの家族は配偶者・直系尊属・直系卑属だけ。姉妹は含まれないので対象になり、中古でもよい。父は直系尊属、100%所有の法人は関連者、相続財産は §1014 で basis が決まるため購入に当たらない。",
+      "references": ["IRC §179(d)(1), (d)(2)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-033",
+      "topic": "Cost Recovery",
+      "subtopic": "Franchise cost with contingent annual payments",
+      "stem": "On October 1, 2026, calendar-year Wrenfield LLC began business after paying $90,000 for a 10-year franchise that starts that day. It also owes a royalty of 5% of sales, paid quarterly throughout the term, under a fixed formula. Its 2026 royalty was $6,200, paid in December. What is its total 2026 deduction for the franchise cost and the royalty?",
+      "choices": [
+        { "label": "A", "text": "$8,450" },
+        { "label": "B", "text": "$12,200" },
+        { "label": "C", "text": "$1,603" },
+        { "label": "D", "text": "$7,700" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A franchise is a Section 197 intangible amortized over 15 years regardless of its contract term: $90,000 / 180 × 3 months = $1,500. Royalties contingent on use, payable at least annually over the entire term under a fixed formula, are deductible as business expenses: $6,200. Total: $7,700. $8,450 amortizes over 10 years, $12,200 takes a full year of amortization, and $1,603 capitalizes the royalty with the initial fee.",
+      "explanationJa": "フランチャイズは §197 無形資産で、契約期間に関係なく15年償却：$90,000 ÷ 180 × 3か月 = $1,500。売上に連動し、全期間にわたり年1回以上、固定の算式で払うロイヤルティ $6,200 は事業経費として控除する。合計 $7,700。$8,450 は10年償却、$12,200 は1年分の償却、$1,603 はロイヤルティも資本化した誤り。",
+      "references": ["IRC §197(a), (d)(1)(F), (f)(4)", "IRC §1253(d)(1)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-034",
+      "topic": "Cost Recovery",
+      "subtopic": "Organizational expenditures: first-year deduction",
+      "stem": "Calendar-year Arbordale, Inc. was formed and began business on July 1, 2026. Before the end of that year, it incurred $23,000 for drafting its charter and bylaws, $4,600 for temporary directors and organizational meetings, $1,400 for state incorporation fees, and $6,000 for routine bookkeeping after opening. What is its 2026 deduction for organizational expenditures?",
+      "choices": [
+        { "label": "A", "text": "$6,000" },
+        { "label": "B", "text": "$5,800" },
+        { "label": "C", "text": "$6,600" },
+        { "label": "D", "text": "$967" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Organizational expenditures are $23,000 + $4,600 + $1,400 = $29,000. The total is under $50,000, so $5,000 is deducted at once, and the remaining $24,000 is amortized over 180 months from July: $24,000 / 180 × 6 = $800. Total: $5,800. $6,000 includes the bookkeeping, which is an ordinary operating expense; $6,600 amortizes for 12 months; and $967 omits the $5,000 deduction.",
+      "explanationJa": "組織費は $23,000 + $4,600 + $1,400 = $29,000。$50,000 以下なので $5,000 を即時控除し、残り $24,000 は7月から180か月で償却：$24,000 ÷ 180 × 6 = $800。合計 $5,800。$6,000 は開業後の記帳代（通常の営業費用）を含めた誤り、$6,600 は12か月分の償却、$967 は $5,000 の控除漏れ。",
+      "references": ["IRC §248(a), (b)", "Treas. Reg. §1.248-1"],
+      "difficulty": "intermediate",
       "source": "Original - REG Practice"
     }
   ]
