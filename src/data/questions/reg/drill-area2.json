@@ -2,7 +2,7 @@
   "id": "reg-drill-area2",
   "name": "New Drill: Business Law",
   "topic": "New Drill: Business Law",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "questions": [
     {
       "id": "reg-drill2-001",
@@ -256,6 +256,441 @@
       "explanation": "Shareholders may remove directors with or without cause unless the articles allow removal only for cause. Because the articles are silent, cause is not required. The power to remove a director belongs to the shareholders or, in limited cases, a court, so the board and the chief executive officer cannot remove a director this way.",
       "explanationJa": "定款に「正当事由がある場合に限る」との定めがない限り、株主は事由の有無を問わず取締役を解任できる。定款は沈黙しているので正当事由は不要。解任権は株主(限定的な場合は裁判所)にあり、取締役会やCEOは解任できない。",
       "references": ["RMBCA §8.08"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-011",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Insider preference",
+      "stem": "Ten months before filing a Chapter 7 petition, Lumen Co. repaid an unsecured past-due loan owed to its president. Lumen was insolvent at the time, and the president received more than in a Chapter 7 liquidation. No preference defense applies. May the trustee recover the payment?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Yes, because every payment in the prior year is recoverable"
+        },
+        { "label": "B", "text": "Yes, because the president is an insider" },
+        {
+          "label": "C",
+          "text": "No, because the payment was made over 90 days before filing"
+        },
+        {
+          "label": "D",
+          "text": "No, because the president had no security interest"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A preference may be avoided if made within 90 days before filing, or within one year if the creditor was an insider. A president is an officer and therefore an insider, so a payment ten months before filing is within reach. The other preference elements are stated. Not every payment in the prior year is recoverable, and an unsecured antecedent debt is the typical setting for a preference.",
+      "explanationJa": "偏頗行為の否認期間は通常90日だが、内部者が相手なら1年。社長は役員として内部者に当たるので、10か月前の返済も対象となり、他の要件も満たしている。過去1年の支払がすべて回収されるわけではなく、担保がないことは否認を妨げない。",
+      "references": ["11 U.S.C. §547(b)", "11 U.S.C. §101(31)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-012",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Exceptions to discharge",
+      "stem": "An individual receives a Chapter 7 discharge. Each debt below was properly listed, and any required objections were timely filed. Which debt is discharged?",
+      "choices": [
+        { "label": "A", "text": "A court-ordered child support obligation" },
+        {
+          "label": "B",
+          "text": "A judgment for injuries from driving while intoxicated"
+        },
+        {
+          "label": "C",
+          "text": "A judgment for willful and malicious injury to a rival"
+        },
+        {
+          "label": "D",
+          "text": "A judgment for negligent damage to a neighbor's fence"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "An ordinary negligence judgment is a dischargeable unsecured debt. Domestic support obligations, debts for death or injury caused by intoxicated driving, and debts for willful and malicious injury are exceptions to discharge, assuming any required proceeding is timely brought.",
+      "explanationJa": "通常の過失による損害賠償債務は免責される。扶養義務、飲酒運転による死傷の債務、故意かつ悪意による傷害の債務は免責の例外である。",
+      "references": ["11 U.S.C. §523(a)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-013",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Undersecured creditor distribution",
+      "stem": "After a Chapter 7 trustee sells Vetter Co.'s equipment for $70,000, net of sale costs, Ridge Bank, which has a perfected first lien on it for $100,000, receives that $70,000. The estate also holds $90,000 of unencumbered cash. Remaining claims are administrative expenses of $18,000, priority taxes of $12,000, and other general unsecured claims of $120,000. How much does Ridge receive in total?",
+      "choices": [
+        { "label": "A", "text": "$70,000" },
+        { "label": "B", "text": "$82,000" },
+        { "label": "C", "text": "$84,400" },
+        { "label": "D", "text": "$88,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Ridge is secured for $70,000 and has an unsecured deficiency of $100,000 − $70,000 = $30,000. Cash for general unsecured claims is $90,000 − $18,000 − $12,000 = $60,000, shared among $30,000 + $120,000 = $150,000, or 40%. Ridge receives $70,000 + ($30,000 × 40%) = $82,000. Counting only collateral gives $70,000. Ignoring the taxes gives $84,400, and ignoring both priority claims gives $88,000.",
+      "explanationJa": "Ridgeは$70,000まで担保で回収し、残る$30,000は一般無担保債権となる。一般債権への配当原資は$90,000－$18,000－$12,000＝$60,000、債権合計は$30,000＋$120,000＝$150,000なので配当率40%。総額は$70,000＋$30,000×40%＝$82,000。$70,000は不足額への配当の漏れ、$84,400は優先税の控除漏れ、$88,000は優先債権を両方とも控除しなかった額。",
+      "references": ["11 U.S.C. §506(a)", "11 U.S.C. §726"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-014",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Involuntary petition",
+      "stem": "Corbin Corp., a retailer, has nine creditors, all unsecured and unrelated to it, with undisputed, noncontingent claims. Corbin is not paying its debts as they come due. One creditor's claim exceeds the statutory minimum for an involuntary petition. Acting alone, may this creditor file an involuntary Chapter 7 petition?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Yes, because any one creditor may always file"
+        },
+        {
+          "label": "B",
+          "text": "No, because at least three creditors must file"
+        },
+        {
+          "label": "C",
+          "text": "Yes, because Corbin has fewer than 12 creditors"
+        },
+        {
+          "label": "D",
+          "text": "No, because a corporation cannot be an involuntary debtor"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "If there are fewer than 12 qualifying creditors, one or more whose qualifying claims reach the statutory minimum may file an involuntary petition. Three petitioning creditors are required only when there are 12 or more, so one creditor may not always file alone. Corporations other than excluded types, such as banks and railroads for Chapter 7, may be involuntary debtors.",
+      "explanationJa": "対象債権者が12人未満なら、法定最低額以上の債権を持つ1人以上で強制破産を申し立てられる。3人必要なのは12人以上の場合なので、常に1人でよいわけではない。銀行や鉄道などの除外対象を除き、法人も強制破産の債務者になりうる。",
+      "references": ["11 U.S.C. §303(b)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-015",
+      "topic": "Contracts",
+      "subtopic": "Risk of loss on nonconforming goods",
+      "stem": "A merchant seller contracted to ship grade 1 steel \"F.O.B. seller's city.\" The seller delivered grade 3 steel to the carrier, giving the buyer a right to reject it. The contract did not limit that right. A fire destroyed the steel in transit before any cure or acceptance. Under UCC Article 2, who bore the risk of loss?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "The seller, because the goods did not conform to the contract"
+        },
+        {
+          "label": "B",
+          "text": "The buyer, because risk passed on delivery to the carrier"
+        },
+        {
+          "label": "C",
+          "text": "The buyer, because title passed at the seller's city"
+        },
+        {
+          "label": "D",
+          "text": "Both parties equally, because neither was at fault for the fire"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Normally risk passes to the buyer on due delivery to the carrier under a shipment contract. Under UCC 2-510(1), however, if the tender so fails to conform as to give a right of rejection, risk stays with the seller until cure or acceptance. Passage of title does not control risk of loss, and Article 2 does not split the loss because the fire was accidental.",
+      "explanationJa": "発送地契約では通常、運送人への引渡しで危険が買主に移る。しかしUCC 2-510(1)により、拒絶権を生じる不適合があれば、治癒または受領まで売主が危険を負う。権原の移転で危険負担は決まらず、火災に過失がないことを理由に折半する規定もない。",
+      "references": ["UCC 2-509(1)", "UCC 2-510(1)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-016",
+      "topic": "Contracts",
+      "subtopic": "Merchant confirmation",
+      "stem": "Two merchants orally agreed to a sale of shelving for $9,000. Four days later, the seller mailed a signed confirmation stating the quantity and price. The buyer received it the next day, knew its contents, signed nothing, and did not respond for a month. Nothing was paid or shipped. Can the buyer successfully raise the statute of frauds?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "No, because merchants' oral contracts are always enforceable"
+        },
+        {
+          "label": "B",
+          "text": "Yes, because the buyer did not sign a writing"
+        },
+        {
+          "label": "C",
+          "text": "Yes, because no goods were delivered and no price was paid"
+        },
+        {
+          "label": "D",
+          "text": "No, because the buyer did not object within 10 days of receipt"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Between merchants, a signed confirmation sufficient against the sender satisfies the statute against a recipient who has reason to know its contents and does not give written objection within 10 days of receipt. The buyer's own signature, delivery, and payment are then unnecessary. Merchants' contracts for $500 or more are otherwise subject to the writing requirement.",
+      "explanationJa": "商人間では、送付者に対して有効な署名入りの確認書を受け取り、内容を知りうる者が10日以内に書面で異議を述べないと、受領者に対しても詐欺防止法の要件が満たされる。この場合、買主の署名、引渡し、支払は不要。商人間でも$500以上の売買には原則として書面要件がある。",
+      "references": ["UCC 2-201(2)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-017",
+      "topic": "Contracts",
+      "subtopic": "Revocation of acceptance",
+      "stem": "A buyer accepted a machine after a careful inspection. A month later, a hidden defect that substantially impaired the machine's value to the buyer appeared. The machine was otherwise unchanged, and the buyer promptly notified the seller. The seller is unable to cure, and the contract does not limit remedies. Under UCC Article 2, the buyer may",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Reject the machine as if it had never been accepted"
+        },
+        {
+          "label": "B",
+          "text": "Revoke acceptance and recover the price paid"
+        },
+        {
+          "label": "C",
+          "text": "Recover only if the seller knew of the defect"
+        },
+        {
+          "label": "D",
+          "text": "Keep the machine without liability for its price"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "UCC 2-608 permits revocation of acceptance when a substantial impairment was reasonably hard to discover before acceptance and notice is timely. A buyer who justifiably revokes may recover the price paid. Rejection must precede acceptance, recovery does not depend on the seller's knowledge, and a buyer who keeps accepted goods owes the price less any damages.",
+      "explanationJa": "UCC 2-608では、受領前に発見しにくかった欠陥が価値を著しく損ない、適時に通知すれば、受領を撤回して代金を取り戻せる。拒絶は受領前に行うもので、売主の認識は要件ではない。受領品を保持するなら、損害額を控除した代金を負担する。",
+      "references": ["UCC 2-608", "UCC 2-711(1)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-018",
+      "topic": "Contracts",
+      "subtopic": "Acceptance after rejection",
+      "stem": "By mail, Faris offered to design a website for Wynn. On May 3, Wynn mailed a rejection. On May 4, Wynn changed plans and emailed an acceptance, an authorized method, which Faris read that day. The rejection arrived May 6. Under common law, a contract was",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Formed on May 3, when Wynn first replied to the offer"
+        },
+        {
+          "label": "B",
+          "text": "Not formed, because the rejection took effect on mailing"
+        },
+        {
+          "label": "C",
+          "text": "Formed on May 4, when Faris received the acceptance"
+        },
+        {
+          "label": "D",
+          "text": "Not formed, because the rejection was sent before the acceptance"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A rejection is effective on receipt. When a rejection is sent before an acceptance, the dispatch rule is not applied in the usual way; the first of the two to reach the offeror controls. The acceptance arrived May 4, before the rejection arrived May 6, so a contract arose May 4. A mailed rejection is not an acceptance and did not end the offer on dispatch.",
+      "explanationJa": "拒絶は到達時に効力を生じる。拒絶の発送後に承諾を送った場合は、先に申込者に到達した方が効力を持つ。承諾は5月4日に到達し、拒絶の到達は6日なので、契約は5月4日に成立した。5月3日の返事は承諾ではなく、発送だけで申込みを終わらせもしない。",
+      "references": ["Restatement (Second) of Contracts §40"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-019",
+      "topic": "Contracts",
+      "subtopic": "Breach of an accord",
+      "stem": "Dorado owed Kessler an undisputed $8,000 for past services. In a valid accord, Kessler agreed to take a specific painting instead, and Dorado agreed to deliver it in 30 days. The parties did not intend the accord itself to discharge the debt. Dorado never delivered the painting. Kessler may",
+      "choices": [
+        { "label": "A", "text": "Sue only on the accord" },
+        { "label": "B", "text": "Sue only on the original debt" },
+        {
+          "label": "C",
+          "text": "Not sue, because the accord discharged the debt"
+        },
+        {
+          "label": "D",
+          "text": "Sue on either the original debt or the accord"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "An unperformed accord suspends the original duty until satisfaction. If the obligor breaches the accord, the obligee may enforce either the original duty or the accord. Discharge comes from performance, unless the parties intended a substituted contract, which the facts exclude.",
+      "explanationJa": "代物による和解合意は、履行されるまで元の債務を停止させるだけである。債務者が合意に違反すれば、債権者は元の債務と合意のどちらでも請求できる。更改的な代替契約とする意図はなく、履行もないので、債務は消滅していない。",
+      "references": ["Restatement (Second) of Contracts §281"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-020",
+      "topic": "Contracts",
+      "subtopic": "Substantial performance",
+      "stem": "Under a common law contract, a contractor built a warehouse. Acting in good faith, the contractor installed a few door handles of the wrong brand but met every other term. The contract did not make the brand an express condition. The contractor is entitled to",
+      "choices": [
+        { "label": "A", "text": "The contract price less the owner's damages" },
+        { "label": "B", "text": "The full contract price with no reduction" },
+        { "label": "C", "text": "Nothing until every handle is replaced" },
+        { "label": "D", "text": "Only the cost of the materials used" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A good faith contractor who substantially performs may recover the contract price less damages caused by the minor breach. Full price ignores the owner's damages. Withholding all payment would fit a material breach or failure of an express condition, and recovery is not limited to material cost.",
+      "explanationJa": "善意で実質的な履行をした請負人は、契約代金から軽微な違反による損害を差し引いた額を請求できる。全額では損害が反映されない。全額の支払拒否は重大な違反や明示の条件の不成就の場合であり、材料費だけに限られることもない。",
+      "references": ["Restatement (Second) of Contracts §§237, 241"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-021",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Lapse of a financing statement",
+      "stem": "Alder Bank properly filed a financing statement on a business debtor's equipment on March 10, 2021, and Birch Bank did so on August 4, 2023. Each had a valid security interest by its filing date. Alder filed a continuation statement on June 2, 2025, and made no later filing. Neither had possession. Birch filed nothing further. Who had priority on April 1, 2026?",
+      "choices": [
+        { "label": "A", "text": "Birch, because later filings always prevail" },
+        {
+          "label": "B",
+          "text": "Birch, because Alder's financing statement lapsed"
+        },
+        {
+          "label": "C",
+          "text": "Alder, because its continuation was filed before lapse"
+        },
+        {
+          "label": "D",
+          "text": "Alder, because it was the first to file and perfect"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A financing statement lapses after five years unless a continuation is filed within the six months before lapse. Alder's window was September 10, 2025 through March 10, 2026, so its June 2, 2025 filing was premature and ineffective. On lapse, Alder became unperfected and is treated as never perfected against Birch, a purchaser for value. Absent lapse, the first to file or perfect would prevail, so later filings do not always win.",
+      "explanationJa": "融資届出書は5年で失効し、更新書は失効前6か月以内に提出する。Alderの期間は2025年9月10日から2026年3月10日であり、2025年6月2日の提出は早すぎて無効。失効により、対価を払った取得者であるBirchに対しては初めから対抗要件がなかったものと扱われる。失効がなければ先の届出が優先するので、後の届出が常に優先するわけではない。",
+      "references": ["UCC 9-515(c)-(d)", "UCC 9-322(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-022",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Buyer in ordinary course",
+      "stem": "A bank has a perfected security interest in a furniture store's inventory. A consumer buys a sofa from the store in the ordinary course of business and takes it home. The consumer knows of the bank's interest but not of any breach of its terms. The consumer takes the sofa",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Subject to the interest, because the bank had perfected"
+        },
+        {
+          "label": "B",
+          "text": "Subject to the interest, because the consumer knew of it"
+        },
+        {
+          "label": "C",
+          "text": "Subject to the interest, unless the store repays the bank"
+        },
+        { "label": "D", "text": "Free of the bank's security interest" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A buyer in ordinary course takes free of a security interest created by the seller, even if it is perfected and the buyer knows it exists. The buyer would lose this protection by knowing the sale violated the secured party's rights. Repayment of the bank is not a condition of the protection.",
+      "explanationJa": "通常の営業過程の買主は、売主が設定した担保権について、対抗要件があり、存在を知っていても、その負担なく取得する。売却が担保権者の権利を侵害すると知っていた場合は別。銀行への返済は保護の条件ではない。",
+      "references": ["UCC 9-320(a)", "UCC 1-201(b)(9)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-023",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Release of collateral",
+      "stem": "An uncompensated surety guaranteed a $50,000 loan that was also secured by the borrower's truck. Without the surety's consent, the lender released its lien on the truck, then worth $20,000. The borrower later defaulted on the entire loan and had no assets. The surety had not waived any defense. The surety's liability is",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Unaffected, because the loan was not changed"
+        },
+        {
+          "label": "B",
+          "text": "Eliminated, because the lender released collateral"
+        },
+        { "label": "C", "text": "Reduced by the value of the released truck" },
+        { "label": "D", "text": "Limited to the value of the released truck" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A creditor's release of collateral without consent impairs the surety's right to reach that collateral, so the surety is discharged to the extent of the resulting loss, here $20,000. The surety remains liable for $30,000. Full discharge exceeds the harm, no reduction ignores the impairment, and the truck's value measures the reduction rather than the remaining liability.",
+      "explanationJa": "債権者が保証人の同意なく担保を解放すると、保証人はその担保からの回収を失う。このため失った価値$20,000の範囲で免責され、$30,000の責任は残る。全部の免責は損害を超え、減額なしでは担保の毀損が反映されない。トラックの価値は減額分であり、責任の上限ではない。",
+      "references": ["Restatement (Third) of Suretyship & Guaranty §42"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-024",
+      "topic": "Agency",
+      "subtopic": "Undisclosed principal",
+      "stem": "Acting within actual authority and in the agent's own name, Teller signed a supply contract on behalf of Orion Co. The supplier did not know that Teller was an agent. Orion failed to pay. Whom may the supplier hold liable on the contract?",
+      "choices": [
+        { "label": "A", "text": "Either Teller or Orion" },
+        { "label": "B", "text": "Orion only" },
+        { "label": "C", "text": "Teller only" },
+        { "label": "D", "text": "Neither Teller nor Orion" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "An agent who contracts for an undisclosed principal is a party to the contract and is personally liable. The principal is also liable because the agent acted with actual authority, even though the supplier did not know of the principal. Limiting liability to the principal would fit a disclosed principal.",
+      "explanationJa": "本人を明かさずに契約した代理人は、契約当事者として個人責任を負う。代理人に実際の権限があるので、相手方が本人を知らなくても本人も責任を負う。本人だけの責任となるのは、本人が開示されていた場合である。",
+      "references": ["Restatement (Third) of Agency §6.03"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-025",
+      "topic": "Agency",
+      "subtopic": "Ratification without full knowledge",
+      "stem": "Without any authority, Rowan signed a lease for Quill Co. Quill's president approved the lease in writing, justifiably unaware that Rowan had agreed to a large exit fee. On first learning of the fee, Quill promptly disavowed the lease. It had received no benefits, and the landlord had not changed position. Is Quill bound?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "No, because an unauthorized act can never be ratified"
+        },
+        {
+          "label": "B",
+          "text": "Yes, because Quill approved the lease in writing"
+        },
+        { "label": "C", "text": "Yes, except for the undisclosed exit fee" },
+        {
+          "label": "D",
+          "text": "No, because Quill did not know all material facts"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Ratification generally requires knowledge of all material facts. Quill justifiably lacked knowledge of a material term and promptly disavowed, so it is not bound. Unauthorized acts can be ratified by a fully informed principal. Written approval does not replace knowledge, and a principal must ratify the whole transaction rather than keep only favorable terms.",
+      "explanationJa": "追認には原則として重要事実をすべて知っていることが必要。Quillは重要な条項を正当に知らず、速やかに否認したので拘束されない。事実を知る本人なら無権限の行為も追認できる。書面の承認は認識の代わりにならず、取引の一部だけの追認もできない。",
+      "references": ["Restatement (Third) of Agency §§4.06, 4.07"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-026",
+      "topic": "Federal Laws & Regulations",
+      "subtopic": "Federal unemployment tax",
+      "stem": "A private employer is subject to the federal unemployment tax (FUTA). Which statement describes this tax?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "It is withheld from wages and matched by the employer"
+        },
+        {
+          "label": "B",
+          "text": "It is withheld from wages with no employer share"
+        },
+        {
+          "label": "C",
+          "text": "It is imposed on the employer and is not withheld from wages"
+        },
+        {
+          "label": "D",
+          "text": "It is imposed on an employee's self-employment income"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "FUTA is an excise tax on the employer alone, computed on wages up to a statutory base. It is not withheld from employees. Social Security tax is both withheld and matched, federal income tax is withheld with no employer share, and self-employment income is subject to a separate tax.",
+      "explanationJa": "FUTAは雇用主だけに課され、法定上限までの賃金に基づいて計算する。従業員の賃金からは控除しない。控除と同額負担の両方があるのは社会保障税など、控除だけなのは連邦所得税であり、自営業所得には別の税が課される。",
+      "references": ["IRC §3301", "IRC §3306"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill2-027",
+      "topic": "Business Structure",
+      "subtopic": "Promoter liability",
+      "stem": "Before Solace, Inc. was formed, its promoter signed an office lease for the corporation to be formed. The lease did not address the promoter's liability. After incorporation, Solace's board formally adopted the lease. The landlord did not agree to release anyone. Who is liable on the lease?",
+      "choices": [
+        { "label": "A", "text": "Solace only" },
+        { "label": "B", "text": "Both the promoter and Solace" },
+        { "label": "C", "text": "The promoter only" },
+        { "label": "D", "text": "Neither the promoter nor Solace" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A promoter is personally liable on a preincorporation contract unless the parties agree otherwise. The corporation becomes liable on adoption, but adoption alone does not release the promoter; a novation is required. Sole liability of Solace would need a novation, and sole liability of the promoter ignores the adoption.",
+      "explanationJa": "設立前契約では、別段の合意がなければ発起人が個人責任を負う。会社は契約の採用によって責任を負うが、それだけでは発起人は免責されず、更改が必要となる。会社だけの責任とするには更改が必要であり、発起人だけの責任とするのは会社の採用を見落としている。",
+      "references": ["Revised Model Business Corporation Act §2.04"],
       "difficulty": "basic",
       "source": "Original - REG Practice"
     }

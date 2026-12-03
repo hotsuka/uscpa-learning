@@ -2,7 +2,7 @@
   "id": "reg-drill-area4",
   "name": "New Drill: Individual Taxation",
   "topic": "New Drill: Individual Taxation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "questions": [
     {
       "id": "reg-drill4-001",
@@ -356,6 +356,567 @@
       "explanationJa": "まず税額 $1,000 に充て、未使用額は $1,200。還付できるのは、未使用額 $1,200、上限 $1,700、15% ×（$14,500 − $2,500）= $1,800 のうち最小の $1,200。$1,700 と $1,800 は他の限度額で最小ではない。$2,200 は税額に充てずに全額還付した誤り。",
       "references": ["IRC §24(d)", "IRC §24(h)"],
       "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-017",
+      "topic": "Gross Income",
+      "subtopic": "Taxable Social Security benefits",
+      "stem": "Retirees Wendeline and Baldric file jointly. They received a $26,000 taxable pension, $5,000 of tax-exempt municipal bond interest, and $16,000 of Social Security benefits, with no other income or adjustments. For joint filers, the base amount is $32,000 and the adjusted base amount is $44,000. What amount of the benefits is included in gross income?",
+      "choices": [
+        { "label": "A", "text": "$1,000" },
+        { "label": "B", "text": "$3,500" },
+        { "label": "C", "text": "$8,000" },
+        { "label": "D", "text": "$13,600" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Provisional income is $26,000 + $5,000 + 50% × $16,000 = $39,000, which is between the base and adjusted base amounts. The taxable portion is the lesser of 50% × ($39,000 − $32,000) = $3,500 or 50% × $16,000 = $8,000, so $3,500. $1,000 leaves tax-exempt interest out of provisional income. $8,000 includes half of the benefits without comparing it with the excess. $13,600 is the 85% ceiling, which applies only at higher income levels.",
+      "explanationJa": "暫定所得は $26,000 + $5,000 + $16,000 × 50% = $39,000 で、base amount と adjusted base amount の間にある。課税額は 50% × ($39,000 − $32,000) = $3,500 と給付の半額 $8,000 の小さい方で $3,500。$1,000 は非課税利子を暫定所得に入れ忘れた値。$8,000 は給付の半額をそのまま課税した値。$13,600 は所得がさらに高い場合の85%上限。",
+      "references": ["IRC §86(a)-(c)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-018",
+      "topic": "Gross Income",
+      "subtopic": "Diagnostic: Treasury and municipal interest",
+      "stem": "A diagnostic check flagged interest on a draft Form 1040 that reports $2,320 as tax-exempt and $640 as taxable. The source documents show:\nPayer | Interest\nCommunity bank savings account | $640\nCounty general obligation bonds | $1,500\nU.S. Treasury notes | $820\nWhich amounts should be reported?",
+      "choices": [
+        { "label": "A", "text": "Tax-exempt $2,320; taxable $640" },
+        { "label": "B", "text": "Tax-exempt $820; taxable $2,140" },
+        { "label": "C", "text": "Tax-exempt $0; taxable $2,960" },
+        { "label": "D", "text": "Tax-exempt $1,500; taxable $1,460" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Interest on general obligation bonds of a county is tax-exempt ($1,500). U.S. Treasury interest is exempt from state income tax but is taxable for federal purposes, so taxable interest is $640 + $820 = $1,460. Leaving $2,320 as tax-exempt repeats the draft's error on Treasury notes. Treating $820 as tax-exempt reverses the two bond types. Reporting $2,960 as taxable ignores the municipal bond exclusion.",
+      "explanationJa": "郡の一般財源債の利子 $1,500 は連邦所得税で非課税。米国債の利子は州所得税では非課税だが連邦では課税なので、課税利子は $640 + $820 = $1,460。非課税 $2,320 のままにするのはドラフトの誤りの放置。$820 を非課税とするのは両者を逆にした誤り。$2,960 全額課税は地方債利子の非課税を無視した誤り。",
+      "references": ["IRC §103(a)", "IRC §61(a)(4)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-019",
+      "topic": "Gross Income",
+      "subtopic": "Life insurance proceeds in installments",
+      "stem": "Theodora was the original beneficiary of her late husband's $240,000 life insurance policy. She elected, instead of a lump sum, to receive the proceeds in 12 equal annual installments of $25,000. The insured's employer did not own the policy. What amount of each installment is included in Theodora's gross income?",
+      "choices": [
+        { "label": "A", "text": "$0" },
+        { "label": "B", "text": "$5,000" },
+        { "label": "C", "text": "$20,000" },
+        { "label": "D", "text": "$25,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The death benefit is excluded, but interest paid on proceeds held by the insurer is taxable. The excluded part of each installment is $240,000 ÷ 12 = $20,000, so $25,000 − $20,000 = $5,000 is included. $0 extends the exclusion to the interest. $20,000 is the excluded part. $25,000 ignores the exclusion altogether.",
+      "explanationJa": "死亡保険金は非課税だが、保険会社に置かれた保険金に付く利息部分は課税。各回の非課税部分は $240,000 ÷ 12 = $20,000 なので、$25,000 − $20,000 = $5,000 が総所得に入る。$0 は利息まで非課税とした誤り。$20,000 は非課税部分の額。$25,000 は非課税規定を無視した値。",
+      "references": ["IRC §101(a)(1)", "IRC §101(d)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-020",
+      "topic": "Gross Income",
+      "subtopic": "Nonqualified Roth IRA distribution",
+      "stem": "Balthazar, age 45 and in good health, opened his only Roth IRA 10 years ago and has contributed $30,000 in total, with no conversions, rollovers, or earlier distributions. When the account was worth $38,000, he withdrew $33,000 to buy a car. How is the withdrawal treated?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "The entire $33,000 is excluded because the five-year period was met"
+        },
+        {
+          "label": "B",
+          "text": "$3,000 is taxed, with no 10% additional tax because of the 10-year holding"
+        },
+        {
+          "label": "C",
+          "text": "$6,947 is taxed, and the 10% additional tax applies to that amount"
+        },
+        {
+          "label": "D",
+          "text": "$3,000 is taxed, and the 10% additional tax applies to that amount"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A distribution at age 45 to buy a car is not qualified. Roth IRA distributions come first from regular contributions, so $30,000 is tax-free and $33,000 − $30,000 = $3,000 is earnings subject to income tax and the 10% additional tax. Excluding everything requires a qualifying event as well as the five-year period. A long holding period is not an exception to the additional tax. $6,947 ($33,000 × $8,000 ÷ $38,000) prorates, which applies to traditional IRAs with basis.",
+      "explanationJa": "45歳で車の購入のための引出しは適格分配ではない。Roth IRA の分配はまず拠出額から出たものとされるので $30,000 は非課税、$33,000 − $30,000 = $3,000 が収益で、所得税と10%の追加税がかかる。5年要件だけでは全額非課税にならず、59歳半などの事由も必要。保有年数は追加税の例外ではない。$6,947 は basis のある traditional IRA の按分計算。",
+      "references": ["IRC §408A(d)", "IRC §72(t)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-021",
+      "topic": "Gross Income",
+      "subtopic": "State tax refund and the tax benefit rule",
+      "stem": "Last year Melisande, single, itemized deductions of $16,200, including $6,000 of state income tax, her only state or local tax, which was below the deduction limit. Her standard deduction would have been $15,500, and her taxable income was well above zero. This year she received a $1,100 refund of that state income tax. What amount is included in gross income this year?",
+      "choices": [
+        { "label": "A", "text": "$0" },
+        { "label": "B", "text": "$400" },
+        { "label": "C", "text": "$700" },
+        { "label": "D", "text": "$1,100" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A refund is income only to the extent that the earlier deduction produced a tax benefit. Itemizing gave her only $16,200 − $15,500 = $700 more than the standard deduction, so $700 of the $1,100 refund is included. $400 ($1,100 − $700) is the part excluded. $0 would be correct only if she had used the standard deduction. $1,100 assumes the entire refund had produced a benefit.",
+      "explanationJa": "還付金は前年の控除で税の便益を受けた範囲でのみ所得になる。項目別控除が標準控除を上回ったのは $16,200 − $15,500 = $700 なので、$1,100 のうち $700 を算入する。$400（$1,100 − $700）は除外される側の額。$0 は標準控除を選んでいた場合の扱い。$1,100 は全額が便益を生んだとみなした誤り。",
+      "references": ["IRC §111(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-022",
+      "topic": "Gross Income",
+      "subtopic": "Virtual currency spent on property",
+      "stem": "Isaura held virtual currency as an investment in one wallet and properly uses first-in, first-out identification. Her only purchases were:\nPurchase date | Units | Cost per unit\nJanuary 10, Year 1 | 3 | $500\nNovember 5, Year 1 | 3 | $900\nOn June 20, Year 2, she gave 4 units, worth $1,200 each, to a dealer for a motorcycle. What gain does she recognize?",
+      "choices": [
+        { "label": "A", "text": "$2,100 long-term and $300 short-term" },
+        { "label": "B", "text": "$2,400 long-term and $0 short-term" },
+        { "label": "C", "text": "$0 long-term and $2,400 short-term" },
+        { "label": "D", "text": "$700 long-term and $900 short-term" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Spending virtual currency is a sale of property. FIFO uses the 3 January units, held more than one year: 3 × ($1,200 − $500) = $2,100 long-term. The fourth unit, bought in November, was held less than one year: $1,200 − $900 = $300 short-term. Treating all $2,400 as either long-term or short-term ignores the separate holding period of each unit. $700 and $900 result from using the 3 November units and only 1 January unit, as if last-in, first-out.",
+      "explanationJa": "仮想通貨での支払いは財産の譲渡として扱う。FIFO で1月取得の3単位（1年超保有）が先に出て、3 × ($1,200 − $500) = $2,100 が長期。4単位目は11月取得で1年以内なので $1,200 − $900 = $300 が短期。$2,400 を全部長期または全部短期とするのは単位ごとの保有期間を無視した誤り。長期 $700・短期 $900 は後入先出で11月の3単位と1月の1単位を使った値。",
+      "references": ["IRC §1001", "IRC §1222", "Notice 2014-21"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-023",
+      "topic": "Gross Income",
+      "subtopic": "Rollover after mandatory withholding",
+      "stem": "After leaving her job at age 50, Rosamund requested a $50,000 distribution of pretax amounts from her former employer's 401(k) plan. The plan withheld 20% for federal income tax and paid her $40,000. Thirty days later she deposited the $40,000 in a traditional IRA and added no other funds. What amount is included in gross income?",
+      "choices": [
+        { "label": "A", "text": "$0" },
+        { "label": "B", "text": "$10,000" },
+        { "label": "C", "text": "$40,000" },
+        { "label": "D", "text": "$50,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The distribution is $50,000, including the $10,000 withheld. Only the $40,000 deposited within 60 days is rolled over, so $50,000 − $40,000 = $10,000 is included. She could have avoided this by replacing the withheld amount with other funds. $0 treats the withholding as rolled over. $40,000 taxes the part rolled over. $50,000 ignores the rollover.",
+      "explanationJa": "分配額は源泉徴収された $10,000 を含む $50,000。60日以内に IRA に入れた $40,000 だけがロールオーバーとなり、$50,000 − $40,000 = $10,000 を総所得に算入する。源泉分を自己資金で補えば課税を避けられた。$0 は源泉分もロールオーバーしたとみた誤り。$40,000 はロールオーバーした側を課税した値。$50,000 はロールオーバーを無視した値。",
+      "references": ["IRC §402(c)", "IRC §3405(c)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-024",
+      "topic": "Pass-Through Reporting",
+      "subtopic": "Health premiums of an S corporation shareholder",
+      "stem": "Leopold works for an S corporation and owns 30% of its stock. Under its plan, the corporation paid the $9,000 premium for his health insurance. His wages from it far exceed $9,000, and neither he nor his spouse is eligible for any other employer plan. How is the premium treated on his Form 1040?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Included in wages and deducted as an adjustment to income"
+        },
+        {
+          "label": "B",
+          "text": "Excluded from wages and not otherwise deducted on the return"
+        },
+        {
+          "label": "C",
+          "text": "Included in wages and deducted only as an itemized medical expense"
+        },
+        {
+          "label": "D",
+          "text": "Excluded from wages and deducted as an adjustment to income"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A more-than-2% shareholder is treated like a partner for fringe benefits, so the premium is included in his Form W-2 wages. He may then deduct it above the line as self-employed health insurance because he has enough wages and no other subsidized coverage. Exclusion from wages applies to rank-and-file employees, not to a 30% owner. Limiting him to an itemized medical expense ignores the self-employed health insurance deduction. Excluding and also deducting it would give a double benefit.",
+      "explanationJa": "2%超株主は福利厚生についてパートナーと同様に扱われ、保険料は W-2 の賃金に算入される。賃金が十分で他の補助つき制度もないため、自営業者健康保険控除として AGI 前で控除できる。賃金からの除外は一般従業員の扱い。項目別医療費のみとするのはこの控除を見落とした誤り。除外したうえに控除もすると二重の便益になる。",
+      "references": ["IRC §1372", "IRC §162(l)(5)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-025",
+      "topic": "Pass-Through Reporting",
+      "subtopic": "S corporation income for a midyear shareholder",
+      "stem": "Eudora bought 25% of a calendar-year S corporation's stock and held it for the last 146 days of a 365-day year. The corporation, always an S corporation, had $292,000 of ordinary business income for the full year and did not elect to close its books. Eudora also received a $10,000 cash distribution, which was less than her stock basis. What total income does she report from the corporation?",
+      "choices": [
+        { "label": "A", "text": "$10,000" },
+        { "label": "B", "text": "$29,200" },
+        { "label": "C", "text": "$39,200" },
+        { "label": "D", "text": "$73,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "S corporation income is allocated per share, per day: $292,000 ÷ 365 × 146 × 25% = $29,200. The distribution is a tax-free reduction of stock basis. $10,000 taxes the distribution instead of the share of income. $39,200 adds the distribution to the income. $73,000 (25% × $292,000) ignores the part-year holding.",
+      "explanationJa": "S法人の所得は株数・日数按分で、$292,000 ÷ 365 × 146 × 25% = $29,200。分配は basis を減らすだけで非課税。$10,000 は所得ではなく分配に課税した誤り。$39,200 は分配を加算した誤り。$73,000（25% × $292,000）は期中取得を無視した値。",
+      "references": ["IRC §1366(a)", "IRC §1377(a)(1)", "IRC §1368(b)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-026",
+      "topic": "Deductions & QBI",
+      "subtopic": "QBI reduced by owner deductions",
+      "stem": "Thaddeus, a sole proprietor, files jointly. His Schedule C net profit was $90,000. Attributable to that business, he properly deducted as adjustments $6,358 of self-employment tax, $8,642 of self-employed health insurance, and a $15,000 SEP contribution for himself. Taxable income before the QBI deduction was $150,000, below the threshold, with no net capital gain. What is his QBI deduction?",
+      "choices": [
+        { "label": "A", "text": "$12,000" },
+        { "label": "B", "text": "$15,000" },
+        { "label": "C", "text": "$16,728" },
+        { "label": "D", "text": "$18,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "QBI is reduced by the deductions attributable to the business: $90,000 − $6,358 − $8,642 − $15,000 = $60,000. The deduction is 20% × $60,000 = $12,000, below 20% of taxable income ($30,000). $15,000 subtracts only the SEP contribution. $16,728 subtracts only the self-employment tax deduction. $18,000 is 20% of unreduced net profit.",
+      "explanationJa": "QBI は事業に帰属する控除を差し引く。$90,000 − $6,358 − $8,642 − $15,000 = $60,000、控除は 20% × $60,000 = $12,000（課税所得の20%である $30,000 を下回る）。$15,000 は SEP 拠出だけを引いた値。$16,728 は自営業税の控除だけを引いた値。$18,000 は純利益をそのまま使った値。",
+      "references": ["IRC §199A(c)", "Treas. Reg. §1.199A-3(b)(1)(vi)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-027",
+      "topic": "Deductions & QBI",
+      "subtopic": "Carryforward of a QBI loss",
+      "stem": "In Year 1, Marguerite's two qualified businesses had QBI of $60,000 and a QBI loss of $75,000. In Year 2, her combined QBI from both businesses was $50,000. Her taxable income was below the threshold in both years, the overall taxable income limit does not bind in Year 2, and she had no earlier losses. What is her Year 2 QBI deduction?",
+      "choices": [
+        { "label": "A", "text": "$7,000" },
+        { "label": "B", "text": "$10,000" },
+        { "label": "C", "text": "$12,000" },
+        { "label": "D", "text": "$13,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Year 1 QBI nets to $60,000 − $75,000 = $(15,000), so the $15,000 loss carries to Year 2. The Year 2 deduction is 20% × ($50,000 − $15,000) = $7,000. $10,000 ignores the carryforward. $12,000 is 20% of the profitable Year 1 business alone. $13,000 adds the loss instead of subtracting it.",
+      "explanationJa": "Year 1 の QBI は $60,000 − $75,000 = △$15,000 で、$15,000 を翌年へ繰り越す。Year 2 の控除は 20% × ($50,000 − $15,000) = $7,000。$10,000 は繰越損失を無視した値。$12,000 は Year 1 の黒字事業だけの20%。$13,000 は損失を加算した値。",
+      "references": ["IRC §199A(c)(2)", "Treas. Reg. §1.199A-1(c)(2)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-028",
+      "topic": "Deductions & QBI",
+      "subtopic": "Student loan interest paid by a parent",
+      "stem": "Ottoline, single and self-supporting, is not a dependent of anyone and takes the standard deduction. She alone is legally obligated on a qualified student loan. Her father paid this year's $1,100 of interest directly to the lender as a gift. No income phaseout applies. Who may deduct the interest?",
+      "choices": [
+        { "label": "A", "text": "Her father, as an adjustment to income" },
+        {
+          "label": "B",
+          "text": "Neither, because the obligor did not make the payment"
+        },
+        { "label": "C", "text": "Ottoline, as an adjustment to income" },
+        { "label": "D", "text": "Ottoline, only if she itemizes deductions" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "When someone else pays interest for a borrower who is legally obligated and not a dependent, the borrower is treated as receiving the money and paying the interest. Ottoline may deduct $1,100 as an adjustment to income without itemizing. Her father is not obligated on the loan. Denying both overlooks the deemed payment. Student loan interest is not an itemized deduction.",
+      "explanationJa": "法的債務者であり扶養親族でない借り手の利子を他人が払った場合、借り手が資金を受け取って払ったものとみなす。オットリーンは $1,100 を AGI 前の調整項目として控除でき、項目別控除は不要。父は債務者でないので控除できない。誰も控除できないとするのはみなし支払の見落とし。",
+      "references": ["IRC §221", "Treas. Reg. §1.221-1(b)(4)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-029",
+      "topic": "Deductions & QBI",
+      "subtopic": "Alimony tied to a child contingency",
+      "stem": "Under a 2017 divorce decree that has never been modified, Cornelius paid his former wife $2,000 in cash each month of the current year. The decree reduces the payment to $1,400 a month when their 13-year-old child turns 18. The payments otherwise qualify as alimony under the rules for that decree, and all were paid. What amount may he deduct as an adjustment to income?",
+      "choices": [
+        { "label": "A", "text": "$0" },
+        { "label": "B", "text": "$7,200" },
+        { "label": "C", "text": "$16,800" },
+        { "label": "D", "text": "$24,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Alimony under a decree executed before 2019 and not modified to adopt the later law is deductible. A reduction tied to a child's reaching a given age is treated as child support: ($2,000 − $1,400) × 12 = $7,200. Deductible alimony is $1,400 × 12 = $16,800. $0 applies the law for decrees after 2018. $7,200 is the nondeductible child support. $24,000 treats the whole payment as alimony.",
+      "explanationJa": "2018年末までに成立し、新法適用への変更もない判決の alimony は控除できる。子が一定年齢に達すると減る部分は child support とみなされ、($2,000 − $1,400) × 12 = $7,200。控除額は $1,400 × 12 = $16,800。$0 は2019年以後の判決の扱い。$7,200 は控除できない養育費。$24,000 は全額を alimony とした誤り。",
+      "references": ["IRC §71(c) (before repeal)", "P.L. 115-97 §11051"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-030",
+      "topic": "Deductions & QBI",
+      "subtopic": "Charitable deduction for nonitemizers (2026)",
+      "stem": "Philippa, single, claims the standard deduction for 2026. She made each of the following contributions, has any required records, and received nothing in return. Which one may she deduct without itemizing?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$600 of cash to establish a donor advised fund"
+        },
+        {
+          "label": "B",
+          "text": "Clothing worth $600 given to a public charity"
+        },
+        {
+          "label": "C",
+          "text": "$600 of cash to a neighbor's medical fundraiser"
+        },
+        {
+          "label": "D",
+          "text": "$600 of cash to a church in the United States"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Beginning in 2026, a nonitemizer may deduct limited cash contributions ($1,000, or $2,000 on a joint return) to qualifying public charities such as a church. Contributions to establish or maintain a donor advised fund are specifically excluded. Clothing is property rather than cash. A gift for a specific individual is not a charitable contribution.",
+      "explanationJa": "2026年から、項目別控除をしない個人も、教会などの適格な公益団体への現金寄附を $1,000（joint は $2,000）まで控除できる。donor advised fund の設定・維持のための寄附は明文で除外される。衣類は現金ではない。特定の個人への支援は慈善寄附に当たらない。",
+      "references": ["IRC §170(p)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-031",
+      "topic": "Deductions & QBI",
+      "subtopic": "Standard deduction of a dependent",
+      "stem": "Linnea, age 17 and single, is claimed as a dependent by her parents. She earned $5,200 of wages and $900 of taxable bank interest and has no adjustments. For the year, a dependent's basic standard deduction is the greater of $1,350 or earned income plus $450, up to $16,100. What is her taxable income?",
+      "choices": [
+        { "label": "A", "text": "$450" },
+        { "label": "B", "text": "$900" },
+        { "label": "C", "text": "$4,750" },
+        { "label": "D", "text": "$5,650" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Her standard deduction is the greater of $1,350 or $5,200 + $450 = $5,650. Gross income is $5,200 + $900 = $6,100, so taxable income is $6,100 − $5,650 = $450. $900 uses earned income alone as the deduction. $4,750 uses the $1,350 minimum. $5,650 is the standard deduction, not taxable income.",
+      "explanationJa": "標準控除は $1,350 と $5,200 + $450 = $5,650 の大きい方で $5,650。総所得 $5,200 + $900 = $6,100 から引いて課税所得は $450。$900 は稼得所得だけを控除した値。$4,750 は最低額 $1,350 を使った値。$5,650 は課税所得ではなく標準控除額。",
+      "references": ["IRC §63(c)(5)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-032",
+      "topic": "Deductions & QBI",
+      "subtopic": "Real property tax in the year of sale",
+      "stem": "On October 1, the 274th day of a 365-day year, Gwendolyn sold her home to Anselm. The real property tax year is the calendar year, and she had paid the full $7,300 tax in January. Anselm did not reimburse her. Both itemize, and no state and local tax limit applies. What real property tax may each deduct?\nGwendolyn | Anselm",
+      "choices": [
+        { "label": "A", "text": "$7,300 | $0" },
+        { "label": "B", "text": "$5,460 | $1,840" },
+        { "label": "C", "text": "$3,650 | $3,650" },
+        { "label": "D", "text": "$0 | $7,300" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Real property tax is apportioned by days in the property tax year, with the buyer's share starting on the date of sale, regardless of who paid. At $7,300 ÷ 365 = $20 a day, the seller's 273 days give $5,460 and the buyer's 92 days give $1,840. Giving the seller all $7,300 follows the payment. Splitting it into $3,650 each ignores days owned. Giving the buyer $7,300 looks only at year-end ownership.",
+      "explanationJa": "固定資産税は誰が払ったかにかかわらず、課税年度中の所有日数で按分し、買主の分は売買日から始まる。1日あたり $7,300 ÷ 365 = $20 で、売主は273日で $5,460、買主は92日で $1,840。売主が $7,300 全額とするのは支払者基準の誤り。$3,650 ずつの折半は日数の無視。買主が $7,300 とするのは年末の所有者だけを見た誤り。",
+      "references": ["IRC §164(d)", "Treas. Reg. §1.164-6"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-033",
+      "topic": "Deductions & QBI",
+      "subtopic": "Wagering losses (2026)",
+      "stem": "In 2026, Hyacinth, a nurse who gambles only for recreation, won $8,000 and lost $8,500 at casinos. She has full records and itemizes deductions. What amount of wagering losses may she deduct?",
+      "choices": [
+        { "label": "A", "text": "$7,200" },
+        { "label": "B", "text": "$7,650" },
+        { "label": "C", "text": "$8,000" },
+        { "label": "D", "text": "$8,500" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "For tax years beginning after 2025, 90% of wagering losses is allowed, and only up to wagering gains: 90% × $8,500 = $7,650, below the $8,000 of winnings. $7,200 applies 90% to losses already capped at winnings. $8,000 uses the prior-law cap without the 90% rule. $8,500 applies neither limit.",
+      "explanationJa": "2026年以後は損失の90%を、賭博利益を上限として控除する。90% × $8,500 = $7,650 で、利益 $8,000 を下回る。$7,200 は利益で頭打ちにした後に90%を掛けた値。$8,000 は90%の規定がない旧法の値。$8,500 はどちらの制限も無視した値。",
+      "references": ["IRC §165(d)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-034",
+      "topic": "Loss Limitations",
+      "subtopic": "Capital loss limit on a separate return",
+      "stem": "Fitzgerald, married filing separately, has $85,000 of wages. After netting within each category, he has a $2,000 net short-term capital loss and a $5,000 net long-term capital loss, with no carryovers from earlier years. What capital losses carry forward to next year?\nShort-term | Long-term",
+      "choices": [
+        { "label": "A", "text": "$0 | $4,000" },
+        { "label": "B", "text": "$0 | $5,500" },
+        { "label": "C", "text": "$2,000 | $3,500" },
+        { "label": "D", "text": "$500 | $5,000" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A married person filing separately may deduct only $1,500 of net capital loss against other income. The deduction uses short-term loss first, so $2,000 − $1,500 = $500 carries forward as short-term and $5,000 as long-term. $0 and $4,000 result from the $3,000 limit. $0 and $5,500 lose the short-term character of the carryover. $2,000 and $3,500 use the long-term loss first.",
+      "explanationJa": "夫婦個別申告の控除限度は $1,500。短期損失から先に使うので、$2,000 − $1,500 = $500 が短期、$5,000 が長期のまま繰り越す。短期 $0・長期 $4,000 は $3,000 の限度を使った値。短期 $0・長期 $5,500 は短期の性質を失わせた誤り。短期 $2,000・長期 $3,500 は長期から先に使った誤り。",
+      "references": ["IRC §1211(b)", "IRC §1212(b)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-035",
+      "topic": "Loss Limitations",
+      "subtopic": "Nonbusiness bad debt",
+      "stem": "Two years ago Seraphina, a single veterinarian, made a documented, bona fide $14,000 personal loan to a friend. The debt became totally worthless this year. She also had $70,000 of salary and a $6,000 long-term capital gain, with no other items. What is her adjusted gross income?",
+      "choices": [
+        { "label": "A", "text": "$67,000" },
+        { "label": "B", "text": "$70,000" },
+        { "label": "C", "text": "$73,000" },
+        { "label": "D", "text": "$76,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A totally worthless nonbusiness bad debt is a short-term capital loss. Net capital loss is $14,000 − $6,000 = $8,000, of which $3,000 is deductible, so AGI is $70,000 − $3,000 = $67,000. $70,000 uses the loss only up to the gain. $73,000 ($70,000 + $6,000 − $3,000) applies the $3,000 limit without first offsetting the gain. $76,000 allows no loss.",
+      "explanationJa": "全額が無価値になった非事業貸倒れは短期キャピタルロス。純損失は $14,000 − $6,000 = $8,000、うち $3,000 を控除でき、AGI は $70,000 − $3,000 = $67,000。$70,000 は利益との相殺で止めた値。$73,000 は利益と相殺せずに $3,000 だけ引いた値。$76,000 は損失を認めない値。",
+      "references": ["IRC §166(d)", "IRC §1211(b)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-036",
+      "topic": "Loss Limitations",
+      "subtopic": "Wash sale basis and holding period",
+      "stem": "Crispin bought 100 shares of Tolver Corp. in May, Year 1, for $7,000. On March 1, Year 3, he bought another 100 shares for $5,000. On March 15, Year 3, he sold the Year 1 shares for $4,600. On November 10, Year 3, he sold the other 100 shares for $8,000. He made no other trades. What is recognized on the November sale?",
+      "choices": [
+        { "label": "A", "text": "$3,000 short-term capital gain" },
+        { "label": "B", "text": "$3,000 long-term capital gain" },
+        { "label": "C", "text": "$600 short-term capital gain" },
+        { "label": "D", "text": "$600 long-term capital gain" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Buying replacement shares within 30 days before the sale makes the March 15 sale a wash sale. The $7,000 − $4,600 = $2,400 loss is disallowed and added to the new shares' basis: $5,000 + $2,400 = $7,400. The November gain is $8,000 − $7,400 = $600. The holding period of the Year 1 shares is included, so the gain is long-term. $3,000 omits the basis increase, and short-term treatment omits the added holding period.",
+      "explanationJa": "売却前30日以内の買い増しでも wash sale になる。損失 $7,000 − $4,600 = $2,400 は否認され、新株の basis は $5,000 + $2,400 = $7,400。11月の利益は $8,000 − $7,400 = $600。Year 1 の株の保有期間を通算するので長期。$3,000 は basis の加算漏れ、短期とするのは保有期間の通算漏れ。",
+      "references": ["IRC §1091(a), (d)", "IRC §1223(3)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-037",
+      "topic": "Loss Limitations",
+      "subtopic": "Profit presumption for an activity",
+      "stem": "Evadne, an attorney, has sold handmade pottery for several years. The activity showed a profit in 3 of the 5 consecutive tax years ending with the current year. What is the effect of these results under the hobby loss rules?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "The activity is conclusively treated as engaged in for profit"
+        },
+        {
+          "label": "B",
+          "text": "The activity is a hobby because it lost money in two of those years"
+        },
+        {
+          "label": "C",
+          "text": "The activity is presumed to be for profit unless the IRS rebuts this"
+        },
+        {
+          "label": "D",
+          "text": "The activity is a hobby because pottery is not her main occupation"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "If gross income exceeds deductions in 3 of 5 consecutive tax years ending with the current year, the activity is presumed to be engaged in for profit. The presumption is rebuttable by the IRS, so it is not conclusive. Losses in two years do not defeat it. A for-profit activity need not be the taxpayer's main occupation.",
+      "explanationJa": "当年までの連続5年のうち3年で利益が出ていれば、営利活動と推定される。IRS は反証できるので確定的な扱いではない。2年の損失があっても推定は働く。本業でなくても営利活動になりうる。",
+      "references": ["IRC §183(d)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-038",
+      "topic": "Filing Status",
+      "subtopic": "Status years after a spouse's death",
+      "stem": "Rowena's husband died in March 2023, and she filed jointly with him for that year. She has not remarried. Her 8-year-old son, whom she claims as a dependent, has lived with her all along, and she pays the entire cost of their home. What is her most favorable filing status for 2026?",
+      "choices": [
+        { "label": "A", "text": "Qualifying surviving spouse" },
+        { "label": "B", "text": "Married filing jointly" },
+        { "label": "C", "text": "Head of household" },
+        { "label": "D", "text": "Single" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Qualifying surviving spouse status is available only for the two tax years after the year of death, here 2024 and 2025. For 2026 she is unmarried, pays over half the cost of the home, and has a qualifying child, so she is head of household. A joint return was available only for 2023. Single status is less favorable than head of household.",
+      "explanationJa": "qualifying surviving spouse は死亡年の翌年から2年間（2024・2025年）だけ使える。2026年は未婚で、家の費用の過半を負担し、適格な子がいるので head of household。共同申告は2023年のみ。single は head of household より不利。",
+      "references": ["IRC §2(a)", "IRC §2(b)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-039",
+      "topic": "Filing Status",
+      "subtopic": "Tie-breaker between parent and grandparent",
+      "stem": "Cordelia, age 26 and unmarried, lived all year with her 4-year-old daughter in the home of Cordelia's mother, Henrietta. The child is a qualifying child of both women only, and neither woman is anyone's dependent. Cordelia's AGI is $18,000 and Henrietta's is $60,000. Who may claim the child as a dependent?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Henrietta only, because she has the higher AGI"
+        },
+        {
+          "label": "B",
+          "text": "Cordelia only, even if she chooses not to claim her"
+        },
+        {
+          "label": "C",
+          "text": "Both, on separate returns, each taking half of the benefits"
+        },
+        {
+          "label": "D",
+          "text": "Cordelia, or Henrietta if Cordelia does not claim her"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "If both claim the child, the parent prevails over a nonparent. If the parent may claim the child but does not, another eligible person may, provided that person's AGI is higher than that of any parent who may claim the child. Henrietta's $60,000 exceeds $18,000. Higher AGI alone does not displace a parent who claims the child. Limiting the claim to the parent overlooks this rule. The benefits cannot be split between two returns.",
+      "explanationJa": "両者が申告すれば親が優先する。親が申告できるのにしない場合、他の有資格者は、申告できるどの親よりも AGI が高ければ申告できる。祖母の $60,000 は $18,000 を上回る。AGI が高いだけでは申告した親に優先しない。親だけとするのはこの規定の見落とし。便益を2つの申告書で分けることはできない。",
+      "references": ["IRC §152(c)(4)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-040",
+      "topic": "Filing Status",
+      "subtopic": "Release of a dependent to the other parent",
+      "stem": "Genevieve and Alaric divorced years ago and live apart; neither has remarried. Their daughter, age 9, lived with Genevieve for 300 nights this year, and Genevieve paid all costs of that home. She signed Form 8332 releasing this year's claim to Alaric, who attached it to his return. Other requirements are met, and there is no other child. Who may claim these benefits?\nChild tax credit | Head of household",
+      "choices": [
+        { "label": "A", "text": "Genevieve | Genevieve" },
+        { "label": "B", "text": "Alaric | Alaric" },
+        { "label": "C", "text": "Genevieve | Alaric" },
+        { "label": "D", "text": "Alaric | Genevieve" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Form 8332 transfers the dependent claim and the child tax credit to the noncustodial parent, Alaric. It does not transfer head of household status, which stays with Genevieve because the child lived in her home for more than half the year and she paid its cost. Giving Genevieve the credit ignores the release, and giving Alaric head of household status ignores the residence requirement.",
+      "explanationJa": "Form 8332 で移るのは扶養と child tax credit だけで、これは非監護親のアラリックが使う。head of household は移らず、子が年の半分超を過ごした家の費用を負担するジュヌヴィエーヴに残る。税額控除を監護親とするのは放棄を、head of household を非監護親とするのは居住要件を無視した誤り。",
+      "references": ["IRC §152(e)", "IRC §24(c)", "IRC §2(b)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-041",
+      "topic": "Tax & Credits",
+      "subtopic": "Tax liability with an early distribution",
+      "stem": "Septimus, single, age 41, and not disabled, has taxable income of $62,000, all ordinary. It includes a fully taxable $15,000 traditional IRA distribution that he spent on a vacation. Assume tax rates of 10% on the first $12,000, 12% on the next $38,000, and 22% on the excess. What is his total federal tax, ignoring credits?",
+      "choices": [
+        { "label": "A", "text": "$6,900" },
+        { "label": "B", "text": "$8,400" },
+        { "label": "C", "text": "$9,900" },
+        { "label": "D", "text": "$13,640" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Income tax is 10% × $12,000 + 12% × $38,000 + 22% × $12,000 = $1,200 + $4,560 + $2,640 = $8,400. The 10% additional tax on the early distribution is $1,500, for a total of $9,900. $6,900 removes the distribution from the income tax base before adding $1,500. $8,400 omits the additional tax. $13,640 applies 22% to all taxable income.",
+      "explanationJa": "所得税は $12,000 × 10% + $38,000 × 12% + $12,000 × 22% = $8,400。早期引出しの10%追加税 $1,500 を足して $9,900。$6,900 は分配を所得税の課税所得から除いた値。$8,400 は追加税の漏れ。$13,640 は課税所得の全額に22%を掛けた値。",
+      "references": ["IRC §1", "IRC §72(t)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-042",
+      "topic": "Tax & Credits",
+      "subtopic": "Excess Social Security tax withheld",
+      "stem": "Benedetta, single, worked for two unrelated employers this year. Each correctly withheld 6.2% Social Security tax: $7,440 on $120,000 of wages from one and $4,960 on $80,000 from the other. Assume the maximum employee Social Security tax for the year is $11,000. What amount may she claim as a payment credit on Form 1040?",
+      "choices": [
+        { "label": "A", "text": "$0" },
+        { "label": "B", "text": "$700" },
+        { "label": "C", "text": "$1,400" },
+        { "label": "D", "text": "$4,960" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Each employer applies the wage limit separately, so the employee may claim the excess as a refundable credit: $7,440 + $4,960 − $11,000 = $1,400. $0 would be correct for excess withheld by a single employer, which must refund it. $700 is half of the excess. $4,960 is all of the second employer's withholding.",
+      "explanationJa": "賃金上限は雇用主ごとに適用されるので、合計の超過分は従業員が申告書で還付つきの税額控除として請求できる。$7,440 + $4,960 − $11,000 = $1,400。$0 は単独の雇用主が超過徴収した場合（その雇用主が返す）の扱い。$700 は超過額の半分。$4,960 は2社目の徴収額の全額。",
+      "references": ["IRC §31(b)", "IRC §6413(c)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-043",
+      "topic": "Tax & Credits",
+      "subtopic": "Small balance due and the estimated tax penalty",
+      "stem": "Wilhelmina's total tax for this year is $8,400. Her only payments were $7,480 of income tax withheld from wages. Her prior-year return covered 12 months and showed $8,900 of total tax and $80,000 of AGI. Does she owe an underpayment penalty for estimated tax?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Yes, because she paid less than 90% of this year's tax"
+        },
+        {
+          "label": "B",
+          "text": "No, because her balance due is less than $1,000"
+        },
+        {
+          "label": "C",
+          "text": "Yes, because she paid less than 100% of last year's tax"
+        },
+        {
+          "label": "D",
+          "text": "No, because wage earners are exempt from the penalty"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "No penalty applies when tax after withholding is less than $1,000: $8,400 − $7,480 = $920. Her payments do fall short of 90% of this year's tax ($7,560) and 100% of last year's tax ($8,900), but failing both safe harbors does not matter when the balance is this small. Wage earners have no blanket exemption.",
+      "explanationJa": "源泉税控除後の税額が $1,000 未満ならペナルティはない。$8,400 − $7,480 = $920。当年税額の90%（$7,560）にも前年税額の100%（$8,900）にも届かないが、残額が少額なので影響しない。給与所得者に一律の免除はない。",
+      "references": ["IRC §6654(e)(1)"],
+      "difficulty": "basic",
       "source": "Original - REG Practice"
     }
   ]
