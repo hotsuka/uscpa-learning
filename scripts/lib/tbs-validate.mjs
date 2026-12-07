@@ -116,6 +116,7 @@ export function validateQuestion(q, ctx = {}) {
   ctx.seenIds?.add(q.id);
 
   if (!SUBJECTS.includes(q.subject)) err(qid, `subject不正: ${q.subject}`);
+  const isReg = q.subject === "REG";
   if (!DIFFICULTIES.includes(q.difficulty))
     err(qid, `difficulty不正: ${q.difficulty}`);
   if (
@@ -127,7 +128,7 @@ export function validateQuestion(q, ctx = {}) {
   // REGは1科目8問・約120分なので、1問の目安が FAR/BAR より短い
   else if (
     q.subject === "REG"
-      ? q.estimatedMinutes < 14 || q.estimatedMinutes > 16
+      ? q.estimatedMinutes < 10 || q.estimatedMinutes > 16
       : q.estimatedMinutes < 20 || q.estimatedMinutes > 30
   )
     warn(qid, `estimatedMinutesが推奨範囲外: ${q.estimatedMinutes}`);
@@ -144,8 +145,13 @@ export function validateQuestion(q, ctx = {}) {
       if (!ex.id || !ex.title || !ex.content)
         err(qid, `exhibit不完全: ${ex.id ?? "(idなし)"}`);
     }
-    if (q.exhibits.length < 2 || q.exhibits.length > 4)
-      warn(qid, `Exhibit数が推奨範囲(2〜4)外: ${q.exhibits.length}枚`);
+    // REGは本番の過去問どおり1問1画面・資料は1〜2枚（docs/tbs-authoring-rules-reg.md）
+    const [minEx, maxEx] = isReg ? [1, 2] : [2, 4];
+    if (q.exhibits.length < minEx || q.exhibits.length > maxEx)
+      warn(
+        qid,
+        `Exhibit数が推奨範囲(${minEx}〜${maxEx})外: ${q.exhibits.length}枚`,
+      );
   }
 
   // --- Tasks ---
@@ -153,13 +159,28 @@ export function validateQuestion(q, ctx = {}) {
     err(qid, "tasksが空");
     return { errors, warnings };
   }
-  const [minTasks, maxTasks] = q.subject === "REG" ? [4, 6] : [5, 7];
+  const [minTasks, maxTasks] = isReg ? [1, 2] : [5, 7];
   if (q.tasks.length < minTasks || q.tasks.length > maxTasks)
-    warn(qid, `タスク数が推奨範囲(${minTasks}〜${maxTasks})外: ${q.tasks.length}個`);
+    warn(
+      qid,
+      `タスク数が推奨範囲(${minTasks}〜${maxTasks})外: ${q.tasks.length}個`,
+    );
 
+  // REGは1画面の表に数値欄とプルダウン欄を混ぜる形なので、タスク単位の混在は求めない
   const usedTypes = new Set(q.tasks.map((t) => t.answerType));
-  if (usedTypes.size === 1)
+  if (!isReg && usedTypes.size === 1)
     warn(qid, `answerTypeが単一(${[...usedTypes][0]}のみ) — 混在させること`);
+  if (isReg) {
+    // 本番サイズ: 1問の解答欄は5〜10個
+    const fields = q.tasks.reduce(
+      (n, t) =>
+        n +
+        (t.answerType === "table" ? (t.tableConfig?.cells?.length ?? 0) : 1),
+      0,
+    );
+    if (fields < 5 || fields > 10)
+      warn(qid, `解答欄の数が推奨範囲(5〜10)外: ${fields}欄`);
+  }
 
   const taskIds = new Set();
   for (const t of q.tasks) {
@@ -265,6 +286,25 @@ export function validateQuestion(q, ctx = {}) {
           const cellKey = `${c.rowLabel}__${c.colLabel}`;
           if (seenCells.has(cellKey)) err(tid, `cell座標重複: ${cellKey}`);
           seenCells.add(cellKey);
+
+          // プルダウンの欄: 正解が選択肢に無いと誰も正解できない
+          const cellOptions =
+            typeof c.correctValue === "string"
+              ? (c.options ?? tc.options)
+              : undefined;
+          if (cellOptions !== undefined) {
+            if (!Array.isArray(cellOptions) || cellOptions.length < 2)
+              err(tid, `cellの選択肢が2未満: ${cellKey}`);
+            else {
+              if (new Set(cellOptions).size !== cellOptions.length)
+                err(tid, `cellの選択肢が重複: ${cellKey}`);
+              if (!cellOptions.includes(c.correctValue))
+                err(
+                  tid,
+                  `cellのcorrectValueが選択肢に無い: ${cellKey} = ${c.correctValue}`,
+                );
+            }
+          }
         }
 
         // 仕訳table: 借方・貸方の片側だけをcellsに入れると、入力欄の位置で正解の側がバレる
@@ -338,7 +378,10 @@ export function validateQuestion(q, ctx = {}) {
   if (q.subject !== "BAR" && q.subject !== "REG") {
     for (const { re, label } of OUT_OF_SCOPE) {
       if (re.test(wholeText))
-        advise(qid, `FAR範囲外の可能性(${label}) — 出題論点になっていないか確認`);
+        advise(
+          qid,
+          `FAR範囲外の可能性(${label}) — 出題論点になっていないか確認`,
+        );
     }
   }
 

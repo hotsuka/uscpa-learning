@@ -12,60 +12,19 @@ import {
 } from "@/components/ui/select";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { TBSTask, TBSTableCell, TBSAnswerValue } from "@/types/tbs";
+import type { TBSTask, TBSAnswerValue } from "@/types/tbs";
+import {
+  checkTableCell,
+  getCellOptions,
+  isTaskFullyCorrect as checkCorrect,
+  scoreTask,
+} from "@/lib/tbs/scoring";
 
 interface TBSAnswerFormProps {
   task: TBSTask;
   onSubmit: (answer: TBSAnswerValue, isCorrect: boolean) => void;
   isAnswered: boolean;
   userAnswer: TBSAnswerValue | null;
-}
-
-// ASC引用の正規化: 数字以外の区切りをハイフンに統一（"ASC 606-10-32-28" → "606-10-32-28"）
-function normalizeCitation(value: string): string {
-  return value.replace(/[^0-9]+/g, "-").replace(/^-+|-+$/g, "");
-}
-
-// テーブルセルの正誤判定（数値は許容誤差つき、文字列は正規化比較）
-function checkTableCell(cell: TBSTableCell, rawInput: string): boolean {
-  if (typeof cell.correctValue === "number") {
-    if (rawInput.trim() === "") return false;
-    const tolerance = cell.tolerance ?? 0;
-    return Math.abs(Number(rawInput) - cell.correctValue) <= tolerance;
-  }
-  return (
-    rawInput.trim().toLowerCase() === cell.correctValue.trim().toLowerCase()
-  );
-}
-
-function checkCorrect(task: TBSTask, answer: TBSAnswerValue): boolean {
-  if (task.answerType === "table") {
-    const cells = task.tableConfig?.cells;
-    if (!cells || cells.length === 0) return false;
-    const input = answer as Record<string, string>;
-    return cells.every((cell) =>
-      checkTableCell(cell, input[`${cell.rowLabel}__${cell.colLabel}`] ?? ""),
-    );
-  }
-
-  const correct = task.correctAnswer;
-  if (correct === undefined) return false;
-
-  if (task.answerType === "number") {
-    const tolerance = task.tolerance ?? 0;
-    return Math.abs(Number(answer) - Number(correct)) <= tolerance;
-  }
-  if (task.answerType === "multiselect") {
-    const a = [...(answer as string[])].sort();
-    const c = [...(correct as string[])].sort();
-    return JSON.stringify(a) === JSON.stringify(c);
-  }
-  if (task.answerType === "research") {
-    return (
-      normalizeCitation(String(answer)) === normalizeCitation(String(correct))
-    );
-  }
-  return String(answer) === String(correct);
 }
 
 export function TBSAnswerForm({
@@ -265,30 +224,57 @@ export function TBSAnswerForm({
                     }
                     const cellCorrect =
                       isAnswered && checkTableCell(cell, tableInput[key] ?? "");
+                    const cellOptions = getCellOptions(cell, task.tableConfig!);
+                    const answeredClass =
+                      isAnswered &&
+                      (cellCorrect
+                        ? "border-green-500 bg-green-50"
+                        : "border-red-400 bg-red-50");
                     return (
                       <td key={col} className="border px-1 py-1">
-                        <Input
-                          type={
-                            typeof cell.correctValue === "number"
-                              ? "number"
-                              : "text"
-                          }
-                          value={tableInput[key] ?? ""}
-                          onChange={(e) =>
-                            setTableInput((prev) => ({
-                              ...prev,
-                              [key]: e.target.value,
-                            }))
-                          }
-                          disabled={isAnswered}
-                          className={cn(
-                            "h-7 text-xs text-right",
-                            isAnswered &&
-                              (cellCorrect
-                                ? "border-green-500 bg-green-50"
-                                : "border-red-400 bg-red-50"),
-                          )}
-                        />
+                        {cellOptions ? (
+                          // 本番の「行ごとにドロップダウンで選ぶ」形式
+                          <Select
+                            value={tableInput[key] ?? ""}
+                            onValueChange={(v) =>
+                              setTableInput((prev) => ({ ...prev, [key]: v }))
+                            }
+                            disabled={isAnswered}
+                          >
+                            <SelectTrigger
+                              className={cn("h-7 text-xs", answeredClass)}
+                            >
+                              <SelectValue placeholder="選択" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {cellOptions.map((opt) => (
+                                <SelectItem key={opt} value={opt}>
+                                  {opt}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        ) : (
+                          <Input
+                            type={
+                              typeof cell.correctValue === "number"
+                                ? "number"
+                                : "text"
+                            }
+                            value={tableInput[key] ?? ""}
+                            onChange={(e) =>
+                              setTableInput((prev) => ({
+                                ...prev,
+                                [key]: e.target.value,
+                              }))
+                            }
+                            disabled={isAnswered}
+                            className={cn(
+                              "h-7 text-xs text-right",
+                              answeredClass,
+                            )}
+                          />
+                        )}
                         {isAnswered && !cellCorrect && (
                           <span className="block text-right text-xs text-red-600 mt-0.5 pr-1">
                             正解:{" "}
@@ -304,6 +290,15 @@ export function TBSAnswerForm({
               ))}
             </tbody>
           </table>
+          {isAnswered && userAnswer !== null && (
+            // 本番と同じく欄ごとに部分点が付く
+            <p className="text-xs text-gray-500 mt-1">
+              {(() => {
+                const s = scoreTask(task, userAnswer);
+                return `${s.possible}欄中${s.earned}欄正解`;
+              })()}
+            </p>
+          )}
         </div>
       )}
 

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { TBSExhibitPanel } from "./TBSExhibitPanel";
 import { TBSTaskPanel } from "./TBSTaskPanel";
 import { useTBSBankStore } from "@/stores/tbsBankStore";
+import { scoreTask, scoreTBSAttempt } from "@/lib/tbs/scoring";
 import type {
   TBSQuestion,
   TBSTaskAttempt,
@@ -45,8 +46,8 @@ export function TBSViewer({ question }: TBSViewerProps) {
   );
 
   const handleComplete = useCallback(() => {
-    const correctCount = taskAttempts.filter((a) => a.isCorrect).length;
-    const totalScore = Math.round((correctCount / question.tasks.length) * 100);
+    // 表のタスクは欄ごとの部分点（本番の採点に合わせる）
+    const totalScore = scoreTBSAttempt(question, taskAttempts);
     const attempt: TBSAttempt = {
       tbsId: question.id,
       taskAttempts,
@@ -90,9 +91,13 @@ export function TBSViewer({ question }: TBSViewerProps) {
   };
 
   if (isCompleted && savedAttempt) {
-    const correctCount = savedAttempt.taskAttempts.filter(
-      (a) => a.isCorrect,
-    ).length;
+    // 欄ごとの部分点で数える（表のタスクは欄の数、それ以外は1欄）
+    const scores = question.tasks.map((task) => {
+      const ta = savedAttempt.taskAttempts.find((a) => a.taskId === task.id);
+      return scoreTask(task, ta?.userAnswer ?? null);
+    });
+    const earnedFields = scores.reduce((n, s) => n + s.earned, 0);
+    const possibleFields = scores.reduce((n, s) => n + s.possible, 0);
     return (
       <div className="flex flex-col items-center justify-center h-full p-8 text-center gap-6">
         <CheckCircle2 className="h-16 w-16 text-green-500" />
@@ -105,7 +110,7 @@ export function TBSViewer({ question }: TBSViewerProps) {
             {savedAttempt.totalScore}%
           </p>
           <p className="text-sm text-gray-500 mt-1">
-            {correctCount} / {question.tasks.length} タスク正解
+            {earnedFields} / {possibleFields} 欄正解
           </p>
           <div className="mt-4 space-y-2">
             {savedAttempt.taskAttempts
@@ -113,6 +118,14 @@ export function TBSViewer({ question }: TBSViewerProps) {
               .sort((a, b) => a.taskId.localeCompare(b.taskId))
               .map((ta) => {
                 const task = question.tasks.find((t) => t.id === ta.taskId);
+                const s = task ? scoreTask(task, ta.userAnswer) : null;
+                // 表のタスクは「4/10欄」のように部分点を出す
+                const label =
+                  task?.answerType === "table" && s
+                    ? `${s.earned}/${s.possible}欄`
+                    : ta.isCorrect
+                      ? "正解"
+                      : "不正解";
                 return (
                   <div
                     key={ta.taskId}
@@ -126,7 +139,7 @@ export function TBSViewer({ question }: TBSViewerProps) {
                         ta.isCorrect ? "text-green-600" : "text-red-500"
                       }
                     >
-                      {ta.isCorrect ? "正解" : "不正解"}
+                      {label}
                     </span>
                   </div>
                 );
