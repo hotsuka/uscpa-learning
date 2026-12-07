@@ -1,1442 +1,863 @@
 [
   {
-    "id": "reg-tbs-law-001",
+    "id": "reg-tbs-statute-001",
     "subject": "REG",
-    "topic": "Business Law",
-    "title": "Secured Priorities and a Chapter 7 Distribution",
-    "scenario": "Calloway Marine Supply, Inc. (Calloway), a corporation, filed a voluntary Chapter 7 petition on September 15, 2026, while insolvent. The trustee has sold all assets at fair value. Determine the distributions using the asset and claim information in **Exhibit 1**, the secured creditor file in **Exhibit 2** and the excerpts in **Exhibit 3**. All filings were made in the proper office. Ignore interest, costs of sale and collateral proceeds not listed. Except for the Kestrel filing and the Brisco payment, no transfer is avoidable. All claims were timely filed and allowed, and a recovered preference gives rise to a claim for the amount returned. No creditor is an insider. The debtor has no other assets or liabilities.",
+    "topic": "Ethics & Federal Tax Procedures",
+    "title": "Statute of Limitations for Assessments and Refund Claims",
+    "scenario": "A CPA firm is reviewing the statute of limitations for eight individual clients. Each client's Form 1040 for Year 1 was due on April 15, Year 2 (without extension). The facts for each client are listed in **Exhibit 1**. Unless otherwise stated, each return was complete and accurate and no agreement to extend the limitations period was signed.",
     "exhibits": [
       {
         "id": "ex-1",
-        "title": "Exhibit 1: Assets and unsecured claims",
-        "content": "| Asset | Amount realized |\n| --- | --- |\n| Inventory: outboard motors supplied by Pellerin | $64,000 |\n| Inventory: all other | $246,000 |\n| Accounts receivable | $95,000 |\n| Lathe | $70,000 |\n| All other equipment | $45,000 |\n| Registered trademark (general intangible) | $36,000 |\n| Cash, free of liens | $52,850 |\n\n**Unsecured claims and related facts**\n- Trustee compensation and counsel: $31,500\n- Alma Reyes, employee: wages of $19,650 earned in July and August 2026\n- Theo Brandt, employee: wages of $6,400 earned in August 2026\n- Former employee: wages of $4,000 earned in January 2026\n- Consumer deposit by one individual for a boat for household use, not delivered: $5,300\n- Deposit by a charter company for parts for its business, not delivered: $8,000\n- Federal income tax for 2025, return due April 15, 2026: $22,000\n- Trade creditors: $36,000\n- Brisco Rigging: $10,000 remains unpaid. On August 3, 2026, Calloway paid Brisco $20,000 on an old unsecured invoice. The payment was not in the ordinary course, and Brisco gave no new value. The trustee recovered the full $20,000 from Brisco in addition to the assets above."
-      },
-      {
-        "id": "ex-2",
-        "title": "Exhibit 2: Secured creditor file",
-        "content": "| Creditor | Amount owed | Collateral | Facts |\n| --- | --- | --- | --- |\n| Northgate Bank | $360,000 | All inventory and accounts, now owned or later acquired | Financing statement filed March 3, 2025; loan made and security agreement signed March 10, 2025 |\n| Ostrander Capital | $40,000 | All accounts | Interest attached February 20, 2025; financing statement filed March 18, 2025 |\n| Pellerin Supply | $90,000 | Outboard motors it sold on credit | Security agreement signed February 2, 2026; financing statement filed February 9, 2026; signed notice describing the motors and its expected purchase-money interest received by Northgate February 11, 2026; motors delivered February 20, 2026 |\n| Hartwell Credit | $120,000 | All equipment, now owned or later acquired | Attached and filed in January 2025 |\n| Dray Equipment | $58,000 | Lathe it sold on credit | Security agreement signed and lathe delivered May 4, 2026; financing statement filed May 19, 2026 |\n| Kestrel Finance | $50,000 | Trademark | Security agreement signed June 2025; state financing statement filed June 2025 under \"Cal Marine\" only. A search of the filing office's records under Calloway's correct name, using its standard search logic, does not disclose the filing. Kestrel made no other filing. |"
-      },
-      {
-        "id": "ex-3",
-        "title": "Exhibit 3: Excerpts (paraphrased)",
-        "content": "**UCC 9-322(a)(1):** Conflicting perfected security interests rank by the earlier of filing or perfection, if there is no later period without either.\n\n**UCC 9-324(a):** A purchase-money security interest in goods other than inventory has priority if perfected when the debtor receives possession or within 20 days thereafter.\n\n**UCC 9-324(b):** For inventory, the purchase-money interest must be perfected when the debtor receives possession, and the holder of the earlier-filed conflicting interest must receive a signed notice before that time.\n\n**UCC 9-506(c):** A name error is seriously misleading unless a search under the debtor's correct name, using the office's standard search logic, would disclose the filing.\n\n**11 USC §544(a):** The trustee has the rights of a judicial lien creditor at the petition date.\n\n**11 USC §547(b):** The trustee may avoid a transfer to a non-insider creditor on an antecedent debt made while insolvent within 90 days before filing, if it gives the creditor more than a Chapter 7 distribution would.\n\n**11 USC §507(a), as adjusted April 1, 2025:** (2) administrative expenses; (4) wages earned within 180 days before the petition, up to $17,150 per individual; (7) deposits by individuals for goods for personal, family or household use, up to $3,800 per individual; (8) income taxes with a return last due within three years before the petition.\n\n**Other 2025 adjusted amounts:** §507(a)(6) grain producers and fishermen $8,450; §547(c)(9) non-consumer preference floor $8,575."
+        "title": "Exhibit 1: Client Facts (Year 1 Returns)",
+        "content": "| Client | Facts |\n|---|---|\n| 1. Ames | Filed the return on March 1, Year 2. Reported gross income of $90,000. |\n| 2. Baker | Obtained a valid extension and filed the return on September 20, Year 2. Reported gross income of $120,000. |\n| 3. Cole | Filed the return on April 10, Year 2. Reported gross income of $80,000 but omitted $25,000 of gross income. The omission was not fraudulent. |\n| 4. Dunn | Filed the return on April 15, Year 2. The return was fraudulent, with intent to evade tax. |\n| 5. Evans | Filed the return late, without an extension, on June 1, Year 2. Reported gross income of $80,000 but omitted $15,000 of gross income. The omission was not fraudulent. |\n| 6. Fox | Filed the return on April 1, Year 2. All Year 1 tax was paid through wage withholding during Year 1. Fox now believes too much tax was withheld and wants to file a refund claim. |\n| 7. Gray | Filed the return on April 15, Year 2 and paid the tax shown. After an IRS examination, Gray paid an additional $3,000 of tax on October 1, Year 5. Gray wants to file a refund claim for the $3,000. |\n| 8. Hill | Filed the return on April 15, Year 2. Hill later learned that stock Hill owned became worthless during Year 1 and wants to file a refund claim based on the loss. |"
       }
     ],
     "tasks": [
       {
         "id": "task-1",
         "workTab": "Work Tab 1",
-        "title": "Payments from collateral",
-        "instruction": "Enter the amount each creditor receives from its collateral (in whole dollars, no commas). Enter 0 if none.",
+        "title": "Last Day for Assessment or Refund Claim",
+        "instruction": "For clients 1 through 5, select the last day on which the IRS may assess additional tax for Year 1. For clients 6 through 8, select the last day on which the client may file a timely claim for refund for Year 1. Select one answer from the list for each client.",
         "answerType": "table",
         "tableConfig": {
-          "columns": ["Paid from collateral"],
+          "columns": ["Last day"],
           "rows": [
-            "Northgate Bank",
-            "Ostrander Capital",
-            "Pellerin Supply",
-            "Hartwell Credit",
-            "Dray Equipment",
-            "Kestrel Finance"
+            "1. Ames",
+            "2. Baker",
+            "3. Cole",
+            "4. Dunn",
+            "5. Evans",
+            "6. Fox",
+            "7. Gray",
+            "8. Hill"
           ],
           "cells": [
             {
-              "rowLabel": "Northgate Bank",
-              "colLabel": "Paid from collateral",
-              "correctValue": 341000,
-              "tolerance": 0
+              "rowLabel": "1. Ames",
+              "colLabel": "Last day",
+              "correctValue": "April 15, Year 5",
+              "options": [
+                "March 1, Year 5",
+                "April 15, Year 5",
+                "March 1, Year 8",
+                "No expiration"
+              ]
             },
             {
-              "rowLabel": "Ostrander Capital",
-              "colLabel": "Paid from collateral",
-              "correctValue": 0,
-              "tolerance": 0
+              "rowLabel": "2. Baker",
+              "colLabel": "Last day",
+              "correctValue": "September 20, Year 5",
+              "options": [
+                "April 15, Year 5",
+                "October 15, Year 5",
+                "September 20, Year 5",
+                "September 20, Year 8"
+              ]
             },
             {
-              "rowLabel": "Pellerin Supply",
-              "colLabel": "Paid from collateral",
-              "correctValue": 64000,
-              "tolerance": 0
+              "rowLabel": "3. Cole",
+              "colLabel": "Last day",
+              "correctValue": "April 15, Year 8",
+              "options": [
+                "April 10, Year 5",
+                "April 15, Year 5",
+                "April 15, Year 8",
+                "No expiration"
+              ]
             },
             {
-              "rowLabel": "Hartwell Credit",
-              "colLabel": "Paid from collateral",
-              "correctValue": 57000,
-              "tolerance": 0
+              "rowLabel": "4. Dunn",
+              "colLabel": "Last day",
+              "correctValue": "No expiration",
+              "options": [
+                "April 15, Year 5",
+                "April 15, Year 8",
+                "April 15, Year 9",
+                "No expiration"
+              ]
             },
             {
-              "rowLabel": "Dray Equipment",
-              "colLabel": "Paid from collateral",
-              "correctValue": 58000,
-              "tolerance": 0
+              "rowLabel": "5. Evans",
+              "colLabel": "Last day",
+              "correctValue": "June 1, Year 5",
+              "options": [
+                "April 15, Year 5",
+                "June 1, Year 5",
+                "June 1, Year 8",
+                "No expiration"
+              ]
             },
             {
-              "rowLabel": "Kestrel Finance",
-              "colLabel": "Paid from collateral",
-              "correctValue": 0,
-              "tolerance": 0
+              "rowLabel": "6. Fox",
+              "colLabel": "Last day",
+              "correctValue": "April 15, Year 5",
+              "options": [
+                "April 1, Year 4",
+                "April 15, Year 4",
+                "April 1, Year 5",
+                "April 15, Year 5"
+              ]
+            },
+            {
+              "rowLabel": "7. Gray",
+              "colLabel": "Last day",
+              "correctValue": "October 1, Year 7",
+              "options": [
+                "April 15, Year 5",
+                "October 1, Year 6",
+                "October 1, Year 7",
+                "October 1, Year 8"
+              ]
+            },
+            {
+              "rowLabel": "8. Hill",
+              "colLabel": "Last day",
+              "correctValue": "April 15, Year 9",
+              "options": [
+                "April 15, Year 5",
+                "April 15, Year 8",
+                "April 15, Year 9",
+                "No expiration"
+              ]
             }
           ]
         },
-        "explanation": "Pellerin perfected and notified Northgate before delivery, so it takes the motors: $64,000. Northgate takes other inventory $246,000 and accounts $95,000 = $341,000; nothing remains for Ostrander. Dray filed 15 days after delivery and takes $58,000 of the lathe. Hartwell takes $70,000 − $58,000 + $45,000 = $57,000. Kestrel's interest is avoided: 0.",
-        "explanationJa": "Pellerin は引渡し前に対抗要件と通知を満たし $64,000。Northgate は他の在庫 $246,000＋売掛金 $95,000＝$341,000、Ostrander に残余なし。Dray は引渡し15日後の登録（20日以内）で $58,000。Hartwell は $12,000＋$45,000＝$57,000。Kestrel は否認され0。",
-        "references": ["UCC 9-322", "UCC 9-324"]
-      },
-      {
-        "id": "task-2",
-        "workTab": "Work Tab 2",
-        "title": "Northgate and Ostrander",
-        "instruction": "Select the creditor with priority in the accounts, and the reason.",
-        "answerType": "select",
-        "options": [
-          "Ostrander, because its interest attached before Northgate's interest",
-          "Northgate, because it filed first even though its interest attached later",
-          "Ostrander, because its collateral description is limited to accounts",
-          "Neither; they share the accounts pro rata by amount owed"
-        ],
-        "correctAnswer": "Northgate, because it filed first even though its interest attached later",
-        "explanation": "Both interests were perfected by the petition date. Priority dates from the earlier of filing or perfection: Northgate March 3, 2025; Ostrander March 18, 2025. Attachment date does not control, and a narrower collateral description gives no priority.",
-        "explanationJa": "登録または対抗要件具備の早い方で順位が決まる。Northgate 3/3、Ostrander 3/18。成立日（2/20）は順位を決めない。",
-        "references": ["UCC 9-322(a)(1)"]
-      },
-      {
-        "id": "task-3",
-        "workTab": "Work Tab 3",
-        "title": "Kestrel's status",
-        "instruction": "Select the status of Kestrel's interest.",
-        "answerType": "select",
-        "options": [
-          "Perfected; a filing under the debtor's trade name is sufficient notice to searchers",
-          "Unperfected, but enforceable against the trustee because it attached before the petition",
-          "Unperfected; the trustee can avoid it and Kestrel holds a general unsecured claim",
-          "Void as a contract; Kestrel has no secured or unsecured claim in the case"
-        ],
-        "correctAnswer": "Unperfected; the trustee can avoid it and Kestrel holds a general unsecured claim",
-        "explanation": "The correct-name search does not disclose the filing, so the financing statement is seriously misleading and ineffective under UCC 9-506. Kestrel is unperfected, and the trustee as hypothetical lien creditor prevails under §544(a). The debt itself remains a general unsecured claim.",
-        "explanationJa": "正式名称の検索で出ない登録は seriously misleading で無効。未対抗なので管財人が §544(a) で否認でき、債権は一般無担保債権として残る。",
-        "references": ["UCC 9-506", "UCC 9-317(a)(2)", "11 USC §544(a)"]
-      },
-      {
-        "id": "task-4",
-        "workTab": "Work Tab 4",
-        "title": "Unencumbered funds",
-        "instruction": "Calculate the total funds available to pay priority and general unsecured claims, before any such payments (in whole dollars, no commas).",
-        "answerType": "number",
-        "correctAnswer": 108850,
-        "tolerance": 0,
-        "explanation": "Cash $52,850 + trademark $36,000 (Kestrel's lien avoided) + recovered preference $20,000 = $108,850. The secured creditors consume the other assets.",
-        "explanationJa": "現金 $52,850＋商標 $36,000＋偏頗弁済の回収 $20,000＝$108,850。他の資産は担保権者へ充当済み。8/3の支払いは申立て前90日以内。",
-        "references": ["11 USC §544(a)", "11 USC §547(b)"]
-      },
-      {
-        "id": "task-5",
-        "workTab": "Work Tab 5",
-        "title": "Priority payments",
-        "instruction": "Enter the total priority payment for each category (in whole dollars, no commas). Enter 0 if none.",
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Priority payment"],
-          "rows": [
-            "Administrative expenses",
-            "Employee wages",
-            "Consumer deposits",
-            "Income tax",
-            "Commercial deposit"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Administrative expenses",
-              "colLabel": "Priority payment",
-              "correctValue": 31500,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Employee wages",
-              "colLabel": "Priority payment",
-              "correctValue": 23550,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Consumer deposits",
-              "colLabel": "Priority payment",
-              "correctValue": 3800,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Income tax",
-              "colLabel": "Priority payment",
-              "correctValue": 22000,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Commercial deposit",
-              "colLabel": "Priority payment",
-              "correctValue": 0,
-              "tolerance": 0
-            }
-          ]
-        },
-        "explanation": "Wages: Reyes is capped at $17,150, and Brandt's $6,400 is below the cap = $23,550; January wages fall outside 180 days. The consumer deposit is capped at $3,800. The business deposit has no priority. The 2025 income tax qualifies in full.",
-        "explanationJa": "賃金：Reyes は上限 $17,150、Brandt $6,400、計 $23,550（1月分は180日より前）。消費者前受金は上限 $3,800、事業目的の前受金は対象外。2025年所得税は3年以内なので全額。",
-        "references": ["11 USC §507(a)"]
-      },
-      {
-        "id": "task-6",
-        "workTab": "Work Tab 6",
-        "title": "General unsecured distribution",
-        "instruction": "Complete the pro rata distribution (in whole dollars, no commas).",
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Amount"],
-          "rows": [
-            "Total allowed general unsecured claims",
-            "Funds available for general unsecured claims",
-            "Distribution to Kestrel Finance",
-            "Distribution to Brisco Rigging"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Total allowed general unsecured claims",
-              "colLabel": "Amount",
-              "correctValue": 280000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Funds available for general unsecured claims",
-              "colLabel": "Amount",
-              "correctValue": 28000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Distribution to Kestrel Finance",
-              "colLabel": "Amount",
-              "correctValue": 5000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Distribution to Brisco Rigging",
-              "colLabel": "Amount",
-              "correctValue": 3000,
-              "tolerance": 1
-            }
-          ]
-        },
-        "explanation": "Funds: $108,850 − $80,850 = $28,000. Claims: Northgate 19,000 + Ostrander 40,000 + Pellerin 26,000 + Hartwell 63,000 + Kestrel 50,000 + Brisco 30,000 + wage excess 2,500 + January wages 4,000 + deposit excess 1,500 + business deposit 8,000 + trade 36,000 = $280,000. Rate 10%: Kestrel $5,000; Brisco, with $10,000 + $20,000 returned, $3,000.",
-        "explanationJa": "原資 $108,850−$80,850＝$28,000。債権は不足額（19,000＋40,000＋26,000＋63,000）＋Kestrel 50,000＋Brisco 30,000＋賃金超過2,500＋1月賃金4,000＋前受金超過1,500＋事業前受金8,000＋取引先36,000＝$280,000。配当率10%で Kestrel $5,000、Brisco $3,000（返還した$20,000も債権になる）。",
-        "references": ["11 USC §502(h)", "11 USC §726(b)"]
+        "explanation": "General rule: the IRS has 3 years after a return is filed to assess tax, and a return filed before the due date is treated as filed on the due date.\n1. Ames: early return is deemed filed April 15, Year 2, so the period ends April 15, Year 5.\n2. Baker: a return filed on extension starts the 3 years on the actual filing date, so the period ends September 20, Year 5.\n3. Cole: $25,000 omitted exceeds 25% of the $80,000 reported ($20,000), so the 6-year period applies from the deemed filing date: April 15, Year 8.\n4. Dunn: a fraudulent return may be assessed at any time.\n5. Evans: $15,000 is not more than 25% of $80,000, so the 3-year period applies from the actual (late) filing date: June 1, Year 5.\n6. Fox: a refund claim is due by the later of 3 years from filing or 2 years from payment. The early return is deemed filed April 15, Year 2, and withholding is deemed paid on April 15, Year 2. Three years from filing (April 15, Year 5) is later than two years from payment (April 15, Year 4).\n7. Gray: three years from filing ended April 15, Year 5, but two years from the October 1, Year 5 payment ends October 1, Year 7. The refund is limited to tax paid within the 2 years before the claim, which covers the $3,000.\n8. Hill: a refund claim based on worthless securities may be filed within 7 years of the return due date: April 15, Year 9.",
+        "explanationJa": "原則: IRSは申告から3年以内に更正できる。期限前に提出した申告は期限日（4月15日）に提出したものとみなす。\n1. Ames: 期限前申告なので Year 2 の4月15日提出とみなし、3年後の **April 15, Year 5**。\n2. Baker: 延長期限内の申告は実際の提出日から3年 → **September 20, Year 5**。\n3. Cole: 脱漏 $25,000 が申告総所得 $80,000 の25%（$20,000）を超えるので6年。期限前申告なので4月15日起算 → **April 15, Year 8**。\n4. Dunn: 詐欺的申告は更正期間の制限なし → **No expiration**。\n5. Evans: 脱漏 $15,000 は25%（$20,000）以下なので3年。期限後申告は実際の提出日から起算 → **June 1, Year 5**。\n6. Fox: 還付請求は「申告から3年」と「納付から2年」の遅い方。期限前申告は4月15日提出、源泉徴収は4月15日納付とみなす。3年側の April 15, Year 5 が2年側の April 15, Year 4 より遅い → **April 15, Year 5**。\n7. Gray: 申告から3年は April 15, Year 5 で過ぎているが、追加納付（Year 5 の10月1日）から2年 → **October 1, Year 7**。還付額は請求前2年以内に納付した税額が上限なので $3,000 全額が対象。\n8. Hill: 無価値になった証券の損失に基づく還付請求は、申告期限から7年 → **April 15, Year 9**。",
+        "references": [
+          "IRC §6501(a)",
+          "IRC §6501(b)(1)",
+          "IRC §6501(c)(1)",
+          "IRC §6501(e)",
+          "IRC §6511(a)",
+          "IRC §6511(d)(1)",
+          "IRC §6513"
+        ]
       }
     ],
-    "difficulty": "advanced",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 13,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-bankruptcy-001",
+    "subject": "REG",
+    "topic": "Business Law",
+    "title": "Chapter 7 Claims: Classification and Discharge",
+    "scenario": "Ray Cole, an individual who operates a sole proprietorship, filed a voluntary petition under Chapter 7 of the Bankruptcy Code. The trustee has listed the claims against Cole in **Exhibit 1**. Cole did not reaffirm any debt, and no creditor has objected to Cole's discharge. Cole has not shown undue hardship for any debt.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Claims Against Cole",
+        "content": "| Creditor | Claim |\n|---|---|\n| 1. Valley Bank | $8,000 loan secured by a perfected security interest in Cole's delivery van. The van is worth $12,000. |\n| 2. Former spouse | $4,000 of past-due child support under a court order |\n| 3. Employee | $2,000 of wages earned by an employee of the business during the 30 days before the petition. The amount is below the statutory limit per employee. |\n| 4. IRS | $6,000 of federal income tax for a year whose return was due 18 months before the petition. The return was filed on time. |\n| 5. Card issuer | $5,500 balance on a credit card used for ordinary household purchases |"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Classify Each Claim",
+        "instruction": "For each claim, select the classification of the claim in the Chapter 7 case. For claims 2 through 5, also select whether any portion of the debt that is not paid from the estate will be discharged in Cole's bankruptcy (Yes or No). Select one answer for each shaded cell.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Classification", "Discharged?"],
+          "rows": [
+            "1. Valley Bank",
+            "2. Former spouse",
+            "3. Employee",
+            "4. IRS",
+            "5. Card issuer"
+          ],
+          "cells": [
+            {
+              "rowLabel": "1. Valley Bank",
+              "colLabel": "Classification",
+              "correctValue": "Secured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "2. Former spouse",
+              "colLabel": "Classification",
+              "correctValue": "Priority unsecured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "2. Former spouse",
+              "colLabel": "Discharged?",
+              "correctValue": "No",
+              "options": ["Yes", "No"]
+            },
+            {
+              "rowLabel": "3. Employee",
+              "colLabel": "Classification",
+              "correctValue": "Priority unsecured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "3. Employee",
+              "colLabel": "Discharged?",
+              "correctValue": "Yes",
+              "options": ["Yes", "No"]
+            },
+            {
+              "rowLabel": "4. IRS",
+              "colLabel": "Classification",
+              "correctValue": "Priority unsecured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "4. IRS",
+              "colLabel": "Discharged?",
+              "correctValue": "No",
+              "options": ["Yes", "No"]
+            },
+            {
+              "rowLabel": "5. Card issuer",
+              "colLabel": "Classification",
+              "correctValue": "General unsecured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "5. Card issuer",
+              "colLabel": "Discharged?",
+              "correctValue": "Yes",
+              "options": ["Yes", "No"]
+            }
+          ]
+        },
+        "explanation": "1. Valley Bank: the claim is secured by a perfected security interest in collateral worth more than the debt, so it is a secured claim paid from the van.\n2. Former spouse: domestic support obligations, including child support, are first-priority unsecured claims and are not dischargeable.\n3. Employee: wages earned within 180 days before the petition, up to the statutory limit, are priority unsecured claims. Wage claims are not on the list of nondischargeable debts, so any unpaid balance is discharged.\n4. IRS: income taxes for a year whose return was last due within 3 years before the petition are priority unsecured claims and are not dischargeable.\n5. Card issuer: ordinary consumer credit card debt has no collateral and no priority, so it is a general unsecured claim and is discharged.",
+        "explanationJa": "1. Valley Bank: 対抗要件を備えた担保権があり、担保（バン $12,000）が債権額（$8,000）を上回るので **Secured**。担保物から弁済を受ける（免責欄は問わない）。\n2. 元配偶者: 子の養育費（domestic support obligation）は第1順位の優先債権 → **Priority unsecured**。免責されない → **No**。\n3. 従業員: 申立前180日以内に稼得した賃金で上限内 → **Priority unsecured**。賃金債権は免責除外債務に含まれないので、未払分は免責される → **Yes**。\n4. IRS: 申告期限が申立前3年以内（18か月前）の所得税は優先債権 → **Priority unsecured**。免責されない → **No**。\n5. カード会社: 担保も優先権もない通常の消費者債務 → **General unsecured**。免責される → **Yes**。",
+        "references": [
+          "11 U.S.C. §506",
+          "11 U.S.C. §507(a)(1)",
+          "11 U.S.C. §507(a)(4)",
+          "11 U.S.C. §507(a)(8)",
+          "11 U.S.C. §523(a)(1)",
+          "11 U.S.C. §523(a)(5)",
+          "11 U.S.C. §727"
+        ]
+      }
+    ],
+    "difficulty": "basic",
+    "estimatedMinutes": 10,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-likekind-001",
+    "subject": "REG",
+    "topic": "Property Transactions",
+    "title": "Like-Kind Exchanges of Real Property",
+    "scenario": "Five unrelated taxpayers each completed an exchange of real property during 2025. All properties are located in the United States and were held, both before and after the exchange, for investment or for productive use in a trade or business. Each exchange otherwise qualifies as a like-kind exchange under IRC §1031. The details of each exchange are listed in **Exhibit 1**.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Exchanges Completed in 2025",
+        "content": "| Taxpayer | Property given up | Received from the other party |\n|---|---|---|\n| 1. Adams | Land: adjusted basis $40,000, FMV $70,000 | Land with FMV $70,000 |\n| 2. Brown | Building: adjusted basis $50,000, FMV $90,000 | Land with FMV $80,000 and cash of $10,000 |\n| 3. Clark | Land: adjusted basis $60,000, FMV $65,000, subject to a $20,000 mortgage that the other party assumed | Land with FMV $45,000 |\n| 4. Davis | Land: adjusted basis $80,000, FMV $50,000 | Land with FMV $45,000 and cash of $5,000 |\n| 5. Ellis | Land: adjusted basis $30,000, FMV $50,000, plus cash of $10,000 paid by Ellis | Building with FMV $60,000 |"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Recognized Gain and Basis",
+        "instruction": "For each taxpayer, enter the gain recognized in 2025 and the basis of the property received in the exchange. Enter amounts in whole dollars, with no commas. Losses are not to be entered as negative values; if no gain is recognized, enter a zero (0).",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Recognized gain", "Basis of property received"],
+          "rows": ["1. Adams", "2. Brown", "3. Clark", "4. Davis", "5. Ellis"],
+          "cells": [
+            {
+              "rowLabel": "1. Adams",
+              "colLabel": "Recognized gain",
+              "correctValue": 0,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "1. Adams",
+              "colLabel": "Basis of property received",
+              "correctValue": 40000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "2. Brown",
+              "colLabel": "Recognized gain",
+              "correctValue": 10000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "2. Brown",
+              "colLabel": "Basis of property received",
+              "correctValue": 50000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "3. Clark",
+              "colLabel": "Recognized gain",
+              "correctValue": 5000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "3. Clark",
+              "colLabel": "Basis of property received",
+              "correctValue": 45000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "4. Davis",
+              "colLabel": "Recognized gain",
+              "correctValue": 0,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "4. Davis",
+              "colLabel": "Basis of property received",
+              "correctValue": 75000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "5. Ellis",
+              "colLabel": "Recognized gain",
+              "correctValue": 0,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "5. Ellis",
+              "colLabel": "Basis of property received",
+              "correctValue": 40000,
+              "tolerance": 0
+            }
+          ]
+        },
+        "explanation": "Recognized gain is the lesser of realized gain or boot received. Basis of property received = adjusted basis given up + boot paid + gain recognized - boot received (cash and liabilities relieved). The same basis equals the FMV received minus the deferred gain (or plus the deferred loss).\n1. Adams: realized gain $70,000 - $40,000 = $30,000; no boot, so recognized gain is $0 and basis is $40,000.\n2. Brown: realized gain $90,000 - $50,000 = $40,000; cash boot $10,000, so recognized gain is $10,000. Basis = $50,000 + $10,000 - $10,000 = $50,000 ($80,000 - $30,000 deferred).\n3. Clark: amount realized $45,000 + $20,000 liability relief = $65,000; realized gain $5,000. Liability relief of $20,000 is boot, so recognized gain is limited to the $5,000 realized. Basis = $60,000 + $5,000 - $20,000 = $45,000.\n4. Davis: realized loss $50,000 - $80,000 = ($30,000). A loss is not recognized even though cash is received. Basis = $80,000 - $5,000 cash = $75,000 ($45,000 + $30,000 deferred loss).\n5. Ellis: realized gain $60,000 - $30,000 - $10,000 = $20,000. Ellis paid boot but received none, so recognized gain is $0. Basis = $30,000 + $10,000 = $40,000.",
+        "explanationJa": "認識利益 = 実現利益と受け取った boot（現金・相手が引き受けた債務）の小さい方。取得資産の基礎価額 = 手放した資産の基礎価額 + 支払った boot + 認識利益 − 受け取った boot。検算として「取得資産の時価 − 繰延利益（損失なら + 繰延損失）」とも一致する。\n1. Adams: 実現利益 $70,000 − $40,000 = $30,000。boot なし → 認識 **0**、基礎価額 **$40,000**。\n2. Brown: 実現利益 $90,000 − $50,000 = $40,000。現金 $10,000 が boot → 認識 **$10,000**。基礎価額 $50,000 + $10,000 − $10,000 = **$50,000**（$80,000 − 繰延 $30,000）。\n3. Clark: 実現額 $45,000 + 債務免除 $20,000 = $65,000、実現利益 $5,000。債務免除 $20,000 は boot だが実現利益が上限 → 認識 **$5,000**。基礎価額 $60,000 + $5,000 − $20,000 = **$45,000**。\n4. Davis: 実現損失 $50,000 − $80,000 = ($30,000)。現金を受け取っても損失は認識しない → **0**。基礎価額 $80,000 − 現金 $5,000 = **$75,000**（$45,000 + 繰延損失 $30,000）。\n5. Ellis: 実現利益 $60,000 − $30,000 − $10,000 = $20,000。boot を支払っただけで受け取っていない → 認識 **0**。基礎価額 $30,000 + $10,000 = **$40,000**（$60,000 − 繰延 $20,000）。",
+        "references": [
+          "IRC §1031(a)",
+          "IRC §1031(b)",
+          "IRC §1031(c)",
+          "IRC §1031(d)"
+        ]
+      }
+    ],
+    "difficulty": "intermediate",
     "estimatedMinutes": 15,
     "source": "REG TBS Practice (original)"
   },
   {
-    "id": "reg-tbs-basis-001",
+    "id": "reg-tbs-filing-001",
     "subject": "REG",
-    "topic": "Property Transactions",
-    "title": "Basis of Gifted, Inherited, Converted and Purchased Property",
-    "scenario": "Renata Okafor, a calendar-year cash-basis individual, asks you to determine the tax basis and 2025 results for several properties. Use **Exhibit 1** for the property file, **Exhibit 2** for her business costs, and **Exhibit 3** for rates. No gift tax was paid on any gift. All her securities are held in taxable accounts as capital assets, and neither she nor any related party has purchases or sales of these securities other than those listed.",
+    "topic": "Individual Taxation",
+    "title": "Filing Status",
+    "scenario": "A CPA is preparing 2025 federal income tax returns for seven individual clients. The facts for each client are described in **Exhibit 1**. Each client is a U.S. citizen, and no client can be claimed as a dependent by another taxpayer.",
     "exhibits": [
       {
         "id": "ex-1",
-        "title": "Exhibit 1: Property file",
-        "content": "**Brightwell shares (gift).** On February 14, 2024, Renata's uncle gave her 400 shares when the market value was $36 per share. He had bought them in March 2012 for $50 per share. In August 2025 she sold 200 shares at $42, 100 shares at $30, and 100 shares at $58.\n\n**Cordell shares (inheritance).** Renata's father bought these shares for $51,000 and died April 6, 2025. They were worth $88,000 at death, $84,000 on July 15, 2025, when the executor distributed them to Renata, and $81,000 on October 6, 2025. The executor properly elected the alternate valuation date.\n\n**Lakeside lot.** Renata bought the lot in 2008 for $30,000. On November 12, 2024, she gave it to her father when it was worth $68,000. He made no improvements and left it to her by will. Its value was $72,000 at his death and at every later date. She received it on July 15, 2025.\n\n**House.** Renata bought her house in 2016 for $310,000, of which $60,000 was land, and added improvements costing $25,000 to the building. She moved out and placed it in service as a residential rental on July 1, 2025. At that date an appraisal showed a value of $275,000: land $55,000 and building $220,000. The county assessment was $298,000.\n\n**Tarn shares.**\n\n| Date | Transaction | Shares | Price per share |\n| --- | --- | --- | --- |\n| May 6, 2024 | Purchase | 600 | $40 |\n| August 1, 2025 | Purchase | 100 | $34 |\n| September 12, 2025 | Sale of the May 2024 shares (specifically identified) | 600 | $31 |\n| September 30, 2025 | Purchase | 400 | $33 |"
-      },
-      {
-        "id": "ex-2",
-        "title": "Exhibit 2: Veterinary clinic costs",
-        "content": "Renata opened her first business, a sole proprietorship, on October 1, 2025. No election out of start-up treatment is made.\n\n| Item | Amount |\n| --- | --- |\n| Market survey (June 2025) | $14,000 |\n| Staff training wages before opening | $22,000 |\n| Advertising before opening | $9,000 |\n| Travel before opening to arrange suppliers | $7,000 |\n| Examination equipment | $40,000 |\n| Drug and food inventory | $12,000 |\n| Interest on equipment loan before opening, deductible under §163 | $3,000 |\n| Origination fee on a 60-month clinic loan dated October 1, 2025 | $4,800 |\n\nThe loan remained outstanding at year-end. Where amortization applies, use the straight-line method; the fee is de minimis, so that method is permitted for loan costs."
-      },
-      {
-        "id": "ex-3",
-        "title": "Exhibit 3: Rates",
-        "content": "- Residential rental property placed in service in July: year 1 rate 1.667%; later full years 3.636%.\n- Nonresidential real property placed in service in July: year 1 rate 1.177%.\n- Start-up costs: first-year allowance of $5,000, reduced by the amount by which total costs exceed $50,000. The remainder is amortized over 180 months beginning with the month business begins.\n- Round final answers to the nearest dollar."
+        "title": "Exhibit 1: Client Facts for 2025",
+        "content": "| Client | Facts |\n|---|---|\n| 1. Abe | Never married and lives alone. Abe pays more than half the cost of maintaining a separate home for his widowed mother, who qualifies as Abe's dependent. |\n| 2. Beth | Beth's husband died in March 2025. Beth has not remarried and has no dependents. |\n| 3. Carl | Carl's wife died in 2023. Carl has not remarried and pays all the costs of the home in which he and his 10-year-old son live. The son is Carl's dependent. |\n| 4. Dana | Dana's divorce became final on December 30, 2025. Dana has no dependents. |\n| 5. Ed | Ed and his wife lived together all year. His wife will not agree to file a joint return. Ed has no dependents. |\n| 6. Gina | Gina's husband moved out in March 2025 and did not return. They are still married and will not file a joint return. Gina pays all the costs of the home in which she and her 8-year-old daughter live. The daughter is Gina's dependent. |\n| 7. Hal | Never married. An unrelated friend lived in Hal's home all year as a member of the household. Hal pays all the costs of the home, and the friend qualifies as Hal's dependent. |"
       }
     ],
     "tasks": [
       {
         "id": "task-1",
         "workTab": "Work Tab 1",
-        "title": "Brightwell shares",
-        "instruction": "Enter the recognized gain or loss on each 2025 sale (in whole dollars, no commas). Enter a loss as a negative number and 0 if neither.",
+        "title": "Select the Filing Status",
+        "instruction": "For each client, select the most advantageous filing status the client is eligible to use for 2025. A filing status may be used once, more than once, or not at all.",
         "answerType": "table",
         "tableConfig": {
-          "columns": ["Gain (loss)"],
+          "columns": ["Filing status"],
           "rows": [
-            "200 shares sold at $42",
-            "100 shares sold at $30",
-            "100 shares sold at $58"
+            "1. Abe",
+            "2. Beth",
+            "3. Carl",
+            "4. Dana",
+            "5. Ed",
+            "6. Gina",
+            "7. Hal"
+          ],
+          "options": [
+            "Single",
+            "Married filing jointly",
+            "Married filing separately",
+            "Head of household",
+            "Qualifying surviving spouse"
           ],
           "cells": [
             {
-              "rowLabel": "200 shares sold at $42",
-              "colLabel": "Gain (loss)",
-              "correctValue": 0,
-              "tolerance": 0
+              "rowLabel": "1. Abe",
+              "colLabel": "Filing status",
+              "correctValue": "Head of household"
             },
             {
-              "rowLabel": "100 shares sold at $30",
-              "colLabel": "Gain (loss)",
-              "correctValue": -600,
-              "tolerance": 0
+              "rowLabel": "2. Beth",
+              "colLabel": "Filing status",
+              "correctValue": "Married filing jointly"
             },
             {
-              "rowLabel": "100 shares sold at $58",
-              "colLabel": "Gain (loss)",
-              "correctValue": 800,
+              "rowLabel": "3. Carl",
+              "colLabel": "Filing status",
+              "correctValue": "Qualifying surviving spouse"
+            },
+            {
+              "rowLabel": "4. Dana",
+              "colLabel": "Filing status",
+              "correctValue": "Single"
+            },
+            {
+              "rowLabel": "5. Ed",
+              "colLabel": "Filing status",
+              "correctValue": "Married filing separately"
+            },
+            {
+              "rowLabel": "6. Gina",
+              "colLabel": "Filing status",
+              "correctValue": "Head of household"
+            },
+            {
+              "rowLabel": "7. Hal",
+              "colLabel": "Filing status",
+              "correctValue": "Single"
+            }
+          ]
+        },
+        "explanation": "1. Abe: an unmarried taxpayer who pays more than half the cost of a parent's separate home qualifies for head of household if the parent is the taxpayer's dependent.\n2. Beth: a spouse who dies during the year is treated as married for that entire year, so Beth may file a joint return for 2025.\n3. Carl: for the 2 years after the year of the spouse's death, a taxpayer who has not remarried and maintains a home for a dependent child may use qualifying surviving spouse status. 2025 is the second year after 2023.\n4. Dana: marital status is determined on the last day of the year. Dana is divorced at year-end and has no dependents, so Dana files as single.\n5. Ed: Ed is married at year-end and lived with his wife all year. Without a joint return, he must file as married filing separately.\n6. Gina: a married taxpayer whose spouse was not a member of the household during the last 6 months of the year, and who pays more than half the cost of a home for a dependent child, is considered unmarried and qualifies for head of household.\n7. Hal: a person who is a dependent only because of living in the taxpayer's household as a member of the household does not qualify the taxpayer for head of household, so Hal files as single.",
+        "explanationJa": "1. Abe: 未婚で、扶養家族である親の別居先の維持費の過半を負担 → 親は同居不要の例外 → **Head of household**。\n2. Beth: 年の途中で配偶者が死亡した場合、その年は1年間既婚とみなされ共同申告ができる → **Married filing jointly**。\n3. Carl: 配偶者死亡年（2023年）の翌2年間（2024・2025年）は、再婚せず扶養する子と住む家を維持していれば → **Qualifying surviving spouse**。\n4. Dana: 婚姻状況は年末で判定。12月30日に離婚確定、扶養家族なし → **Single**。\n5. Ed: 年末時点で既婚、配偶者と同居。共同申告しないので → **Married filing separately**。\n6. Gina: 既婚だが配偶者が年の後半6か月家にいない、かつ扶養する子と住む家の費用の過半を負担 → 未婚扱いとなり **Head of household**。\n7. Hal: 血縁のない友人は「家計員」として扶養家族になるだけで、HOH の適格者にならない → **Single**。",
+        "references": [
+          "IRC §1(a)-(d)",
+          "IRC §2(a)",
+          "IRC §2(b)",
+          "IRC §6013(a)(2)",
+          "IRC §7703"
+        ]
+      }
+    ],
+    "difficulty": "basic",
+    "estimatedMinutes": 12,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-agi-001",
+    "subject": "REG",
+    "topic": "Individual Taxation",
+    "title": "Deductions for AGI vs. Itemized Deductions",
+    "scenario": "Pat Moore, a single taxpayer employed as a sales manager, paid the expenses listed in **Exhibit 1** during 2025. Pat itemizes deductions. Pat is not an active participant in an employer retirement plan, and no income limitation or phase-out reduces any deduction.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Expenses Paid by Pat in 2025",
+        "content": "| Item | Amount |\n|---|---|\n| 1. Contribution to a traditional IRA | $6,000 |\n| 2. Interest on a qualified student loan | $1,800 |\n| 3. Alimony paid under a divorce decree executed in 2016 (never modified) | $9,000 |\n| 4. State income tax withheld from wages | $4,200 |\n| 5. Interest on a mortgage used to buy Pat's main home | $7,500 |\n| 6. Cash gift to Pat's church (written acknowledgment received) | $1,200 |\n| 7. Unreimbursed travel expenses for Pat's job as an employee | $1,600 |\n| 8. Moving expenses for a new job (Pat is not in the military) | $3,000 |\n| 9. Fee paid to have Pat's 2024 individual return prepared | $400 |"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Classify Each Expense",
+        "instruction": "For each item, select how it is treated on Pat's 2025 federal income tax return. Each treatment may be used once, more than once, or not at all.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Treatment"],
+          "rows": [
+            "1. Traditional IRA contribution",
+            "2. Student loan interest",
+            "3. Alimony paid",
+            "4. State income tax withheld",
+            "5. Home mortgage interest",
+            "6. Cash gift to church",
+            "7. Unreimbursed employee expenses",
+            "8. Moving expenses",
+            "9. Tax return preparation fee"
+          ],
+          "options": [
+            "Deduction for AGI",
+            "Itemized deduction",
+            "Not deductible"
+          ],
+          "cells": [
+            {
+              "rowLabel": "1. Traditional IRA contribution",
+              "colLabel": "Treatment",
+              "correctValue": "Deduction for AGI"
+            },
+            {
+              "rowLabel": "2. Student loan interest",
+              "colLabel": "Treatment",
+              "correctValue": "Deduction for AGI"
+            },
+            {
+              "rowLabel": "3. Alimony paid",
+              "colLabel": "Treatment",
+              "correctValue": "Deduction for AGI"
+            },
+            {
+              "rowLabel": "4. State income tax withheld",
+              "colLabel": "Treatment",
+              "correctValue": "Itemized deduction"
+            },
+            {
+              "rowLabel": "5. Home mortgage interest",
+              "colLabel": "Treatment",
+              "correctValue": "Itemized deduction"
+            },
+            {
+              "rowLabel": "6. Cash gift to church",
+              "colLabel": "Treatment",
+              "correctValue": "Itemized deduction"
+            },
+            {
+              "rowLabel": "7. Unreimbursed employee expenses",
+              "colLabel": "Treatment",
+              "correctValue": "Not deductible"
+            },
+            {
+              "rowLabel": "8. Moving expenses",
+              "colLabel": "Treatment",
+              "correctValue": "Not deductible"
+            },
+            {
+              "rowLabel": "9. Tax return preparation fee",
+              "colLabel": "Treatment",
+              "correctValue": "Not deductible"
+            }
+          ]
+        },
+        "explanation": "1. Traditional IRA contributions by a taxpayer who is not an active plan participant are deductions for AGI.\n2. Qualified student loan interest is a deduction for AGI.\n3. Alimony under a divorce instrument executed before 2019 and not modified to adopt the new rules remains a deduction for AGI.\n4. State income taxes are itemized deductions (state and local taxes, subject to the SALT cap).\n5. Qualified residence (acquisition debt) interest is an itemized deduction.\n6. Cash contributions to a church are itemized deductions for 2025.\n7. Unreimbursed employee business expenses were miscellaneous itemized deductions; they are not deductible because that category was suspended by the TCJA and permanently eliminated by the One Big Beautiful Bill Act.\n8. Moving expenses are not deductible for taxpayers who are not active-duty military members; the OBBBA made this rule permanent.\n9. Fees to prepare an individual's personal return were miscellaneous itemized deductions and are not deductible.",
+        "explanationJa": "1. 従業員退職制度の加入者でない者の traditional IRA 拠出 → **Deduction for AGI**（§62(a)(7)）。\n2. 適格学資ローンの利息 → **Deduction for AGI**（§62(a)(17)）。\n3. 2018年以前に締結し変更していない離婚判決による扶養料（alimony）の支払 → **Deduction for AGI**。\n4. 州所得税 → 州・地方税（SALT、上限あり）として **Itemized deduction**。\n5. 自宅取得のための住宅ローン利息 → **Itemized deduction**。\n6. 教会への現金寄附 → 2025年は **Itemized deduction**。\n7. 従業員の未償還の業務経費 → 雑項目控除で TCJA により停止、OBBBA で恒久的に廃止 → **Not deductible**。\n8. 引越費用 → 現役軍人以外は控除できない（OBBBA で恒久化） → **Not deductible**。\n9. 個人の申告書作成手数料 → 雑項目控除なので **Not deductible**。",
+        "references": [
+          "IRC §62(a)",
+          "IRC §215",
+          "IRC §217",
+          "IRC §219",
+          "IRC §221",
+          "IRC §163(h)",
+          "IRC §164",
+          "IRC §170",
+          "IRC §67(g)"
+        ]
+      }
+    ],
+    "difficulty": "basic",
+    "estimatedMinutes": 10,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-ptritems-001",
+    "subject": "REG",
+    "topic": "Entity Taxation",
+    "title": "Partnership Ordinary Income and Separately Stated Items",
+    "scenario": "Delta Partners, a general partnership with three individual partners, operates a retail business. The partnership's 2025 transactions are listed in **Exhibit 1**. The partnership is preparing Form 1065 and Schedules K-1.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Delta Partners 2025 Transactions",
+        "content": "| Item | Amount |\n|---|---|\n| 1. Gross profit on sales (sales less cost of goods sold) | $180,000 |\n| 2. Rent paid for the office | $24,000 |\n| 3. MACRS depreciation on store fixtures | $16,000 |\n| 4. Interest income on bank deposits | $1,500 |\n| 5. Qualified dividends from a domestic corporation | $2,000 |\n| 6. Section 1231 gain on sale of land used in the business | $9,000 |\n| 7. Cash contribution to a public charity | $3,000 |\n| 8. Section 179 expense elected on new equipment | $12,000 |\n| 9. Cash distributed to a partner | $20,000 |"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Treatment of Each Item",
+        "instruction": "For items 1 through 9, select whether the item is included in computing ordinary business income (loss), is a separately stated item of income, gain, loss, or deduction, or is neither. Then enter Delta's 2025 ordinary business income in whole dollars, with no commas.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Treatment", "Amount"],
+          "rows": [
+            "1. Gross profit on sales",
+            "2. Office rent",
+            "3. MACRS depreciation",
+            "4. Interest on bank deposits",
+            "5. Qualified dividends",
+            "6. Section 1231 gain on land",
+            "7. Charitable contribution",
+            "8. Section 179 expense",
+            "9. Cash distribution to partner",
+            "10. Ordinary business income"
+          ],
+          "options": [
+            "Ordinary business income (loss)",
+            "Separately stated item",
+            "Neither"
+          ],
+          "cells": [
+            {
+              "rowLabel": "1. Gross profit on sales",
+              "colLabel": "Treatment",
+              "correctValue": "Ordinary business income (loss)"
+            },
+            {
+              "rowLabel": "2. Office rent",
+              "colLabel": "Treatment",
+              "correctValue": "Ordinary business income (loss)"
+            },
+            {
+              "rowLabel": "3. MACRS depreciation",
+              "colLabel": "Treatment",
+              "correctValue": "Ordinary business income (loss)"
+            },
+            {
+              "rowLabel": "4. Interest on bank deposits",
+              "colLabel": "Treatment",
+              "correctValue": "Separately stated item"
+            },
+            {
+              "rowLabel": "5. Qualified dividends",
+              "colLabel": "Treatment",
+              "correctValue": "Separately stated item"
+            },
+            {
+              "rowLabel": "6. Section 1231 gain on land",
+              "colLabel": "Treatment",
+              "correctValue": "Separately stated item"
+            },
+            {
+              "rowLabel": "7. Charitable contribution",
+              "colLabel": "Treatment",
+              "correctValue": "Separately stated item"
+            },
+            {
+              "rowLabel": "8. Section 179 expense",
+              "colLabel": "Treatment",
+              "correctValue": "Separately stated item"
+            },
+            {
+              "rowLabel": "9. Cash distribution to partner",
+              "colLabel": "Treatment",
+              "correctValue": "Neither"
+            },
+            {
+              "rowLabel": "10. Ordinary business income",
+              "colLabel": "Amount",
+              "correctValue": 140000,
               "tolerance": 0
             }
           ]
         },
-        "explanation": "Because value at the gift was below the donor's basis, the basis is $50 for gain and $36 for loss. $42 lies between: 0. Loss: ($30 − $36) × 100 = −$600. Gain: ($58 − $50) × 100 = $800.",
-        "explanationJa": "贈与時の時価が贈与者の基準価額を下回るので、利益用 $50・損失用 $36。$42 は間なので0、($30−$36)×100＝−$600、($58−$50)×100＝$800。",
-        "references": ["IRC §1015(a)", "Treas. Reg. §1.1015-1"]
-      },
+        "explanation": "Items whose tax effect can differ among partners are separately stated; all other operating items are netted into ordinary business income.\n1-3. Gross profit, office rent, and MACRS depreciation are operating items included in ordinary business income.\n4-5. Interest and dividends are portfolio income and are separately stated.\n6. Section 1231 gains are separately stated because each partner nets them with other Section 1231 items.\n7. Charitable contributions are separately stated because the percentage limits apply at the partner level.\n8. Section 179 expense is separately stated because the dollar limit applies at the partner level.\n9. A distribution is neither income nor a deduction; it reduces the partner's basis.\n10. Ordinary business income = $180,000 - $24,000 - $16,000 = $140,000.",
+        "explanationJa": "パートナーごとに税効果が変わり得る項目は個別記載（separately stated）、それ以外の営業項目は通常事業所得にまとめる。\n1〜3. 売上総利益・事務所家賃・MACRS 減価償却は営業項目 → **Ordinary business income (loss)**。\n4〜5. 預金利息・配当はポートフォリオ所得 → **Separately stated item**。\n6. §1231 利得はパートナー段階で他の §1231 項目と通算する → **Separately stated item**。\n7. 寄附金はパートナー段階で所得割合の限度を適用する → **Separately stated item**。\n8. §179 費用はパートナー段階で金額上限を適用する → **Separately stated item**。\n9. 分配は所得でも控除でもない（パートナーの持分基礎価額を減らす） → **Neither**。\n10. 通常事業所得 = $180,000 − $24,000 − $16,000 = **$140,000**。",
+        "references": [
+          "IRC §702(a)",
+          "IRC §703(a)",
+          "IRC §731",
+          "IRC §179(d)(8)"
+        ]
+      }
+    ],
+    "difficulty": "basic",
+    "estimatedMinutes": 12,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-sec351-001",
+    "subject": "REG",
+    "topic": "Entity Taxation",
+    "title": "Corporate Formation Under Section 351",
+    "scenario": "On March 1, 2025, Alice, Bob, Carol, and Dan formed Ace Corp. Ace issued a total of 130 shares of common stock, each with a fair market value of $1,000. The transfers to Ace are listed in **Exhibit 1**. No transferor had a tax-avoidance purpose, and no other stock was issued.",
+    "exhibits": [
       {
-        "id": "task-2",
-        "workTab": "Work Tab 2",
-        "title": "Inherited property",
-        "instruction": "Enter Renata's basis in each property (in whole dollars, no commas).",
+        "id": "ex-1",
+        "title": "Exhibit 1: Transfers to Ace Corp.",
+        "content": "| Transferor | Transferred to Ace | Received from Ace |\n|---|---|---|\n| Alice | Land: adjusted basis $30,000, FMV $50,000 | 50 shares |\n| Bob | Equipment: adjusted basis $10,000, FMV $30,000 | 25 shares and $5,000 cash |\n| Carol | Services in organizing Ace, worth $15,000 | 15 shares |\n| Dan | Building: adjusted basis $40,000, FMV $60,000, subject to a $20,000 mortgage that Ace assumed | 40 shares |"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Gain, Stock Basis, and Ace's Asset Basis",
+        "instruction": "Enter the amount for each item in whole dollars, with no commas. If an amount is zero, enter a zero (0).",
         "answerType": "table",
         "tableConfig": {
           "columns": ["Amount"],
-          "rows": ["Cordell shares", "Lakeside lot"],
+          "rows": [
+            "1. Alice: gain recognized",
+            "2. Alice: basis in Ace stock",
+            "3. Bob: gain recognized",
+            "4. Bob: basis in Ace stock",
+            "5. Carol: income recognized",
+            "6. Carol: basis in Ace stock",
+            "7. Dan: gain recognized",
+            "8. Dan: basis in Ace stock",
+            "9. Ace: basis in equipment",
+            "10. Ace: basis in building"
+          ],
           "cells": [
             {
-              "rowLabel": "Cordell shares",
+              "rowLabel": "1. Alice: gain recognized",
               "colLabel": "Amount",
-              "correctValue": 84000,
+              "correctValue": 0,
               "tolerance": 0
             },
             {
-              "rowLabel": "Lakeside lot",
+              "rowLabel": "2. Alice: basis in Ace stock",
               "colLabel": "Amount",
               "correctValue": 30000,
               "tolerance": 0
-            }
-          ]
-        },
-        "explanation": "Cordell: with alternate valuation, property distributed within six months of death is valued at the distribution date, so $84,000. Lot: appreciated property given to the decedent within one year of death and passing back to the donor takes the decedent's adjusted basis immediately before death, the carryover $30,000.",
-        "explanationJa": "Cordell：代替評価日を選択し6か月以内に分配されたので分配日の $84,000。土地：死亡前1年以内に贈与した値上がり資産が贈与者へ戻るので、被相続人の死亡直前の基準価額 $30,000。",
-        "references": ["IRC §1014(a)(2)", "IRC §2032(a)", "IRC §1014(e)"]
-      },
-      {
-        "id": "task-3",
-        "workTab": "Work Tab 3",
-        "title": "House converted to rental",
-        "instruction": "Complete the schedule (in whole dollars, no commas). The basis for gain and the basis for loss include land.",
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Amount"],
-          "rows": [
-            "Depreciable basis of the building",
-            "2025 depreciation",
-            "Basis for gain, before depreciation",
-            "Basis for loss, before depreciation"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Depreciable basis of the building",
-              "colLabel": "Amount",
-              "correctValue": 220000,
-              "tolerance": 1
             },
             {
-              "rowLabel": "2025 depreciation",
+              "rowLabel": "3. Bob: gain recognized",
               "colLabel": "Amount",
-              "correctValue": 3667,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Basis for gain, before depreciation",
-              "colLabel": "Amount",
-              "correctValue": 335000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Basis for loss, before depreciation",
-              "colLabel": "Amount",
-              "correctValue": 275000,
-              "tolerance": 1
-            }
-          ]
-        },
-        "explanation": "Building adjusted basis: $310,000 − $60,000 + $25,000 = $275,000; the $220,000 value is lower and is the depreciable basis. Depreciation $220,000 × 1.667% = $3,667. Gain basis is total adjusted basis $310,000 + $25,000 = $335,000; loss basis is the lower value at conversion, $275,000.",
-        "explanationJa": "建物の調整後基準価額 $275,000 と時価 $220,000 の低い方が償却基礎。$220,000×1.667%＝$3,667。利益用は $335,000、損失用は $335,000 と転用時の時価 $275,000 の低い方で $275,000。",
-        "references": [
-          "Treas. Reg. §1.167(g)-1",
-          "Treas. Reg. §1.165-9(b)",
-          "IRC §168"
-        ]
-      },
-      {
-        "id": "task-4",
-        "workTab": "Work Tab 4",
-        "title": "Tarn shares",
-        "instruction": "Complete the schedule (in whole dollars, no commas). Enter the loss as a positive number.",
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Amount"],
-          "rows": [
-            "Loss recognized in 2025",
-            "Basis of the 400 shares bought September 30",
-            "Basis of the 100 shares bought August 1"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Loss recognized in 2025",
-              "colLabel": "Amount",
-              "correctValue": 1800,
+              "correctValue": 5000,
               "tolerance": 0
             },
             {
-              "rowLabel": "Basis of the 400 shares bought September 30",
+              "rowLabel": "4. Bob: basis in Ace stock",
               "colLabel": "Amount",
-              "correctValue": 16800,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Basis of the 100 shares bought August 1",
-              "colLabel": "Amount",
-              "correctValue": 3400,
-              "tolerance": 0
-            }
-          ]
-        },
-        "explanation": "Total loss: ($40 − $31) × 600 = $5,400. The 400 shares bought 18 days after the sale are replacement shares, so $3,600 is disallowed and $1,800 is recognized on the sale. New basis: $13,200 + $3,600 = $16,800. The August 1 purchase was 42 days before the sale, outside the 30-day window: $3,400.",
-        "explanationJa": "損失 ($40−$31)×600＝$5,400。売却18日後の400株分 $3,600 は否認、認識 $1,800。新株の基準価額 $13,200＋$3,600＝$16,800。8/1 は売却の42日前で対象外なので $3,400。",
-        "references": ["IRC §1091(a)", "IRC §1091(d)"]
-      },
-      {
-        "id": "task-5",
-        "workTab": "Work Tab 5",
-        "title": "Start-up costs",
-        "instruction": "Calculate the 2025 deduction for start-up expenditures (in whole dollars, no commas).",
-        "answerType": "number",
-        "correctAnswer": 3817,
-        "tolerance": 1,
-        "explanation": "Start-up costs: 14,000 + 22,000 + 9,000 + 7,000 = $52,000. Equipment, inventory, §163 interest and the loan fee are excluded. Immediate deduction $5,000 − $2,000 = $3,000. Remainder $49,000 ÷ 180 × 3 = $817. Total $3,817.",
-        "explanationJa": "開業費 $52,000（設備・棚卸・利息・融資手数料は除く）。即時控除 $5,000−$2,000＝$3,000。残 $49,000÷180×3＝$817。合計 $3,817。",
-        "references": ["IRC §195(b)", "IRC §195(c)"]
-      },
-      {
-        "id": "task-6",
-        "workTab": "Work Tab 6",
-        "title": "Loan origination fee",
-        "instruction": "Select the correct 2025 treatment of the $4,800 fee.",
-        "answerType": "select",
-        "options": [
-          "Start-up expenditure, amortized over 180 months: $80",
-          "Loan origination fee, amortized over the 60-month loan term: $240",
-          "Deductible in full when paid: $4,800",
-          "Added to the basis of the equipment: $0 amortization"
-        ],
-        "correctAnswer": "Loan origination fee, amortized over the 60-month loan term: $240",
-        "explanation": "Loan costs are amortized over the term of the loan: $4,800 ÷ 60 × 3 = $240. They are neither start-up expenditures nor §197 intangibles, and do not increase the basis of equipment.",
-        "explanationJa": "融資費用は借入期間にわたり償却する。$4,800÷60×3＝$240。開業費として180か月（$80）で償却するのではなく、支払時の全額控除も設備への加算もできない。",
-        "references": ["Treas. Reg. §1.446-5"]
-      }
-    ],
-    "difficulty": "intermediate",
-    "estimatedMinutes": 15,
-    "source": "REG TBS Practice (original)"
-  },
-  {
-    "id": "reg-tbs-ind-002",
-    "subject": "REG",
-    "topic": "Individual Taxation",
-    "title": "Adjustments to Income and Itemized Deductions",
-    "scenario": "Marcus (age 52) and Elena Petrov (age 57) file a joint 2025 return and will itemize. They have no dependents. Marcus is an employee and Elena is a sole proprietor. Use the income and contribution data in **Exhibit 1**, the potential itemized deductions in **Exhibit 2**, the 2025 amounts in **Exhibit 3**, and the diagnostic message in **Exhibit 4**. Round the deduction for one-half of self-employment tax to the nearest dollar before using it elsewhere. Ignore the qualified business income deduction.",
-    "exhibits": [
-      {
-        "id": "ex-1",
-        "title": "Exhibit 1: Income and adjustment data",
-        "content": "| Item | Amount |\n|---|---|\n| Marcus: wages | $62,000 |\n| Elena: Schedule C net profit (her only self-employment income; she has no wages) | 90,000 |\n| Joint bank interest (not netted for any penalty) | 2,400 |\n| Penalty on early withdrawal of a certificate of deposit | 142 |\n\n- Elena's business established a family high-deductible health plan covering both spouses for all of 2025. She paid premiums of $9,600, which are not deducted on Schedule C. Neither spouse was eligible for any employer-subsidized health plan, and neither is enrolled in Medicare.\n- Elena contributed $8,400 to her own health savings account (HSA). Marcus's employer contributed $1,500 to his HSA; the amount is excluded from his wages. The spouses agreed to allocate the rest of the family HSA limit to Elena.\n- Marcus is an active participant in his employer's 401(k) plan. Elena is not covered by any retirement plan. Each contributed $8,000 to a traditional IRA for 2025."
-      },
-      {
-        "id": "ex-2",
-        "title": "Exhibit 2: Potential itemized deductions paid in 2025",
-        "content": "| Item | Amount |\n|---|---|\n| Dental work | $6,500 |\n| Hospital charges (insurance reimbursed $800 of this amount) | 5,900 |\n| Cosmetic procedure to improve appearance | 2,400 |\n| Prescription drugs | 1,300 |\n| State income tax withheld in 2025 | 5,800 |\n| Fourth-quarter 2024 state estimated tax, paid January 10, 2025 | 1,200 |\n| Federal income tax withheld | 7,900 |\n| Real estate tax: home | 9,700 |\n| Real estate tax: undeveloped lot held for personal use | 2,300 |\n| Sidewalk special assessment | 1,500 |\n| Interest on home acquisition mortgage (taken out 2019; average balance $500,000) | 18,400 |\n| Interest on home equity loan (2024; average balance $60,000) | 3,600 |\n\nThe home equity loan is secured by the main home. Of the $60,000, $45,000 paid for a kitchen addition to the home and $15,000 bought a car. Medical items were not paid from the HSA.\n\nA storm damaged the home in 2025. The President declared it an emergency, but not a major disaster, under the Stafford Act, so the loss is attributable to a federally declared disaster but is not a qualified disaster-related loss. FMV declined $38,000; adjusted basis before the storm was $120,000; insurance paid $20,000. There were no casualty gains."
-      },
-      {
-        "id": "ex-3",
-        "title": "Exhibit 3: 2025 amounts (assume correct)",
-        "content": "| Item | Amount |\n|---|---|\n| Self-employment tax | 15.3% of 92.35% of net profit (profit is below the Social Security base) |\n| HSA limit, family coverage / catch-up, age 55 or older | $8,550 / $1,000 |\n| IRA limit / catch-up, age 50 or older | $7,000 / $1,000 |\n| IRA phase-out, joint return, active participant | Modified AGI $126,000 to $146,000 |\n| IRA phase-out, joint return, nonparticipant married to a participant | Modified AGI $236,000 to $246,000 |\n| Modified AGI for IRA purposes | AGI before any IRA deduction |\n| Reduced IRA limit | Round up to the next $10 |\n| Medical floor | 7.5% of AGI |\n| State and local tax limit, joint return | $40,000, reduced only if modified AGI exceeds $500,000 |\n| Acquisition debt limit | $750,000 |\n| Personal casualty floors (not a qualified disaster-related loss) | $100 per event and 10% of AGI |\n| Standard deduction, joint return | $31,500 |"
-      },
-      {
-        "id": "ex-4",
-        "title": "Exhibit 4: Automated diagnostic message",
-        "content": "| Code | Message |\n|---|---|\n| A-210 | Schedule A taxes of $19,000 exceed the limit of $10,000 stored in the preparer's template. The software will deduct $10,000 unless the limit is overridden. |"
-      }
-    ],
-    "tasks": [
-      {
-        "id": "task-1",
-        "workTab": "Work Tab 1",
-        "title": "Adjustments to income",
-        "instruction": "Enter the 2025 deduction allowed for each adjustment (in whole dollars, no commas).",
-        "explanation": "Half of SE tax: $90,000 x 92.35% x 15.3% / 2 = $6,358. Health insurance: $9,600. HSA: ($8,550 - $1,500) + $1,000 = $8,050, so $350 is an excess contribution. Modified AGI: $62,000 + $90,000 + $2,400 - $6,358 - $9,600 - $8,050 - $142 = $130,250. Marcus: $8,000 x ($146,000 - $130,250) / $20,000 = $6,300. Elena is not a participant and $130,250 is below $236,000, so $8,000 is allowed.",
-        "explanationJa": "1. SE税の半分: $90,000 × 92.35% × 15.3% ÷ 2 = **$6,358**\n2. 自営業者の健康保険: **$9,600**\n3. HSA: 家族枠 $8,550 − 雇用主拠出 $1,500 + Elena の上乗せ $1,000 = **$8,050**（拠出$8,400のうち$350は超過）\n4. 早期解約ペナルティ: **$142**\n5. IRA用MAGI = 154,400 − 6,358 − 9,600 − 8,050 − 142 = $130,250\n6. Marcus（加入者）: $8,000 ×（146,000 − 130,250）÷ 20,000 = **$6,300**\n7. Elena（非加入）: MAGI < $236,000 なので全額 **$8,000**",
-        "references": [
-          "IRC §62(a)",
-          "IRC §162(l)",
-          "IRC §164(f)",
-          "IRC §219",
-          "IRC §223"
-        ],
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Allowed deduction"],
-          "rows": [
-            "One-half of self-employment tax",
-            "Self-employed health insurance",
-            "Health savings account",
-            "Penalty on early withdrawal of savings",
-            "IRA - Marcus",
-            "IRA - Elena"
-          ],
-          "cells": [
-            {
-              "rowLabel": "One-half of self-employment tax",
-              "colLabel": "Allowed deduction",
-              "correctValue": 6358,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Self-employed health insurance",
-              "colLabel": "Allowed deduction",
-              "correctValue": 9600,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Health savings account",
-              "colLabel": "Allowed deduction",
-              "correctValue": 8050,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Penalty on early withdrawal of savings",
-              "colLabel": "Allowed deduction",
-              "correctValue": 142,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "IRA - Marcus",
-              "colLabel": "Allowed deduction",
-              "correctValue": 6300,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "IRA - Elena",
-              "colLabel": "Allowed deduction",
-              "correctValue": 8000,
-              "tolerance": 1
-            }
-          ]
-        }
-      },
-      {
-        "id": "task-2",
-        "workTab": "Work Tab 2",
-        "title": "Adjusted gross income",
-        "instruction": "Compute the couple's 2025 AGI (in whole dollars, no commas).",
-        "explanation": "$154,400 total income - $6,358 - $9,600 - $8,050 - $142 - $6,300 - $8,000 = $115,950.",
-        "explanationJa": "総所得 $62,000 + $90,000 + $2,400 = $154,400。控除合計 6,358 + 9,600 + 8,050 + 142 + 6,300 + 8,000 = 38,450。AGI = **$115,950**。",
-        "references": ["IRC §62"],
-        "answerType": "number",
-        "correctAnswer": 115950,
-        "tolerance": 1
-      },
-      {
-        "id": "task-3",
-        "workTab": "Work Tab 3",
-        "title": "Itemized deductions",
-        "instruction": "Enter the amount allowed on Schedule A for each category (in whole dollars, no commas). Round to the nearest dollar.",
-        "explanation": "Medical: $6,500 + $5,900 + $1,300 - $800 = $12,900; less 7.5% x $115,950 ($8,696.25) = $4,204. Taxes: $5,800 + $1,200 + $9,700 + $2,300 = $19,000. Interest: $18,400 + $3,600 x $45,000 / $60,000 = $21,100. Casualty: lesser of $38,000 decline or $120,000 basis, less $20,000 insurance, less $100, less 10% x $115,950 = $6,305.",
-        "explanationJa": "1. 医療費: 6,500 + 5,900 + 1,300 − 800 = 12,900。7.5%の足切り 8,696.25 を引き **$4,204**\n2. 税: 5,800 + 1,200（2025年に支払）+ 9,700 + 2,300 = **$19,000**\n3. 利子: 18,400 + 3,600 × 45/60（増築分のみ）= **$21,100**\n4. 災害: 時価下落38,000と基礎120,000の小さい方 − 保険20,000 − 100 − AGIの10% 11,595 = **$6,305**",
-        "references": ["IRC §213", "IRC §164", "IRC §163(h)(3)", "IRC §165(h)"],
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Allowed deduction"],
-          "rows": [
-            "Medical and dental expenses",
-            "Taxes",
-            "Home mortgage interest",
-            "Casualty loss"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Medical and dental expenses",
-              "colLabel": "Allowed deduction",
-              "correctValue": 4204,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Taxes",
-              "colLabel": "Allowed deduction",
-              "correctValue": 19000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Home mortgage interest",
-              "colLabel": "Allowed deduction",
-              "correctValue": 21100,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Casualty loss",
-              "colLabel": "Allowed deduction",
-              "correctValue": 6305,
-              "tolerance": 1
-            }
-          ]
-        }
-      },
-      {
-        "id": "task-4",
-        "workTab": "Work Tab 4",
-        "title": "Resolve diagnostic A-210",
-        "instruction": "Select the appropriate resolution of diagnostic A-210.",
-        "explanation": "For 2025 the state and local tax limit is $40,000, and the reduction starts only above $500,000 of modified AGI. The limit covers income and property taxes combined, and there is no carryforward of disallowed amounts.",
-        "explanationJa": "2025年のSALT上限は$40,000で、縮小はMAGI $500,000超から。テンプレートの$10,000は改正前の値なので上書きし、**$19,000全額**を控除する。上限は所得税と固定資産税の合計に適用され、超過分の繰越は無い。",
-        "references": ["IRC §164(b)(6)", "IRC §164(b)(7)"],
-        "answerType": "select",
-        "options": [
-          "Accept the cap: the limit on state and local taxes is $10,000 for all joint returns, so $9,000 is permanently disallowed",
-          "Override the cap: the 2025 limit is $40,000 and the couple's modified AGI is below the phase-down threshold, so all $19,000 is allowed",
-          "Override the cap in part: only property taxes are limited to $10,000, so $17,000 is allowed",
-          "Accept the cap: the $9,000 excess is deductible in 2026 as a carryforward"
-        ],
-        "correctAnswer": "Override the cap: the 2025 limit is $40,000 and the couple's modified AGI is below the phase-down threshold, so all $19,000 is allowed"
-      }
-    ],
-    "difficulty": "advanced",
-    "estimatedMinutes": 15,
-    "source": "REG TBS Practice (original)"
-  },
-  {
-    "id": "reg-tbs-ind-004",
-    "subject": "REG",
-    "topic": "Individual Taxation",
-    "title": "Loss Limitations on an Individual Return",
-    "scenario": "Priya Raman, a single calendar-year taxpayer, gave you the 2025 property transactions in **Exhibit 1** and the other income information in **Exhibit 2**. A staff member prepared the draft in **Exhibit 3**, and the software produced the messages in **Exhibit 4**. All securities were held as investments. Treat losses as deductible only to the extent allowed by law.",
-    "exhibits": [
-      {
-        "id": "ex-1",
-        "title": "Exhibit 1: Property transactions in 2025",
-        "content": "| Property | Acquired | Cost | Sold | Proceeds |\n|---|---|---|---|---|\n| Alder Corp., 300 shares | 2/10/2025 | $12,000 | 12/12/2025 | $9,000 |\n| Birch Corp. | 5/6/2019 | 20,000 | 3/14/2025 | 26,500 |\n| Cedar Corp., 400 shares | 7/8/2020 | 31,000 | 8/4/2025 | 17,000 |\n| Dune Corp. | 1/21/2025 | 5,000 | 9/30/2025 | 7,200 |\n| Elm Corp. (sold to Priya's brother) | 4/2/2023 | 8,000 | 6/5/2025 | 6,500 |\n| Automobile, personal use only | 2021 | 22,000 | 5/19/2025 | 9,000 |\n| Sailboat, personal use only | 2018 | 4,000 | 7/22/2025 | 5,400 |\n\n- Priya bought 200 Alder shares on 12/29/2025 for $6,400 and 100 Cedar shares on 11/3/2025 for $4,100. She bought no other shares of these corporations and still holds these lots.\n- Capital loss carryforwards from 2024: short-term $2,500 and long-term $4,000."
-      },
-      {
-        "id": "ex-2",
-        "title": "Exhibit 2: Other 2025 information",
-        "content": "- Wages: $155,000. Taxable interest: $1,800.\n- Priya makes pottery. The activity is **not** engaged in for profit. Sales were $2,600; booth rent and advertising were $4,900, none of which is cost of goods sold.\n- Priya owns 40% of Raman Robotics Inc., an S corporation, and works in its operations about 1,200 hours a year, which meets a material participation test. Her 2025 Schedule K-1 shows an ordinary business loss of $48,000 and no other items. Before the loss, her stock basis was $45,000 and her basis in loans she made to the corporation was $25,000; all $70,000 is at risk. She received no distributions.\n- The 2025 excess business loss threshold for a single taxpayer is $313,000."
-      },
-      {
-        "id": "ex-3",
-        "title": "Exhibit 3: Draft 2025 return",
-        "content": "| Item | Draft amount |\n|---|---|\n| Wages | $155,000 |\n| Taxable interest | 1,800 |\n| Schedule C, pottery | (2,300) |\n| Schedule D deduction | (3,000) |\n| Schedule E, Raman Robotics | (25,000) |\n| Total income | $126,500 |"
-      },
-      {
-        "id": "ex-4",
-        "title": "Exhibit 4: Automated diagnostic messages",
-        "content": "| Code | Message |\n|---|---|\n| L-301 | Schedule E loss of $25,000 differs from the K-1 ordinary business loss of $48,000. Preparer note: \"Limited to $25,000 like a rental.\" |\n| L-302 | Schedule C reports a loss, but the activity is marked \"not for profit\" in the client organizer. |"
-      }
-    ],
-    "tasks": [
-      {
-        "id": "task-1",
-        "workTab": "Work Tab 1",
-        "title": "Recognized and disallowed amounts",
-        "instruction": "For each sale, enter the recognized gain or loss and the loss disallowed in 2025 (in whole dollars, no commas). Enter recognized losses as negative numbers and disallowed losses as positive numbers. Enter 0 in cells that should have no amount.",
-        "explanation": "Alder loss is $3,000; 200 of the 300 shares were replaced within 30 days, so $2,000 is a disallowed wash sale loss and $1,000 is recognized. The $1,500 Elm loss is a sale to a brother, a related party. The $13,000 automobile loss is personal. The sailboat gain of $1,400 is taxable.",
-        "explanationJa": "- Alder: 損失3,000のうち、30日以内に買い戻した200/300株分 **$2,000** は wash sale で否認、**−$1,000** を認識\n- Elm: 兄弟は関連当事者なので **$1,500** 否認\n- 自家用車: 私用資産の損失 **$13,000** は控除不可\n- ヨット: 私用資産でも利益 **$1,400** は課税",
-        "references": ["IRC §1091(a)", "IRC §267", "IRC §165(c)"],
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Recognized gain (loss)", "Disallowed loss"],
-          "rows": [
-            "Alder shares",
-            "Elm shares",
-            "Personal automobile",
-            "Personal sailboat"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Alder shares",
-              "colLabel": "Recognized gain (loss)",
-              "correctValue": -1000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Alder shares",
-              "colLabel": "Disallowed loss",
-              "correctValue": 2000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Elm shares",
-              "colLabel": "Recognized gain (loss)",
-              "correctValue": 0,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Elm shares",
-              "colLabel": "Disallowed loss",
-              "correctValue": 1500,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Personal automobile",
-              "colLabel": "Recognized gain (loss)",
-              "correctValue": 0,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Personal automobile",
-              "colLabel": "Disallowed loss",
-              "correctValue": 13000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Personal sailboat",
-              "colLabel": "Recognized gain (loss)",
-              "correctValue": 1400,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Personal sailboat",
-              "colLabel": "Disallowed loss",
-              "correctValue": 0,
-              "tolerance": 0
-            }
-          ]
-        }
-      },
-      {
-        "id": "task-2",
-        "workTab": "Work Tab 2",
-        "title": "Basis of replacement shares",
-        "instruction": "Compute the total basis of the 200 Alder shares bought on December 29, 2025 (in whole dollars, no commas).",
-        "explanation": "$6,400 cost + $2,000 disallowed wash sale loss = $8,400.",
-        "explanationJa": "取得価額 $6,400 + 否認された損失 $2,000 = **$8,400**。否認損失は買い戻した株の基礎に加算して繰り延べる。",
-        "references": ["IRC §1091(d)"],
-        "answerType": "number",
-        "correctAnswer": 8400,
-        "tolerance": 1
-      },
-      {
-        "id": "task-3",
-        "workTab": "Work Tab 3",
-        "title": "Capital gain and loss netting",
-        "instruction": "Complete the schedule (in whole dollars, no commas). Include the 2024 carryforwards in the net short-term and net long-term amounts. Enter net losses as negative numbers; enter the deduction and the carryforwards as positive numbers. Enter 0 if there is no amount.",
-        "explanation": "Short-term: Alder ($1,000) + Dune $2,200 - carryforward $2,500 = ($1,300). Long-term: Birch $6,500 + Cedar ($14,000) + sailboat $1,400 - carryforward $4,000 = ($10,100). Of the $11,400 net loss, $3,000 is deducted, first from short-term ($1,300) and then long-term ($1,700). Long-term carryforward: $10,100 - $1,700 = $8,400. The Cedar purchase on November 3 is outside the 30-day window.",
-        "explanationJa": "1. 短期: −1,000 + 2,200 − 2,500 = **−$1,300**\n2. 長期: 6,500 − 14,000 + 1,400 − 4,000 = **−$10,100**（Cedar の11/3購入は30日を超えるので wash sale ではない）\n3. 控除は **$3,000**。短期1,300から先に使い、残り1,700を長期から使う\n4. 繰越: 短期 **0**、長期 10,100 − 1,700 = **$8,400**",
-        "references": ["IRC §1211(b)", "IRC §1212(b)", "IRC §1222"],
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Amount"],
-          "rows": [
-            "Net short-term gain (loss)",
-            "Net long-term gain (loss)",
-            "Capital loss deducted in 2025",
-            "Short-term loss carryforward to 2026",
-            "Long-term loss carryforward to 2026"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Net short-term gain (loss)",
-              "colLabel": "Amount",
-              "correctValue": -1300,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Net long-term gain (loss)",
-              "colLabel": "Amount",
-              "correctValue": -10100,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Capital loss deducted in 2025",
-              "colLabel": "Amount",
-              "correctValue": 3000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Short-term loss carryforward to 2026",
-              "colLabel": "Amount",
-              "correctValue": 0,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Long-term loss carryforward to 2026",
-              "colLabel": "Amount",
-              "correctValue": 8400,
-              "tolerance": 1
-            }
-          ]
-        }
-      },
-      {
-        "id": "task-4",
-        "workTab": "Work Tab 4",
-        "title": "Resolve diagnostic L-301",
-        "instruction": "Select the appropriate resolution of diagnostic L-301.",
-        "explanation": "The $25,000 allowance concerns rental real estate with active participation. Priya materially participates in a nonrental business. Her stock and loan basis total $70,000, all at risk, and $48,000 is below the $313,000 excess business loss threshold, so the full $48,000 is ordinary.",
-        "explanationJa": "$25,000の特例は不動産賃貸の話。Priyaは実質的に参加しており、株式基礎45,000 + 自分が貸した債権基礎25,000 = 70,000（全額 at risk）が損失48,000を上回り、超過事業損失の閾値$313,000も下回る。よって **$48,000全額** が通常損失として控除できる。",
-        "references": [
-          "IRC §1366(d)",
-          "IRC §465",
-          "IRC §469(h)",
-          "IRC §461(l)"
-        ],
-        "answerType": "select",
-        "options": [
-          "Keep the deductible loss at $25,000 because losses from any pass-through entity are limited to that special allowance",
-          "Change the deductible loss to $48,000 because she materially participates and has sufficient basis and at-risk amount",
-          "Change the deductible loss to $45,000 because shareholder loans do not support S corporation losses",
-          "Change the deductible loss to zero because S corporation losses may offset only S corporation income"
-        ],
-        "correctAnswer": "Change the deductible loss to $48,000 because she materially participates and has sufficient basis and at-risk amount"
-      },
-      {
-        "id": "task-5",
-        "workTab": "Work Tab 5",
-        "title": "Resolve diagnostic L-302",
-        "instruction": "Select the appropriate resolution of diagnostic L-302.",
-        "explanation": "Hobby gross income is taxable. Hobby expenses that would be allowed under section 183(b)(2) are miscellaneous itemized deductions, which are not deductible.",
-        "explanationJa": "趣味活動の収入$2,600は課税され、その他の所得として申告する。費用は雑多な項目別控除にあたり、恒久的に控除できない。収入の範囲内での控除も認められない。",
-        "references": ["IRC §183", "IRC §67"],
-        "answerType": "select",
-        "options": [
-          "Keep Schedule C, but limit deductible expenses to $2,600 so that net profit is zero",
-          "Delete Schedule C, report $2,600 as other income, and deduct none of the expenses",
-          "Delete Schedule C, report $2,600 as other income, and deduct $2,600 of expenses as an adjustment to income",
-          "Keep Schedule C unchanged because the loss is below the capital loss limitation"
-        ],
-        "correctAnswer": "Delete Schedule C, report $2,600 as other income, and deduct none of the expenses"
-      },
-      {
-        "id": "task-6",
-        "workTab": "Work Tab 6",
-        "title": "Corrected total income",
-        "instruction": "Compute Priya's corrected 2025 total income (in whole dollars, no commas).",
-        "explanation": "$155,000 + $1,800 + $2,600 - $3,000 - $48,000 = $108,400.",
-        "explanationJa": "賃金 155,000 + 利息 1,800 + 趣味収入 2,600 − 資本損失 3,000 − S法人損失 48,000 = **$108,400**。",
-        "references": ["IRC §61", "IRC §1211(b)", "IRC §1366"],
-        "answerType": "number",
-        "correctAnswer": 108400,
-        "tolerance": 1
-      }
-    ],
-    "difficulty": "intermediate",
-    "estimatedMinutes": 15,
-    "source": "REG TBS Practice (original)"
-  },
-  {
-    "id": "reg-tbs-ind-006",
-    "subject": "REG",
-    "topic": "Individual Taxation",
-    "title": "Filing Status, Tax Computation, and Credits",
-    "scenario": "You are preparing 2025 returns for several unrelated clients. Facts about filing status are in **Exhibit 1**. Tomas Berg's income and payments are in **Exhibit 2**, Nadia Flores's credit data are in **Exhibit 3**, and 2025 rates and limits are in **Exhibit 4**. All individuals are U.S. citizens with valid Social Security numbers, and no client has alternative minimum tax. Do not round intermediate amounts.",
-    "exhibits": [
-      {
-        "id": "ex-1",
-        "title": "Exhibit 1: Household facts for 2025",
-        "content": "| Client | Facts |\n|---|---|\n| Tomas Berg | Wife died in 2023; they were entitled to file jointly for 2023. He has not remarried. His dependent son, age 9, lived with him all year, and Tomas paid all costs of the home. |\n| Helen Voss | Divorced in 2020. Pays more than half the cost of the separate apartment where her mother lived all year. The mother has only nontaxable Social Security benefits, and Helen provides more than half of her support. |\n| Ravi Shah | Married. His spouse moved out on August 20, 2025, and they are not legally separated. His dependent daughter, age 14, lived with him all year, and he paid more than half the cost of the home. |\n| Colin Pratt | Never married. An unrelated friend with no income lived with him all year, and Colin provided all of the friend's support and paid all costs of the home. |\n| Nadia Flores | Never married, age 34. Her children, ages 8 and 11, lived with her all year, and she paid all costs of the home. |\n| Mei Tran | Divorced. Her son, age 25, not a student and not disabled, lived with her all year and earned $18,000. She paid all costs of the home. |"
-      },
-      {
-        "id": "ex-2",
-        "title": "Exhibit 2: Tomas Berg, 2025 data",
-        "content": "| Item | Amount |\n|---|---|\n| Wages | $195,000 |\n| Long-term capital gains (stock) | 40,000 |\n| Qualified dividends | 10,000 |\n| Taxable bank interest | 20,000 |\n| Rental real estate, net (passive activity) | 6,000 |\n| Distributions from a qualified retirement plan, fully taxable | 50,500 |\n| Adjusted gross income (also modified AGI) | $321,500 |\n| Standard deduction | 31,500 |\n| Federal income tax withheld from wages and pension | 38,000 |\n| 2024 AGI (full 12-month year) | 260,000 |\n| 2024 total tax | 42,000 |\n\nHe also received $3,000 of municipal bond interest, which is not in AGI. He has no QBI and claims no credits (his child tax credit is fully phased out). He expects to make four equal estimated payments on the installment due dates."
-      },
-      {
-        "id": "ex-3",
-        "title": "Exhibit 3: Nadia Flores, 2025 data",
-        "content": "| Item | Amount |\n|---|---|\n| Wages (earned income and AGI) | $40,000 |\n| Regular tax before credits | 1,638 |\n| Child and dependent care credit, before the tax liability limit | 550 |\n| American opportunity credit for her own tuition, before dividing it into portions | 1,500 |\n| Earned income credit from the table | 3,640 |\n| Federal income tax withheld | 1,200 |\n\nBoth children qualify for the child tax credit. Credits are applied against tax in this order: child and dependent care, nonrefundable American opportunity, child tax credit."
-      },
-      {
-        "id": "ex-4",
-        "title": "Exhibit 4: 2025 rates and limits",
-        "content": "**Ordinary income, joint return and qualifying surviving spouse**\n\n| Taxable income over | But not over | Tax |\n|---|---|---|\n| $96,950 | $206,700 | $11,157 + 22% of excess over $96,950 |\n| 206,700 | 394,600 | $35,302 + 24% of excess over $206,700 |\n\n**Ordinary income, head of household**\n\n| Taxable income over | But not over | Tax |\n|---|---|---|\n| $103,350 | $197,300 | $15,912 + 24% of excess over $103,350 |\n| 197,300 | 250,500 | $38,460 + 32% of excess over $197,300 |\n\n- Net capital gain rate: 15% for taxable income from $96,700 to $600,050 (joint and qualifying surviving spouse) or $64,750 to $566,700 (head of household).\n- Net investment income tax: 3.8%; threshold $250,000 (joint and qualifying surviving spouse) or $200,000 (head of household and single).\n- Estimated tax safe harbor: 90% of current-year tax, or 100% of prior-year tax (110% if prior-year AGI exceeded $150,000).\n- Child tax credit: $2,200 per qualifying child, of which up to $1,700 per child may be refundable, limited to 15% of earned income over $2,500.\n- American opportunity credit: 40% refundable; Nadia meets all requirements.\n- Dependent gross income limit (qualifying relative): $5,200."
-      }
-    ],
-    "tasks": [
-      {
-        "id": "task-1",
-        "workTab": "Work Tab 1",
-        "title": "Head of household",
-        "instruction": "Select every client listed below who qualifies to file as head of household for 2025.",
-        "explanation": "A dependent parent need not live with the taxpayer, so Helen qualifies. Nadia has qualifying children. Ravi's spouse lived in the home during part of the last six months, so he is not considered unmarried. Colin's friend may be a dependent but is not a related person for this status. Mei's son fails the age test for a qualifying child and the gross income test for a qualifying relative.",
-        "explanationJa": "- Helen: 扶養する親は同居不要なので該当\n- Nadia: 適格の子と同居しており該当\n- Ravi: 配偶者が8/20まで同居し、年の最後の6か月を別居していないので「未婚とみなす」を満たさない\n- Colin: 友人は扶養親族になれても、親族でないため該当しない\n- Mei: 息子は年齢要件を外れ、所得$18,000が$5,200以上で扶養親族にもならない",
-        "references": ["IRC §2(b)", "IRC §152", "IRC §7703(b)"],
-        "answerType": "multiselect",
-        "options": [
-          "Helen Voss",
-          "Ravi Shah",
-          "Colin Pratt",
-          "Nadia Flores",
-          "Mei Tran"
-        ],
-        "correctAnswer": ["Helen Voss", "Nadia Flores"]
-      },
-      {
-        "id": "task-2",
-        "workTab": "Work Tab 2",
-        "title": "Tomas Berg's regular income tax",
-        "instruction": "Compute Tomas Berg's 2025 regular income tax, before the net investment income tax (in whole dollars, no commas).",
-        "explanation": "Taxable income: $321,500 - $31,500 = $290,000, of which $50,000 is net capital gain and qualified dividends. Ordinary portion $240,000: $35,302 + 24% x $33,300 = $43,294. Preferential portion: 15% x $50,000 = $7,500. Total $50,794.",
-        "explanationJa": "1. 課税所得 321,500 − 31,500 = 290,000\n2. 通常部分 240,000: 35,302 + 24% ×（240,000 − 206,700）= 43,294\n3. 優遇部分 50,000 × 15% = 7,500\n4. 合計 **$50,794**",
-        "references": ["IRC §1(h)", "IRC §1(j)", "IRC §2(a)"],
-        "answerType": "number",
-        "correctAnswer": 50794,
-        "tolerance": 1
-      },
-      {
-        "id": "task-3",
-        "workTab": "Work Tab 3",
-        "title": "Tomas Berg's net investment income tax",
-        "instruction": "Compute Tomas Berg's 2025 net investment income tax (in whole dollars, no commas).",
-        "explanation": "Net investment income: $40,000 + $10,000 + $20,000 + $6,000 = $76,000. Excess modified AGI: $321,500 - $250,000 = $71,500. 3.8% x the lesser, $71,500 = $2,717. Plan distributions and municipal interest are excluded.",
-        "explanationJa": "1. 純投資所得 = 40,000 + 10,000 + 20,000 + 受動的な賃貸6,000 = 76,000（退職金分配・地方債利息は除く）\n2. MAGI超過 = 321,500 − 250,000 = 71,500\n3. 小さい方 71,500 × 3.8% = **$2,717**",
-        "references": ["IRC §1411"],
-        "answerType": "number",
-        "correctAnswer": 2717,
-        "tolerance": 1
-      },
-      {
-        "id": "task-4",
-        "workTab": "Work Tab 4",
-        "title": "Required quarterly estimated payment",
-        "instruction": "Compute the minimum amount of each of Tomas Berg's four equal 2025 estimated tax payments needed to satisfy a safe harbor (in whole dollars, no commas). Assume withholding is treated as paid evenly.",
-        "explanation": "90% of current tax: 90% x ($50,794 + $2,717) = $48,159.90. Prior-year alternative: 110% x $42,000 = $46,200 because 2024 AGI exceeded $150,000. The lesser is $46,200. ($46,200 - $38,000) / 4 = $2,050.",
-        "explanationJa": "1. 当年90%: 90% ×（50,794 + 2,717）= 48,159.90\n2. 前年: 2024年AGI 260,000 > 150,000 なので 110% × 42,000 = 46,200\n3. 小さい方 46,200 − 源泉 38,000 = 8,200 ÷ 4 = **$2,050**",
-        "references": ["IRC §6654(d)(1)", "IRC §6654(g)"],
-        "answerType": "number",
-        "correctAnswer": 2050,
-        "tolerance": 1
-      },
-      {
-        "id": "task-5",
-        "workTab": "Work Tab 5",
-        "title": "Nadia Flores's credits",
-        "instruction": "For each credit, enter the nonrefundable amount used against Nadia's 2025 regular tax and the refundable amount (in whole dollars, no commas). Enter 0 in cells that should have no amount.",
-        "explanation": "Care credit uses $550 of the $1,638 tax. American opportunity: $1,500 x 40% = $600 refundable and $900 nonrefundable. Child tax credit uses the remaining $188. Of the $4,212 unused child tax credit, the refundable part is the least of $4,212, 2 x $1,700 = $3,400, or 15% x ($40,000 - $2,500) = $5,625. The earned income credit of $3,640 is fully refundable.",
-        "explanationJa": "1. 税額 1,638 − 保育 **550** = 1,088\n2. AOTC 1,500: 40%の **600** は還付可、**900** は非還付 → 残り188\n3. CTC 4,400 のうち **188** を使用、未使用4,212\n4. 還付可能分は 4,212、2 × 1,700 = 3,400、15% ×（40,000 − 2,500）= 5,625 の最小 **$3,400**\n5. 勤労所得控除 **$3,640** は全額還付可",
-        "references": ["IRC §21", "IRC §24(d)", "IRC §25A(i)", "IRC §32"],
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Nonrefundable amount used", "Refundable amount"],
-          "rows": [
-            "Child and dependent care credit",
-            "American opportunity credit",
-            "Child tax credit / additional child tax credit",
-            "Earned income credit"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Child and dependent care credit",
-              "colLabel": "Nonrefundable amount used",
-              "correctValue": 550,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Child and dependent care credit",
-              "colLabel": "Refundable amount",
-              "correctValue": 0,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "American opportunity credit",
-              "colLabel": "Nonrefundable amount used",
-              "correctValue": 900,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "American opportunity credit",
-              "colLabel": "Refundable amount",
-              "correctValue": 600,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Child tax credit / additional child tax credit",
-              "colLabel": "Nonrefundable amount used",
-              "correctValue": 188,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Child tax credit / additional child tax credit",
-              "colLabel": "Refundable amount",
-              "correctValue": 3400,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Earned income credit",
-              "colLabel": "Nonrefundable amount used",
-              "correctValue": 0,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Earned income credit",
-              "colLabel": "Refundable amount",
-              "correctValue": 3640,
-              "tolerance": 1
-            }
-          ]
-        }
-      }
-    ],
-    "difficulty": "advanced",
-    "estimatedMinutes": 15,
-    "source": "REG TBS Practice (original)"
-  },
-  {
-    "id": "reg-tbs-m1-002",
-    "subject": "REG",
-    "topic": "Entity Taxation",
-    "title": "Form 1120 Review: Schedule M-1 and Diagnostic Messages",
-    "scenario": "Pellham Valley Foods, Inc. is a calendar-year, accrual-method domestic C corporation. A staff member drafted its 2025 Form 1120 with the Schedule M-1 in **Exhibit 1**. The tax software produced the diagnostic messages in **Exhibit 2**. Review them against the workpapers in **Exhibit 3** and the reference extract in **Exhibit 4**. Pellham has no dividend income, net operating loss carryover or capital loss carryover, is not a member of a consolidated or controlled group, and filed all required elections and statements.",
-    "exhibits": [
-      {
-        "id": "ex-1",
-        "title": "Exhibit 1: Draft Schedule M-1",
-        "content": "| Line | Draft amount |\n| --- | --- |\n| 1 Net income per books | $742,000 |\n| 2 Federal income tax per books | $192,000 |\n| 3 Excess of capital losses over capital gains | $0 |\n| 5b Charitable contributions | $0 |\n| 5c Travel and entertainment | $19,000 |\n| 5 Other: IRS penalty | $4,000 |\n| 5 Other: Bad debts | $12,000 |\n| 7 Income on books not on return: tax-exempt interest | $22,000 |\n| 8a Depreciation | $96,000 |\n| 10 Income (line 28) | $851,000 |"
-      },
-      {
-        "id": "ex-2",
-        "title": "Exhibit 2: Diagnostic Messages",
-        "content": "- **D-1**: Total assets at year-end are $11,340,000 but Schedule M-3 is not attached.\n- **D-2**: Line 5c does not agree with the meals and entertainment ledger detail.\n- **D-3**: Line 8a differs from the excess of Form 4562 depreciation over depreciation on page 1.\n- **D-4**: Charitable contributions per books exceed contributions paid in 2025, but line 5b is zero.\n- **D-5**: Forms 1099-INT total $28,500, but line 7 reports $22,000 of tax-exempt interest.\n- **D-6**: Schedule D reports a net capital loss, but line 3 is zero.\n- **D-7**: Line 2 differs from the current federal income tax provision of $174,000."
-      },
-      {
-        "id": "ex-3",
-        "title": "Exhibit 3: Workpapers",
-        "content": "- **Meals and entertainment ledger ($38,000, all charged to book expense)**: client business meals $24,000; tickets to sporting events for clients $14,000, invoiced separately from any food.\n- **Depreciation**: Form 4562 total $306,000, of which $60,000 is included in cost of goods sold on Form 1125-A and $246,000 is on page 1. Book depreciation is $210,000: $40,000 in cost of goods sold and $170,000 in operating expenses.\n- **Charitable contributions**: in November 2025 the board authorized a $95,000 cash contribution to a public charity, all charged to 2025 book expense. Paid: $40,000 on December 12, 2025; $45,000 on March 27, 2026; $10,000 on September 4, 2026. Taxable income before the contribution deduction exceeds $950,000.\n- **Forms 1099-INT**: municipal bonds (box 8) $22,000; U.S. Treasury obligations (box 3) $6,500. Both are in book interest income, and the Treasury interest is included in income on page 1.\n- **Securities sold**: book and tax loss of $31,000 on one stock and gain of $12,000 on another, both capital assets held more than one year.\n- **Federal income tax expense per books**: current $174,000; deferred $18,000. State income tax of $52,000 is in general expenses.\n- **Bad debts**: allowance expense $37,000; specific write-offs $25,000.\n- **Intangibles**: a trademark acquired in 2019 is amortized over 15 years for both book and tax; 2025 amortization is $8,000."
-      },
-      {
-        "id": "ex-4",
-        "title": "Exhibit 4: Reference Extract (summarized)",
-        "content": "- **Schedule M-3**: a corporation with total assets of $10 million or more on the last day of the tax year must file Schedule M-3. A corporation required to file Schedule M-3 with total assets of less than $50 million may file Part I of Schedule M-3 and complete Schedule M-1 in place of Parts II and III.\n- **Treas. Reg. §1.170A-11(b)**: an accrual-method corporation may elect to treat a contribution as paid during the taxable year if the board authorizes it during that year and payment is made by the 15th day of the fourth month after the year ends.\n- **Regular corporate tax rate**: 21%."
-      }
-    ],
-    "tasks": [
-      {
-        "id": "task-1",
-        "workTab": "Work Tab 1",
-        "title": "Diagnostics requiring no change",
-        "instruction": "Select every diagnostic message for which the draft return is correct and no correction is required.",
-        "answerType": "multiselect",
-        "options": ["D-1", "D-2", "D-3", "D-4", "D-5", "D-6", "D-7"],
-        "correctAnswer": ["D-3", "D-5", "D-7"],
-        "explanation": "D-3: total tax depreciation $306,000 less total book depreciation $210,000 is $96,000 once the cost of goods sold portions are included. D-5: only the $22,000 in box 8 is exempt; Treasury interest is taxable. D-7: line 2 is the total book federal expense, $174,000 + $18,000 = $192,000. The other messages identify real errors.",
-        "explanationJa": "D-3は売上原価分も含めると 306,000 − 210,000 = 96,000 で正しい。D-5は国債利息が課税なので免税は22,000のみ。D-7は当期174,000 + 繰延18,000 = 192,000で正しい。D-1・D-2・D-4・D-6は実際の誤り。",
-        "references": ["IRC §103", "IRC §275(a)(1)"]
-      },
-      {
-        "id": "task-2",
-        "workTab": "Work Tab 2",
-        "title": "Charitable contribution deduction",
-        "instruction": "Calculate Pellham's 2025 charitable contribution deduction (in whole dollars, no commas).",
-        "answerType": "number",
-        "correctAnswer": 85000,
-        "tolerance": 1,
-        "explanation": "The board authorized the gift in 2025. The $40,000 paid in 2025 and the $45,000 paid by April 15, 2026 count: $85,000. The 10% limit exceeds $95,000. The $10,000 paid in September 2026 is not deductible for 2025.",
-        "explanationJa": "2025年中に取締役会決議があり、4か月目の15日（2026年4月15日）までに払った45,000は2025年扱い。40,000 + 45,000 = 85,000。10%限度は95,000超で効かない。9月払いの10,000は対象外。",
-        "references": ["IRC §170(a)(2), (b)(2)", "Treas. Reg. §1.170A-11(b)"]
-      },
-      {
-        "id": "task-3",
-        "workTab": "Work Tab 3",
-        "title": "Corrected Schedule M-1 lines",
-        "instruction": "Enter the correct amount for each Schedule M-1 line as a positive number, whether or not the draft was wrong. Enter 0 if there is no amount.",
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Corrected amount"],
-          "rows": [
-            "Line 2: Federal income tax per books",
-            "Line 3: Excess of capital losses over capital gains",
-            "Line 5b: Charitable contributions",
-            "Line 5c: Travel and entertainment",
-            "Line 7: Income on books not on return",
-            "Line 8a: Depreciation"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Line 2: Federal income tax per books",
-              "colLabel": "Corrected amount",
-              "correctValue": 192000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Line 3: Excess of capital losses over capital gains",
-              "colLabel": "Corrected amount",
-              "correctValue": 19000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Line 5b: Charitable contributions",
-              "colLabel": "Corrected amount",
               "correctValue": 10000,
-              "tolerance": 1
+              "tolerance": 0
             },
             {
-              "rowLabel": "Line 5c: Travel and entertainment",
-              "colLabel": "Corrected amount",
-              "correctValue": 26000,
-              "tolerance": 1
+              "rowLabel": "5. Carol: income recognized",
+              "colLabel": "Amount",
+              "correctValue": 15000,
+              "tolerance": 0
             },
             {
-              "rowLabel": "Line 7: Income on books not on return",
-              "colLabel": "Corrected amount",
-              "correctValue": 22000,
-              "tolerance": 1
+              "rowLabel": "6. Carol: basis in Ace stock",
+              "colLabel": "Amount",
+              "correctValue": 15000,
+              "tolerance": 0
             },
             {
-              "rowLabel": "Line 8a: Depreciation",
-              "colLabel": "Corrected amount",
-              "correctValue": 96000,
-              "tolerance": 1
+              "rowLabel": "7. Dan: gain recognized",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "8. Dan: basis in Ace stock",
+              "colLabel": "Amount",
+              "correctValue": 20000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "9. Ace: basis in equipment",
+              "colLabel": "Amount",
+              "correctValue": 15000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "10. Ace: basis in building",
+              "colLabel": "Amount",
+              "correctValue": 40000,
+              "tolerance": 0
             }
           ]
         },
-        "explanation": "Line 2: $174,000 + $18,000 = $192,000. Line 3: $31,000 - $12,000 = $19,000. Line 5b: $95,000 - $85,000 = $10,000. Line 5c: 50% of $24,000 + $14,000 = $26,000; the draft applied 50% to the entertainment too. Line 7: $22,000. Line 8a: $306,000 - $210,000 = $96,000.",
-        "explanationJa": "line 2 = 192,000、line 3 = 31,000 − 12,000 = 19,000、5b = 95,000 − 85,000 = 10,000、5c = 24,000×50% + 14,000 = 26,000（下書きは娯楽費にも50%を適用）、line 7 = 22,000、8a = 306,000 − 210,000 = 96,000。",
-        "references": ["IRC §274(a), (n)", "IRC §1211(a)", "IRC §168"]
-      },
-      {
-        "id": "task-4",
-        "workTab": "Work Tab 4",
-        "title": "Schedule M-3 requirement",
-        "instruction": "Using **Exhibit 4**, select the filing that satisfies the Schedule M-3 requirement with the least reporting.",
-        "answerType": "select",
-        "options": [
-          "File Schedule M-1 only; Schedule M-3 is not required",
-          "File Schedule M-3 Part I; Schedule M-1 may be used in place of Parts II and III",
-          "File Schedule M-3 Parts I, II and III; Schedule M-1 may not be used",
-          "File both a complete Schedule M-3 and Schedule M-1"
-        ],
-        "correctAnswer": "File Schedule M-3 Part I; Schedule M-1 may be used in place of Parts II and III",
-        "explanation": "Total assets of $11,340,000 are at least $10 million, so Schedule M-3 is required. Because they are less than $50 million, Pellham may file Part I and use Schedule M-1 in place of Parts II and III.",
-        "explanationJa": "総資産11,340,000は1,000万ドル以上なのでM-3が必要。5,000万ドル未満なので Part I + M-1 で足りる。",
-        "references": ["IRC §6011(a)"]
-      },
-      {
-        "id": "task-5",
-        "workTab": "Work Tab 5",
-        "title": "Corrected line 10",
-        "instruction": "Calculate the corrected Schedule M-1 line 10 (in whole dollars, no commas).",
-        "answerType": "number",
-        "correctAnswer": 887000,
-        "tolerance": 1,
-        "explanation": "$742,000 + $192,000 + $19,000 + $10,000 + $26,000 + $4,000 + $12,000 = $1,005,000; less $22,000 and $96,000 = $887,000.",
-        "explanationJa": "742,000 + 192,000 + 19,000 + 10,000 + 26,000 + 4,000 + 12,000 = 1,005,000。22,000 と 96,000 を引いて 887,000。",
-        "references": ["IRC §61", "IRC §162"]
+        "explanation": "Control test: the transferors of property (Alice, Bob, and Dan) own 115 of 130 shares (88.5%) immediately after the exchange, which meets the 80% requirement. Carol transferred only services and is not counted.\n1-2. Alice receives only stock, so no gain is recognized. Stock basis = land basis of $30,000.\n3-4. Bob realizes $30,000 - $10,000 = $20,000 of gain and recognizes the lesser of that gain or the $5,000 cash boot. Stock basis = $10,000 + $5,000 gain - $5,000 cash = $10,000.\n5-6. Stock received for services is ordinary income of $15,000, and the stock basis equals that FMV of $15,000.\n7-8. Ace's assumption of a $20,000 liability that does not exceed Dan's $40,000 basis is not boot, so no gain is recognized. Stock basis = $40,000 - $20,000 liability = $20,000.\n9. Ace's basis in the equipment = Bob's basis $10,000 + gain recognized by Bob $5,000 = $15,000.\n10. Ace's basis in the building = Dan's basis $40,000 + gain recognized $0 = $40,000.",
+        "explanationJa": "支配要件: 財産の出資者（Alice・Bob・Dan）が出資直後に 130株中115株（88.5%）を保有 → 80%以上なので §351 が適用される。役務だけを提供した Carol は数えない。\n1〜2. Alice は株式のみ受領 → 認識利益 **0**。株式の基礎価額 = 土地の基礎価額 **$30,000**。\n3〜4. Bob の実現利益 $30,000 − $10,000 = $20,000。受け取った現金 $5,000（boot）が上限 → 認識 **$5,000**。株式の基礎価額 = $10,000 + 認識利益 $5,000 − 現金 $5,000 = **$10,000**。\n5〜6. 役務の対価の株式は通常所得 **$15,000**。株式の基礎価額は時価 **$15,000**。\n7〜8. 法人が引き受けた債務 $20,000 は Dan の基礎価額 $40,000 以下で租税回避目的もないので boot にならない → 認識 **0**。株式の基礎価額 = $40,000 − 債務 $20,000 = **$20,000**。\n9. Ace の設備の基礎価額 = Bob の基礎価額 $10,000 + Bob の認識利益 $5,000 = **$15,000**。\n10. Ace の建物の基礎価額 = Dan の基礎価額 $40,000 + 認識利益 0 = **$40,000**。",
+        "references": [
+          "IRC §351",
+          "IRC §357(a)",
+          "IRC §357(c)",
+          "IRC §358",
+          "IRC §362(a)",
+          "IRC §368(c)",
+          "IRC §61"
+        ]
       }
     ],
-    "difficulty": "advanced",
+    "difficulty": "intermediate",
     "estimatedMinutes": 15,
     "source": "REG TBS Practice (original)"
   },
   {
-    "id": "reg-tbs-ccorp-001",
+    "id": "reg-tbs-ccorpded-001",
     "subject": "REG",
     "topic": "Entity Taxation",
-    "title": "C Corporation Taxable Income and State Apportionment",
-    "scenario": "Thornbury Machining Corp. is a calendar-year, accrual-method domestic C corporation that has been a C corporation since its formation in 2015. Use **Exhibits 1 through 3** to compute its 2026 federal taxable income and State X taxable income. Thornbury is exempt from section 163(j) as a small business, is not subject to the corporate alternative minimum tax, and is not a member of a controlled group. All dividend holding-period requirements are met, and none of the stock is debt-financed.",
+    "title": "C Corporation Deductions and Taxable Income",
+    "scenario": "Kent Corp., a calendar-year C corporation, was incorporated and began business on July 1, 2025. Kent's 2025 financial data are listed in **Exhibit 1**. Kent made no elections other than to deduct organizational expenditures as permitted by IRC §248.",
     "exhibits": [
       {
         "id": "ex-1",
-        "title": "Exhibit 1: 2026 Income and Expense Data (tax basis)",
-        "content": "| Item | Amount |\n| --- | --- |\n| Gross receipts | $3,600,000 |\n| Cost of goods sold | $2,050,000 |\n| Dividends from a 10%-owned domestic corporation | $60,000 |\n| Dividends from a 40%-owned domestic corporation | $20,000 |\n| Interest on corporate bonds | $35,000 |\n| Interest on State Z municipal bonds | $9,000 |\n| Short-term capital gain | $22,000 |\n| Long-term capital loss | $30,000 |\n| Officer compensation | $400,000 |\n| Salaries and wages | $520,000 |\n| Depreciation | $95,000 |\n| Interest expense on operating loans | $30,000 |\n| Other deductible business expenses | $230,000 |\n| Cash contributions paid to public charities | $20,000 |\n| Federal income tax expense per books | $61,000 |"
-      },
-      {
-        "id": "ex-2",
-        "title": "Exhibit 2: Carryovers and Credit Data",
-        "content": "- Net operating loss carryforward from 2024: $90,000. There is no other net operating loss.\n- Capital loss carryforward from 2024: $6,000. Thornbury had no net capital gain in 2023, 2024 or 2025.\n- No charitable contribution carryforward from earlier years.\n- General business credits available for 2026, including carryforwards: $46,500. There are no nonrefundable credits other than the general business credit.\n- Corporate tax rate: 21%.\n- Section 170(b)(2)(A), taxable years beginning after December 31, 2025: contributions are deductible only to the extent that the aggregate exceeds 1% of taxable income and does not exceed 10% of taxable income, with taxable income computed under section 170(b)(2)(D). Section 170(d)(2) carries over amounts above the 10% limit; amounts disallowed by the 1% floor carry over only from a year in which the 10% limit is exceeded.\n- Section 38(c) limitation for a corporation: net income tax less 25% of the part of net income tax that exceeds $25,000.\n- 2025 federal tax liability (for estimated tax): $38,400."
-      },
-      {
-        "id": "ex-3",
-        "title": "Exhibit 3: State X Rules and Apportionment Data",
-        "content": "State X taxable income begins with federal taxable income, adds back the federal net operating loss deduction and interest on other states' bonds, and subtracts nonbusiness income allocated elsewhere. State X has no net operating loss deduction. The corporate bond interest is nonbusiness income allocable to State Y, Thornbury's commercial domicile. All remaining income, including the dividends and municipal interest, is business income. State X uses a three-factor formula with sales counted twice (divisor of 4).\n\n| Factor | State X | Everywhere |\n| --- | --- | --- |\n| Average property | $500,000 | $2,000,000 |\n| Payroll | $368,000 | $920,000 |\n| Sales | $1,080,000 | $3,600,000 |\n\nThornbury employs 14 people, 5 of them in State X."
+        "title": "Exhibit 1: Kent Corp. 2025 Data",
+        "content": "| Item | Amount |\n|---|---|\n| Gross profit from operations | $300,000 |\n| Operating expenses (all deductible; excludes the items below) | $220,000 |\n| Dividends from Beta Corp., a domestic corporation (Kent owns 10%) | $20,000 |\n| Dividends from Gamma Corp., a domestic corporation (Kent owns 30%) | $10,000 |\n| Long-term capital gain | $4,000 |\n| Long-term capital loss | $12,000 |\n| Cash contributions to public charities | $30,000 |\n| Organizational expenditures (legal and state incorporation fees) | $53,000 |\n| Fine paid to the state for violating environmental law | $2,000 |"
       }
     ],
     "tasks": [
       {
         "id": "task-1",
         "workTab": "Work Tab 1",
-        "title": "Charitable contributions",
-        "instruction": "Enter the charitable contribution deductible in 2026 and the amount carried forward to 2027. Enter 0 if there is no amount.",
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Amount"],
-          "rows": ["Deductible in 2026", "Carried forward to 2027"],
-          "cells": [
-            {
-              "rowLabel": "Deductible in 2026",
-              "colLabel": "Amount",
-              "correctValue": 17000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Carried forward to 2027",
-              "colLabel": "Amount",
-              "correctValue": 0,
-              "tolerance": 0
-            }
-          ]
-        },
-        "explanation": "Income before contributions, the dividends-received deduction and the NOL is $390,000: gross profit $1,550,000 + dividends $80,000 + interest $35,000 - expenses $1,275,000. The base is after the NOL carryforward and before the dividends-received deduction: $300,000. The floor is $3,000 and the ceiling is $30,000, so $20,000 - $3,000 = $17,000 is deductible. The 10% limit is not exceeded, so the $3,000 does not carry over.",
-        "explanationJa": "DRD・NOL・寄附控除前の所得は 1,550,000 + 80,000 + 35,000 − 1,275,000 = 390,000。寄附限度の基礎はDRDを引かず、NOL繰越控除は引く: 300,000。1%下限3,000、10%上限30,000 なので 20,000 − 3,000 = 17,000。10%を超えていない年なので下限分3,000は繰り越せない。",
-        "references": ["IRC §170(b)(2)(A), (D)", "IRC §170(d)(2)"]
-      },
-      {
-        "id": "task-2",
-        "workTab": "Work Tab 2",
-        "title": "Dividends-received deduction",
-        "instruction": "Calculate the 2026 dividends-received deduction (in whole dollars, no commas).",
-        "answerType": "number",
-        "correctAnswer": 43000,
-        "tolerance": 1,
-        "explanation": "50% x $60,000 + 65% x $20,000 = $30,000 + $13,000 = $43,000. Taxable income for the section 246(b) limit is $390,000 - $17,000 = $373,000, so the limit does not reduce the deduction.",
-        "explanationJa": "20%未満保有は50%、20%以上80%未満は65%。30,000 + 13,000 = 43,000。§246(b)の限度計算の所得は373,000で、限度は効かない。",
-        "references": ["IRC §243(a)(1), (c)", "IRC §246(b)"]
-      },
-      {
-        "id": "task-3",
-        "workTab": "Work Tab 3",
-        "title": "Capital losses",
-        "instruction": "Complete the schedule of capital loss treatment, entering positive amounts. Enter 0 if there is no amount.",
+        "title": "Deductions and Taxable Income",
+        "instruction": "For items 1 through 7, enter the amount Kent may deduct in computing 2025 taxable income. Then enter Kent's 2025 taxable income. Enter amounts in whole dollars, with no commas. If an amount is zero, enter a zero (0).",
         "answerType": "table",
         "tableConfig": {
           "columns": ["Amount"],
           "rows": [
-            "Deductible against 2026 ordinary income",
-            "Carryforward to 2027 from the 2026 loss",
-            "Carryforward to 2027 from the 2024 loss"
+            "1. Organizational costs: current deduction",
+            "2. Organizational costs: amortization",
+            "3. Charitable contribution deduction",
+            "4. DRD: Beta dividends",
+            "5. DRD: Gamma dividends",
+            "6. Net capital loss deduction",
+            "7. Fine paid to state",
+            "8. Taxable income"
           ],
           "cells": [
             {
-              "rowLabel": "Deductible against 2026 ordinary income",
-              "colLabel": "Amount",
-              "correctValue": 0,
-              "tolerance": 0
-            },
-            {
-              "rowLabel": "Carryforward to 2027 from the 2026 loss",
-              "colLabel": "Amount",
-              "correctValue": 8000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Carryforward to 2027 from the 2024 loss",
-              "colLabel": "Amount",
-              "correctValue": 6000,
-              "tolerance": 1
-            }
-          ]
-        },
-        "explanation": "A corporation deducts capital losses only against capital gains. The 2026 gain of $22,000 absorbs $22,000 of the 2026 loss, leaving $8,000. No carryback is available because there was no net capital gain in 2023 through 2025. The 2024 loss of $6,000 was not absorbed in 2026 and stays available through 2029.",
-        "explanationJa": "法人の資本損失は資本利得からしか引けない。2026年は 22,000 − 30,000 = △8,000 で、前3年に純資本利得がなく繰戻し不可、8,000を繰越。2024年分6,000は2026年に吸収されず、5年（2029年まで）繰越が続く。",
-        "references": ["IRC §1211(a)", "IRC §1212(a)(1)"]
-      },
-      {
-        "id": "task-4",
-        "workTab": "Work Tab 4",
-        "title": "Federal taxable income",
-        "instruction": "Calculate 2026 federal taxable income (Form 1120, line 30) (in whole dollars, no commas).",
-        "answerType": "number",
-        "correctAnswer": 240000,
-        "tolerance": 1,
-        "explanation": "$390,000 - contributions $17,000 - dividends-received deduction $43,000 = $330,000. The NOL limit is 80% x $330,000 = $264,000, so the full $90,000 is deductible. Taxable income is $240,000. Municipal interest and federal income tax are excluded.",
-        "explanationJa": "390,000 − 17,000 − 43,000 = 330,000。NOLは80%限度264,000以内なので全額90,000を控除し 240,000。免税利息と連邦税は計算に入らない。",
-        "references": ["IRC §63(a)", "IRC §172(a)(2)"]
-      },
-      {
-        "id": "task-5",
-        "workTab": "Work Tab 5",
-        "title": "State X taxable income",
-        "instruction": "Calculate income apportioned to State X using **Exhibit 3** (in whole dollars, no commas).",
-        "answerType": "number",
-        "correctAnswer": 95000,
-        "tolerance": 1,
-        "explanation": "Apportionable income: $240,000 + $90,000 + $9,000 - $35,000 = $304,000. Factor: (25% + 40% + 2 x 30%) / 4 = 31.25%. $304,000 x 31.25% = $95,000.",
-        "explanationJa": "配賦対象所得 = 240,000 + 90,000 + 9,000 − 35,000 = 304,000。配賦率 = (25% + 40% + 30%×2) ÷ 4 = 31.25%。304,000 × 31.25% = 95,000。",
-        "references": ["IRC §63(a)", "UDITPA §§1-9 (as modified by Exhibit 3)"]
-      }
-    ],
-    "difficulty": "advanced",
-    "estimatedMinutes": 15,
-    "source": "REG TBS Practice (original)"
-  },
-  {
-    "id": "reg-tbs-scorp-002",
-    "subject": "REG",
-    "topic": "Entity Taxation",
-    "title": "S Corporation Shareholder Stock and Debt Basis",
-    "scenario": "Brackwater Kayak, Inc. is a calendar-year S corporation with no accumulated earnings and profits. Marisol Quennell owns 40% of its single class of stock and Dane Pryor owns 60%; ownership did not change in 2025 or 2026. Both shareholders materially participate, are at risk for their full stock and debt basis, and are not affected by the excess business loss limitation. Neither has elected the alternative ordering rule of Treas. Reg. §1.1367-1(g). Use **Exhibits 1 through 3**. Treat each item as the shareholder's only item of that kind.",
-    "exhibits": [
-      {
-        "id": "ex-1",
-        "title": "Exhibit 1: Brackwater Schedule K Totals",
-        "content": "| Item (100%) | 2025 | 2026 |\n| --- | --- | --- |\n| Ordinary business income (loss) | $(100,000) | $50,000 |\n| Taxable interest income | $2,500 | $0 |\n| Tax-exempt interest income | $5,000 | $0 |\n| Nondeductible expenses | $7,500 | $0 |\n| Cash distributions, pro rata | $45,000 | $10,000 |\n| Gross receipts | $812,000 | $934,000 |"
-      },
-      {
-        "id": "ex-2",
-        "title": "Exhibit 2: Shareholder Records",
-        "content": "| Item | Quennell (40%) | Pryor (60%) |\n| --- | --- | --- |\n| Stock basis, January 1, 2025 | $30,000 | $52,000 |\n| Cash contributed to capital, 2025 | $5,000 | $0 |\n| Loan to Brackwater, basis at January 1, 2025 | $25,000 | None |\n| Salary from Brackwater, 2025 | $48,000 | $55,000 |\n\nBrackwater repaid $10,000 of principal on Quennell's loan on December 1, 2026. There were no other loans, repayments or contributions in either year."
-      },
-      {
-        "id": "ex-3",
-        "title": "Exhibit 3: Loan Documents",
-        "content": "- **Quennell note**: $25,000 lent in January 2023 under a single written promissory note, held as a capital asset, with an adequate stated rate of interest paid currently. Her basis equaled the full $25,000 of principal until 2025.\n- **Riverbend Bank loan**: Brackwater borrowed $60,000 in 2024. Pryor personally guaranteed the loan. Brackwater made every payment, and the bank has made no demand on Pryor.\n- **Equipment lease**: Brackwater leases molding equipment under a lease that neither shareholder guaranteed."
-      }
-    ],
-    "tasks": [
-      {
-        "id": "task-1",
-        "workTab": "Work Tab 1",
-        "title": "Quennell: 2025 basis schedule",
-        "instruction": "Complete Quennell's 2025 schedule, entering positive amounts. \"Stock basis before loss items\" is measured after distributions and nondeductible expenses but before the ordinary business loss. Enter 0 if there is no amount.",
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Amount"],
-          "rows": [
-            "Stock basis before loss items",
-            "2025 loss applied to stock basis",
-            "2025 loss applied to debt basis",
-            "Debt basis at December 31, 2025"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Stock basis before loss items",
-              "colLabel": "Amount",
-              "correctValue": 17000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "2025 loss applied to stock basis",
-              "colLabel": "Amount",
-              "correctValue": 17000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "2025 loss applied to debt basis",
-              "colLabel": "Amount",
-              "correctValue": 23000,
-              "tolerance": 1
-            },
-            {
-              "rowLabel": "Debt basis at December 31, 2025",
+              "rowLabel": "1. Organizational costs: current deduction",
               "colLabel": "Amount",
               "correctValue": 2000,
-              "tolerance": 1
-            }
-          ]
-        },
-        "explanation": "$30,000 + contribution $5,000 + taxable interest $1,000 + tax-exempt interest $2,000 - distributions $18,000 - nondeductible expenses $3,000 = $17,000. Her 40% loss is $40,000: $17,000 reduces stock basis to zero and $23,000 reduces debt basis to $2,000.",
-        "explanationJa": "30,000 + 5,000 + 1,000 + 2,000（増加）− 18,000（分配）− 3,000（損金不算入）= 17,000。損失40,000のうち17,000を株式basis、23,000を負債basisに充て、負債basisは 25,000 − 23,000 = 2,000。",
-        "references": [
-          "IRC §1367(a), (b)(2)(A)",
-          "Treas. Reg. §1.1367-1(f)",
-          "Treas. Reg. §1.1367-2(b)"
-        ]
-      },
-      {
-        "id": "task-2",
-        "workTab": "Work Tab 2",
-        "title": "Pryor: guarantee",
-        "instruction": "Select the effect of the guarantee on Pryor's basis for deducting 2025 losses.",
-        "answerType": "select",
-        "options": [
-          "It increases his debt basis by $60,000",
-          "It increases his debt basis by $36,000, his 60% share",
-          "It increases his stock basis by $60,000",
-          "It creates no basis, because Pryor has made no payment on the guarantee"
-        ],
-        "correctAnswer": "It creates no basis, because Pryor has made no payment on the guarantee",
-        "explanation": "A shareholder's guarantee of corporate debt does not create debt basis. Basis arises only to the extent the shareholder makes a payment on the guarantee.",
-        "explanationJa": "保証だけでは負債basisは生じない。株主が保証に基づいて実際に支払った額だけがbasisになる。",
-        "references": ["IRC §1366(d)(1)(B)", "Treas. Reg. §1.1366-2(a)(2)(ii)"]
-      },
-      {
-        "id": "task-3",
-        "workTab": "Work Tab 3",
-        "title": "Pryor: 2025 deductible loss",
-        "instruction": "Calculate Pryor's deductible 2025 ordinary loss (in whole dollars, no commas). Enter the loss as a positive number.",
-        "answerType": "number",
-        "correctAnswer": 25000,
-        "tolerance": 1,
-        "explanation": "$52,000 + taxable interest $1,500 + tax-exempt interest $3,000 - distributions $27,000 - nondeductible expenses $4,500 = $25,000. His share of the loss is $60,000; $25,000 is deductible and $35,000 is suspended.",
-        "explanationJa": "52,000 + 1,500 + 3,000 − 27,000 − 4,500 = 25,000。持分損失60,000のうち25,000が控除可、35,000は繰越。",
-        "references": ["IRC §1366(d)(1), (2)", "Treas. Reg. §1.1367-1(f)"]
-      },
-      {
-        "id": "task-4",
-        "workTab": "Work Tab 4",
-        "title": "Quennell: 2026 restoration",
-        "instruction": "Complete Quennell's 2026 schedule, entering positive amounts. Enter 0 if there is no amount.",
-        "answerType": "table",
-        "tableConfig": {
-          "columns": ["Amount"],
-          "rows": [
-            "Debt basis restored",
-            "Debt basis immediately before repayment",
-            "Stock basis at December 31, 2026"
-          ],
-          "cells": [
-            {
-              "rowLabel": "Debt basis restored",
-              "colLabel": "Amount",
-              "correctValue": 16000,
-              "tolerance": 1
+              "tolerance": 0
             },
             {
-              "rowLabel": "Debt basis immediately before repayment",
+              "rowLabel": "2. Organizational costs: amortization",
               "colLabel": "Amount",
-              "correctValue": 18000,
-              "tolerance": 1
+              "correctValue": 1700,
+              "tolerance": 0
             },
             {
-              "rowLabel": "Stock basis at December 31, 2026",
+              "rowLabel": "3. Charitable contribution deduction",
+              "colLabel": "Amount",
+              "correctValue": 10630,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "4. DRD: Beta dividends",
+              "colLabel": "Amount",
+              "correctValue": 10000,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "5. DRD: Gamma dividends",
+              "colLabel": "Amount",
+              "correctValue": 6500,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "6. Net capital loss deduction",
               "colLabel": "Amount",
               "correctValue": 0,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "7. Fine paid to state",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 0
+            },
+            {
+              "rowLabel": "8. Taxable income",
+              "colLabel": "Amount",
+              "correctValue": 79170,
               "tolerance": 0
             }
           ]
         },
-        "explanation": "Net increase: income $20,000 - distributions $4,000 = $16,000, all of which restores debt basis ($23,000 was reduced). Debt basis before the repayment is $2,000 + $16,000 = $18,000. The remaining $4,000 of income supports the $4,000 tax-free distribution, so stock basis ends at zero.",
-        "explanationJa": "純増加額 = 20,000 − 分配4,000 = 16,000 を先に負債basisへ回復（減額分23,000の範囲内）。返済直前の負債basisは 18,000。残りの所得4,000が分配4,000に充てられ、株式basisは0。",
-        "references": ["IRC §1367(b)(2)(B)", "Treas. Reg. §1.1367-2(c), (d)"]
-      },
-      {
-        "id": "task-5",
-        "workTab": "Work Tab 5",
-        "title": "Quennell: gain on repayment",
-        "instruction": "Calculate the gain Quennell recognizes on the $10,000 principal repayment (in whole dollars, no commas).",
-        "answerType": "number",
-        "correctAnswer": 2800,
-        "tolerance": 1,
-        "explanation": "The restoration is effective immediately before the repayment. Basis allocated to the repayment is $10,000 x ($18,000 / $25,000) = $7,200, so gain is $10,000 - $7,200 = $2,800. The remaining debt basis is $10,800.",
-        "explanationJa": "回復は返済直前に効力が生じる。返済に対応するbasis = 10,000 × 18,000/25,000 = 7,200。利得 = 2,800。残る負債basisは10,800。",
+        "explanation": "1. Organizational expenditures: the $5,000 immediate deduction is reduced by the amount over $50,000: $5,000 - ($53,000 - $50,000) = $2,000.\n2. The remaining $51,000 is amortized over 180 months starting in July: $51,000 / 180 x 6 = $1,700.\n6. A corporation deducts capital losses only to the extent of capital gains. The $4,000 gain is fully offset, and the $8,000 net capital loss is not deductible in 2025 (Kent has no prior years for a carryback, so it is carried forward up to 5 years).\n7. Fines paid to a government for violating a law are not deductible.\n3. Taxable income before the charitable deduction and the DRD = $300,000 - $220,000 + $20,000 + $10,000 + $0 net capital gain - $2,000 - $1,700 = $106,300. The charitable deduction is limited to 10% x $106,300 = $10,630 (the remaining $19,370 carries forward 5 years).\n4. Beta (less than 20% owned): 50% x $20,000 = $10,000.\n5. Gamma (20% or more but less than 80% owned): 65% x $10,000 = $6,500. Taxable income before the DRD ($95,670) is large enough that the taxable-income limitation does not apply.\n8. Taxable income = $106,300 - $10,630 - $10,000 - $6,500 = $79,170.",
+        "explanationJa": "1. 組織費: 即時控除 $5,000 から $50,000 超過分を減らす → $5,000 − ($53,000 − $50,000) = **$2,000**。\n2. 残り $51,000 を開業月（7月）から180か月で償却 → $51,000 ÷ 180 × 6か月 = **$1,700**。\n6. 法人の資本的損失は資本的利得の範囲でしか控除できない。利得 $4,000 と相殺し、純損失 $8,000 は2025年に控除できない（新設法人で繰戻し先の年度が無いため、最長5年繰り越す） → **0**。\n7. 法令違反による政府への罰金は控除できない → **0**。\n3. 寄附金控除・DRD 控除前の課税所得 = $300,000 − $220,000 + $20,000 + $10,000 + 純資本利得 0 − $2,000 − $1,700 = $106,300。寄附金控除の上限はその10% → **$10,630**（残り $19,370 は5年繰越し）。\n4. Beta（所有20%未満）: $20,000 × 50% = **$10,000**。\n5. Gamma（所有20%以上80%未満）: $10,000 × 65% = **$6,500**。DRD 控除前の課税所得 $95,670 は十分大きく、課税所得による制限はかからない。\n8. 課税所得 = $106,300 − $10,630 − $10,000 − $6,500 = **$79,170**。",
         "references": [
-          "Treas. Reg. §1.1367-2(d)",
-          "IRC §1271(a)(1)",
-          "Rev. Rul. 64-162"
+          "IRC §170(b)(2)",
+          "IRC §243(a)",
+          "IRC §243(c)",
+          "IRC §246(b)",
+          "IRC §248",
+          "IRC §1211(a)",
+          "IRC §1212(a)",
+          "IRC §162(f)"
         ]
-      },
-      {
-        "id": "task-6",
-        "workTab": "Work Tab 6",
-        "title": "Pryor: suspended loss",
-        "instruction": "Calculate Pryor's loss carried forward to 2027 after 2026 activity (in whole dollars, no commas). Enter a positive number.",
-        "answerType": "number",
-        "correctAnswer": 11000,
-        "tolerance": 1,
-        "explanation": "2026 stock basis before losses: $0 + $30,000 - $6,000 = $24,000. The $35,000 suspended loss is treated as incurred in 2026; $24,000 is allowed and $11,000 carries forward.",
-        "explanationJa": "2026年の損失控除前の株式basis = 0 + 30,000 − 6,000 = 24,000。繰越損失35,000のうち24,000を控除し、11,000を2027年へ繰越。",
-        "references": ["IRC §1366(d)(2)", "Treas. Reg. §1.1367-1(f)"]
       }
     ],
     "difficulty": "advanced",
-    "estimatedMinutes": 15,
+    "estimatedMinutes": 16,
     "source": "REG TBS Practice (original)"
   }
 ]

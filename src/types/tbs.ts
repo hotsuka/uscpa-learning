@@ -12,12 +12,16 @@ export interface TBSTableCell {
   colLabel: string;
   correctValue: number | string;
   tolerance?: number;
+  /** 文字の欄をプルダウンにするときの選択肢。表全体の options より優先する */
+  options?: string[];
 }
 
 export interface TBSTableConfig {
   columns: string[];
   rows: string[];
   cells: TBSTableCell[];
+  /** 文字の欄に共通のプルダウン選択肢（本番の「行ごとに選ぶ」形式）。無ければ自由入力 */
+  options?: string[];
 }
 
 export interface TBSTask {
