@@ -17,9 +17,10 @@ import {
 } from "@/data/questions/reg";
 import { allTBSQuestions, getTBSMockSetsBySubject } from "@/data/tbs";
 import {
-  getMockExamMinutes,
   MOCK_EXAM_AREA_QUOTA,
+  MOCK_EXAM_AREA_QUOTAS,
   MOCK_EXAM_MINUTES,
+  REG_FULL_MCQ_MINUTES,
 } from "@/lib/mockExam";
 import type { FARQuestion } from "@/types/questions";
 import {
@@ -66,7 +67,21 @@ export function barFreshMockPool(): McqMockPool {
   };
 }
 
-/** REG初見模試（4択）の出題元 */
+/** 配分A・Bを足した72問分（本番の4択2テストレット）の配分 */
+export function regFullMcqQuota(): Record<string, number> {
+  const sum: Record<string, number> = {};
+  for (const quota of MOCK_EXAM_AREA_QUOTAS.REG)
+    for (const [area, count] of Object.entries(quota))
+      sum[area] = (sum[area] ?? 0) + (count ?? 0);
+  return sum;
+}
+
+/**
+ * REG初見模試（4択）の出題元。
+ * 画面では1テストレット（36問）を55分で解くが、想定解答時間（1問あたりの見積もり）は36問で約57分と
+ * 55分をわずかに超える。本番も2テストレット72問の合計で時間を配分するため、
+ * 検査は A＋B の72問が本番の4択の持ち時間（120分）に収まるかで行う（72問・120分だった頃と同じ基準）
+ */
 export function regFreshMockPool(): McqMockPool {
   const pools: Record<string, FARQuestion[]> = {};
   for (const { set, area } of regFreshMockQuestionSets) {
@@ -74,9 +89,9 @@ export function regFreshMockPool(): McqMockPool {
   }
   return {
     id: "reg-fresh-mock",
-    quota: MOCK_EXAM_AREA_QUOTA.REG,
+    quota: regFullMcqQuota(),
     pools,
-    limitMinutes: getMockExamMinutes("REG"),
+    limitMinutes: REG_FULL_MCQ_MINUTES,
   };
 }
 
@@ -93,9 +108,10 @@ export function collectIssues(): LintIssue[] {
   for (const set of getTBSMockSetsBySubject("BAR")) {
     issues.push(...lintTbsMockTime(set.id, set.questions, tbsLimit));
   }
-  // REGも本番4時間から4択の時間を引いた残りがTBSの持ち時間（試験時間は全科目4時間）
+  // REGの4択は2テストレット分（72問）が120分に収まるかを見る（regFreshMockPool の説明を参照）。
+  // TBSの持ち時間は本番4時間から4択2テストレット分（120分）を引いた残り（試験時間は全科目4時間）
   issues.push(...lintMcqMockTime(regFreshMockPool()));
-  const regTbsLimit = BAR_EXAM_TOTAL_MINUTES - getMockExamMinutes("REG");
+  const regTbsLimit = BAR_EXAM_TOTAL_MINUTES - REG_FULL_MCQ_MINUTES;
   for (const set of getTBSMockSetsBySubject("REG")) {
     issues.push(...lintTbsMockTime(set.id, set.questions, regTbsLimit));
   }

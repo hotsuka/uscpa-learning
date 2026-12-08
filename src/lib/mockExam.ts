@@ -5,7 +5,7 @@
  * - FAR: farScope が in / partial のテーマ。I:30-40% / II:30-40% / III:25-35%
  * - BAR: Area I は BAR問題バンク（範囲外判定の問題を除く）、Area II/III は BAR画面と同じセット
  *        （BAR専用セット＋借りているFARセット）。I:40-50% / II:35-45% / III:10-20%
- * - REG: regScope が範囲内とする問題。本番どおり72問で、
+ * - REG: regScope が範囲内とする問題。本番の1テストレット分（36問・55分）で、
  *        I:10-20% / II:15-25% / III:5-15% / IV:22-32% / V:23-33%
  */
 
@@ -40,17 +40,20 @@ export const MOCK_EXAM_MINUTES = 90;
 // 本番のMCQスコアで合格圏とされる目安
 export const MOCK_EXAM_TARGET_RATE = 75;
 
-// 科目ごとの出題数と制限時間。REGは本番のMCQ（72問）に合わせる。
-// 制限時間は本番4時間を4択とTBS 8問（1問15分）で半分ずつに分けた120分。
-// 問題lintの想定解答時間（範囲内の全問の平均から 72問で約118分）が収まる値でもある
+// 科目ごとの出題数と制限時間。REGは本番のMCQ 1テストレット分（36問）を55分で解く。
+// 本番の72問を平日に一度に解くのは重いため、テストレット単位に分けた（2026-12-08）。
+// 55分は本番の4択の時間配分の目安（72問で約110分）の半分
 const MOCK_EXAM_FORMAT: Record<
   MockExamSubject,
   { questionCount: number; minutes: number }
 > = {
   FAR: { questionCount: MOCK_EXAM_QUESTION_COUNT, minutes: MOCK_EXAM_MINUTES },
   BAR: { questionCount: MOCK_EXAM_QUESTION_COUNT, minutes: MOCK_EXAM_MINUTES },
-  REG: { questionCount: 72, minutes: 120 },
+  REG: { questionCount: 36, minutes: 55 },
 };
+
+// REGの本番で4択2テストレット（72問）に充てる時間。通し模試のTBSの持ち時間（4時間の残り）の計算に使う
+export const REG_FULL_MCQ_MINUTES = 120;
 
 export const getMockExamQuestionCount = (subject: MockExamSubject): number =>
   MOCK_EXAM_FORMAT[subject].questionCount;
@@ -58,16 +61,42 @@ export const getMockExamQuestionCount = (subject: MockExamSubject): number =>
 export const getMockExamMinutes = (subject: MockExamSubject): number =>
   MOCK_EXAM_FORMAT[subject].minutes;
 
+export type AreaQuota = Partial<Record<MockExamArea, number>>;
+
 // Area別の出題数。ブループリントの配点の中央値に比例させる（キーの並びが表示・抽出の順）
 export const MOCK_EXAM_AREA_QUOTA = {
   FAR: { I: 18, II: 17, III: 15 },
   BAR: { I: 22, II: 20, III: 8 },
-  // 中央値 15/20/10/27/28% × 72問 を最大剰余法で丸めたもの
-  REG: { I: 11, II: 14, III: 7, IV: 19, V: 21 },
-} satisfies Record<MockExamSubject, Partial<Record<MockExamArea, number>>>;
+  // 36問の配分A。中央値 15/20/10/27/28% × 72問 = 11/14/7/19/21 を2回に割ったもの
+  REG: { I: 6, II: 7, III: 3, IV: 10, V: 10 },
+} satisfies Record<MockExamSubject, AreaQuota>;
+
+// 配分の候補。REGは A と B を足すと72問の配分（11/14/7/19/21）になる。
+// 初見模試（144問＝72問配分の2回分）を A・B 交互に組めば4回分を余りなく使い切れる
+export const MOCK_EXAM_AREA_QUOTAS: Record<MockExamSubject, AreaQuota[]> = {
+  FAR: [MOCK_EXAM_AREA_QUOTA.FAR],
+  BAR: [MOCK_EXAM_AREA_QUOTA.BAR],
+  REG: [MOCK_EXAM_AREA_QUOTA.REG, { I: 5, II: 7, III: 4, IV: 9, V: 11 }],
+};
+
+const entriesOf = (quota: AreaQuota): [MockExamArea, number][] =>
+  Object.entries(quota) as [MockExamArea, number][];
 
 const areaQuotaOf = (subject: MockExamSubject): [MockExamArea, number][] =>
-  Object.entries(MOCK_EXAM_AREA_QUOTA[subject]) as [MockExamArea, number][];
+  entriesOf(MOCK_EXAM_AREA_QUOTA[subject]);
+
+/** 画面表示用の Area 配分（候補で数が違う Area は「5〜6問」のように幅で出す） */
+export function formatAreaQuota(subject: MockExamSubject): string {
+  const quotas = MOCK_EXAM_AREA_QUOTAS[subject];
+  return areaQuotaOf(subject)
+    .map(([area]) => {
+      const counts = quotas.map((q) => q[area] ?? 0);
+      const min = Math.min(...counts);
+      const max = Math.max(...counts);
+      return `${area}:${min === max ? min : `${min}〜${max}`}問`;
+    })
+    .join(" / ");
+}
 
 // 同一テーマからの偏り防止。REGは1セット=1単元で、Area I/III/IV は1セットしか無いため上限を掛けない
 // （掛けると Area の出題数に届かない）。Area 内の単元比率は問題数に比例させる
@@ -237,8 +266,12 @@ export function buildMockExam(
 
   const pools = collectPools(subject);
 
+  // 配分の候補が複数ある科目（REG）は、どちらかを無作為に使う
+  const quotas = MOCK_EXAM_AREA_QUOTAS[subject];
+  const quota = quotas[Math.floor(Math.random() * quotas.length)];
+
   const result: MockExamQuestionEntry[] = [];
-  for (const [area, count] of areaQuotaOf(subject)) {
+  for (const [area, count] of entriesOf(quota)) {
     const pool: FARQuestion[] = [];
     for (const { questions } of pools[area]) {
       pool.push(...weightedSample(questions, weightOf, MAX_PER_TOPIC[subject]));
@@ -271,13 +304,44 @@ function collectUnseenFreshPools(
 ): Partial<Record<MockExamArea, FARQuestion[]>> {
   const pools: Partial<Record<MockExamArea, FARQuestion[]>> = {};
   for (const { set, area } of FRESH_MOCK_SETS[subject]) {
-    (pools[area] ??= []).push(...set.questions.filter((q) => !attemptedIds.has(q.id)));
+    (pools[area] ??= []).push(
+      ...set.questions.filter((q) => !attemptedIds.has(q.id)),
+    );
   }
   return pools;
 }
 
+type AreaCounts = Partial<Record<MockExamArea, number>>;
+
+const fitsQuota = (left: AreaCounts, quota: AreaQuota): boolean =>
+  entriesOf(quota).every(([area, count]) => (left[area] ?? 0) >= count);
+
+const subtractQuota = (left: AreaCounts, quota: AreaQuota): AreaCounts => {
+  const next = { ...left };
+  for (const [area, count] of entriesOf(quota))
+    next[area] = (next[area] ?? 0) - count;
+  return next;
+};
+
+/** 残りの未解答数から、配分の候補を組み合わせて最大何回組めるか（候補は最大2つ・回数も数回なので全探索） */
+function maxRuns(left: AreaCounts, quotas: readonly AreaQuota[]): number {
+  let best = 0;
+  for (const quota of quotas) {
+    if (!fitsQuota(left, quota)) continue;
+    best = Math.max(best, 1 + maxRuns(subtractQuota(left, quota), quotas));
+  }
+  return best;
+}
+
+const countsOf = (
+  pools: Partial<Record<MockExamArea, FARQuestion[]>>,
+): AreaCounts =>
+  Object.fromEntries(
+    Object.entries(pools).map(([area, qs]) => [area, qs?.length ?? 0]),
+  );
+
 /**
- * 初見模試を何回分組めるか。Area ごとの「未解答数 ÷ 出題数」の最小値。
+ * 初見模試を何回分組めるか。配分の候補を組み合わせて、未解答の問題で組める最大回数。
  * attemptedIds は演習・模試を問わず一度でも解いた問題ID（問題バンクの解答履歴）。
  */
 export function countFreshMockRuns(
@@ -285,15 +349,27 @@ export function countFreshMockRuns(
   subject: FreshMockSubject = "BAR",
 ): number {
   const pools = collectUnseenFreshPools(attemptedIds, subject);
-  return Math.min(
-    ...areaQuotaOf(subject).map(([area, count]) =>
-      Math.floor((pools[area]?.length ?? 0) / count),
-    ),
-  );
+  return maxRuns(countsOf(pools), MOCK_EXAM_AREA_QUOTAS[subject]);
+}
+
+/** 今回使う配分。組んだ後に残りで組める回数が最も多くなる候補を選ぶ（REGは A・B が交互になる） */
+function pickFreshQuota(
+  pools: Partial<Record<MockExamArea, FARQuestion[]>>,
+  subject: FreshMockSubject,
+): AreaQuota | null {
+  const quotas = MOCK_EXAM_AREA_QUOTAS[subject];
+  const left = countsOf(pools);
+  let best: { quota: AreaQuota; rest: number } | null = null;
+  for (const quota of quotas) {
+    if (!fitsQuota(left, quota)) continue;
+    const rest = maxRuns(subtractQuota(left, quota), quotas);
+    if (!best || rest > best.rest) best = { quota, rest };
+  }
+  return best?.quota ?? null;
 }
 
 /**
- * 初見模試（BAR 50問・REG 72問）を組む。一度も解いていない初見模試用の問題だけから出題する。
+ * 初見模試（BAR 50問・REG 36問）を組む。一度も解いていない初見模試用の問題だけから出題する。
  * どれかの Area で未解答が出題数に満たなければ null（解いたことのある問題で埋めない）。
  * 初見模試用の問題は過去問の論点比率に合わせて問題数を配分してあるため、
  * Area 内ではテーマごとの未解答数に比例して出題数を割り当てる（最大剰余法）。
@@ -303,11 +379,12 @@ export function buildFreshMockExam(
   attemptedIds: ReadonlySet<string>,
   subject: FreshMockSubject = "BAR",
 ): MockExamQuestionEntry[] | null {
-  if (countFreshMockRuns(attemptedIds, subject) < 1) return null;
   const pools = collectUnseenFreshPools(attemptedIds, subject);
+  const quota = pickFreshQuota(pools, subject);
+  if (!quota) return null;
 
   const result: MockExamQuestionEntry[] = [];
-  for (const [area, count] of areaQuotaOf(subject)) {
+  for (const [area, count] of entriesOf(quota)) {
     const unseen = pools[area] ?? [];
     const byTopic = new Map<string, FARQuestion[]>();
     for (const q of unseen)
