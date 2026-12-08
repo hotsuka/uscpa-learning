@@ -22,13 +22,19 @@ import {
   getRegScopeForQuestion,
 } from "@/data/questions/reg/regScope";
 import {
-  getMockExamMinutes,
   MOCK_EXAM_AREA_QUOTA,
   MOCK_EXAM_MINUTES,
+  REG_FULL_MCQ_MINUTES,
 } from "@/lib/mockExam";
 import type { FARQuestion, QuestionSet } from "@/types/questions";
 import type { TBSQuestion } from "@/types/tbs";
-import { barFreshMockPool, collectIssues, mockTimeSummary } from "./collect";
+import {
+  barFreshMockPool,
+  collectIssues,
+  mockTimeSummary,
+  regFreshMockPool,
+  regFullMcqQuota,
+} from "./collect";
 import knownIssues from "./known-issues.json";
 import {
   expectedMcqMockMinutes,
@@ -291,7 +297,7 @@ describe("④ 模試の想定解答時間", () => {
     );
   });
 
-  it("REG模試（72問）の想定解答時間が制限時間に収まる", () => {
+  it("REG模試（1テストレット36問×2回＝72問）の想定解答時間が本番の4択の持ち時間に収まる", () => {
     const pools: Record<string, FARQuestion[]> = {};
     for (const set of regQuestionSets) {
       for (const q of set.questions) {
@@ -302,11 +308,12 @@ describe("④ 模試の想定解答時間", () => {
     }
     const pool = {
       id: "reg-mock",
-      quota: MOCK_EXAM_AREA_QUOTA.REG,
+      quota: regFullMcqQuota(),
       pools,
-      limitMinutes: getMockExamMinutes("REG"),
+      limitMinutes: REG_FULL_MCQ_MINUTES,
     };
     expect(lintMcqMockTime(pool)).toEqual([]);
+    expect(lintMcqMockTime(regFreshMockPool())).toEqual([]);
   });
 });
 

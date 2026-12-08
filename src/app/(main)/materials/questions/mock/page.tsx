@@ -16,10 +16,10 @@ import {
   buildMockExam,
   countFreshMockRuns,
   countSeenQuestions,
+  formatAreaQuota,
   getMockExamMinutes,
   getMockExamQuestionCount,
   hasFreshMock,
-  MOCK_EXAM_AREA_QUOTA,
   MOCK_EXAM_TARGET_RATE,
   type MockExamQuestionEntry,
   type MockExamSubject,
@@ -103,9 +103,7 @@ export default function MockExamPage() {
   const pastResults = allResults.filter((r) => getMockExamSubject(r) === subject)
   const questionCount = getMockExamQuestionCount(subject)
   const examMinutes = getMockExamMinutes(subject)
-  const areaQuotaText = Object.entries(MOCK_EXAM_AREA_QUOTA[subject])
-    .map(([area, count]) => `${area}:${count}問`)
-    .join(" / ")
+  const areaQuotaText = formatAreaQuota(subject)
 
   // 問題バンク画面から ?subject=BAR で来たときはその科目で開く。
   // useSearchParams は静的生成時に Suspense 境界を要求するため、マウント後に読む
@@ -378,7 +376,10 @@ export default function MockExamPage() {
             <div className="mb-6">
               <h1 className="text-2xl font-bold mb-2">{subject} 模試モード</h1>
               <p className="text-sm text-muted-foreground">
-                本番のMCQセクション相当の演習（解答中は正誤・解説が表示されません）
+                {subject === "REG"
+                  ? "本番のMCQ 1テストレット分（本番は2テストレット72問）の演習"
+                  : "本番のMCQセクション相当の演習"}
+                （解答中は正誤・解説が表示されません）
               </p>
               <div className="flex gap-1 mt-3">
                 {MOCK_EXAM_SUBJECTS.map((s) => (
