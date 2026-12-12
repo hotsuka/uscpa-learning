@@ -2,7 +2,7 @@
   "id": "reg-drill-area1",
   "name": "New Drill: Ethics & Tax Procedures",
   "topic": "New Drill: Ethics & Tax Procedures",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "questions": [
     {
       "id": "reg-drill1-001",
@@ -577,6 +577,141 @@
       "explanation": "Section 7525(b) excludes written communications made to promote a person's participation in a tax shelter, which includes an arrangement with a significant purpose of tax avoidance. Confidentiality and a civil setting are needed for §7525 but do not override this exception. Ordinary written tax advice can be protected, so the statute is not limited to oral communications.",
       "explanationJa": "§7525(b)は、租税回避を重要な目的とする取決めなどのタックスシェルターへの参加を勧める書面を、秘匿特権の対象外とする。秘密性や民事手続であることはこの例外を覆さない。通常の書面助言は保護されうるので、口頭に限るという説明は誤り。",
       "references": ["IRC §7525(b)", "IRC §6662(d)(2)(C)(ii)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill1-023",
+      "topic": "Tax Practice Ethics & Preparer Penalties",
+      "subtopic": "Nonsigning Preparer De Minimis: Aggregation and 20% Test",
+      "stem": "Tavish, a CPA, did not sign Leona's return but was paid to advise on two completed transactions. His advice determined $6,000 of rental income and an $8,000 deduction. Leona's AGI was $65,000. Is Tavish a tax return preparer?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "No, because each item he advised on is less than $10,000"
+        },
+        {
+          "label": "B",
+          "text": "No, because the items he advised on total less than $400,000"
+        },
+        {
+          "label": "C",
+          "text": "No, because a person who does not sign the return cannot be a preparer"
+        },
+        {
+          "label": "D",
+          "text": "Yes, because the items total at least $10,000 and at least 20% of AGI"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A nonsigning preparer's advice is de minimis only if the items involved total less than $10,000, or less than $400,000 and also less than 20% of gross income shown on the return (adjusted gross income for an individual). All items are aggregated: $6,000 + $8,000 = $14,000, which is not less than $10,000. The 20% test also fails: 20% × $65,000 = $13,000, and $14,000 exceeds it. Tavish is therefore a nonsigning tax return preparer. Testing each item separately against $10,000 ignores the aggregation rule. Being under $400,000 is not enough by itself; the item total must also be under 20% of AGI. Advice on a completed transaction that determines a substantial portion of the return makes a nonsigning adviser a preparer even though he did not sign.",
+      "explanationJa": "署名しない作成者の助言が僅少（de minimis）とされるのは、関与した項目の合計が $10,000 未満であるか、$400,000 未満かつ申告書上の総所得（個人は AGI）の20%未満である場合に限られる。項目は合算する：$6,000 + $8,000 = $14,000 で、$10,000 未満ではない。20%基準も満たさない：20% × $65,000 = $13,000 で、$14,000 はこれを超える。したがって Tavish は署名しない作成者に当たる。「各項目が $10,000 未満だから該当しない」は合算ルールを無視している。「$400,000 未満だから該当しない」は、同時に AGI の20%未満であることも必要なので不十分である。「署名しない者は作成者になりえない」は誤りで、完了した取引について申告書の相当部分を決める助言をした者は、署名しなくても作成者になる。",
+      "references": [
+        "Treas. Reg. §301.7701-15(b)(2)",
+        "Treas. Reg. §301.7701-15(b)(3)(ii)"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill1-024",
+      "topic": "Tax Practice Ethics & Preparer Penalties",
+      "subtopic": "Signing vs. Nonsigning Preparer; Corporate De Minimis Base",
+      "stem": "Calloway Corp.'s return shows gross income of $1,800,000 and taxable income of $150,000. Bexley, a CPA, signed it but computed only a $5,000 item. Ferro, a CPA who did not sign, was paid for advice that determined a $320,000 deduction on a completed transaction. Who is a tax return preparer?\n\nBexley | Ferro",
+      "choices": [
+        { "label": "A", "text": "Yes | Yes" },
+        { "label": "B", "text": "Yes | No" },
+        { "label": "C", "text": "No | No" },
+        { "label": "D", "text": "No | Yes" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The de minimis rule applies only to nonsigning preparers. Bexley signed the return as the individual with primary responsibility for its overall accuracy, so she is a signing tax return preparer no matter how small her own computations were. For Ferro, a nonsigning adviser, the item is de minimis if it is less than $400,000 and less than 20% of gross income shown on the return; for a corporation the base is gross income, not taxable income. 20% × $1,800,000 = $360,000, and $320,000 is below both $360,000 and $400,000, so Ferro is not a preparer. Treating Ferro as a preparer comes from measuring 20% of taxable income ($30,000) instead of gross income, or from stopping at the $10,000 test. Treating Bexley as not a preparer wrongly extends the de minimis rule to a signing preparer.",
+      "explanationJa": "僅少（de minimis）ルールは署名しない作成者にだけ適用される。Bexley は申告書全体の正確性に主たる責任を負う者として署名しているので、自分で計算した部分が小さくても署名作成者である。署名しない助言者 Ferro については、項目が $400,000 未満かつ申告書上の総所得の20%未満なら僅少となり、法人の基準は課税所得ではなく総所得（gross income）である。20% × $1,800,000 = $360,000 で、$320,000 は $360,000 と $400,000 のどちらも下回るため、Ferro は作成者ではない。Ferro を作成者とするのは、課税所得の20%（$30,000）で判定したか、$10,000 基準だけで判断した誤りである。Bexley を作成者でないとするのは、署名作成者には適用されない僅少ルールを当てはめた誤りである。",
+      "references": [
+        "Treas. Reg. §301.7701-15(b)(1)",
+        "Treas. Reg. §301.7701-15(b)(3)(ii)(A)",
+        "Treas. Reg. §301.7701-15(b)(3)(ii)(C)"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill1-025",
+      "topic": "Tax Practice Ethics & Preparer Penalties",
+      "subtopic": "Items Covered by the §6695(g) Due Diligence Penalty",
+      "stem": "A paid preparer's return for Ruth claimed head of household status, the child tax credit, the lifetime learning credit, and the child and dependent care credit. Due diligence was not met for any item. How many §6695(g) penalties may apply?",
+      "choices": [
+        { "label": "A", "text": "One" },
+        { "label": "B", "text": "Three" },
+        { "label": "C", "text": "Two" },
+        { "label": "D", "text": "Four" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 6695(g) covers due diligence in determining head of household status and eligibility for, or the amount of, the child tax credit (including the additional child tax credit and the credit for other dependents under §24), the American opportunity tax credit, and the earned income credit. A separate penalty applies for head of household status and for each covered credit claimed. Here, head of household status and the child tax credit are covered: two penalties. The lifetime learning credit is an education credit, but only the American opportunity tax credit is covered. The child and dependent care credit is not covered. A single penalty per return understates the count, because the penalty is assessed item by item. Three or four penalties wrongly include one or both uncovered credits.",
+      "explanationJa": "§6695(g) の対象は、世帯主（head of household）の申告資格と、児童税額控除（§24 の追加児童税額控除・その他の扶養家族控除を含む）、American opportunity tax credit、勤労所得税額控除の適格性・金額の判定である。罰則は世帯主資格と、対象となる税額控除ごとに別々に科される。本問で対象になるのは世帯主資格と児童税額控除で、罰則は2件である。生涯学習控除（lifetime learning credit）も教育関連の控除だが、対象は American opportunity tax credit だけである。子ども・扶養家族ケア控除も対象外である。「1件」は申告書1通につき1件と考えた誤りで、罰則は項目ごとに科される。「3件」「4件」は対象外の控除を数に含めた誤りである。",
+      "references": ["IRC §6695(g)", "Treas. Reg. §1.6695-2(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill1-026",
+      "topic": "Federal Tax Procedures",
+      "subtopic": "Contemporaneous Written Acknowledgment: Per-Gift Threshold and Extended Due Date",
+      "stem": "In 2025, Femi, who itemizes, gave her church checks of $220, $240, and $310 on separate dates. She filed her extended 2025 return on September 8, 2026. A complete written acknowledgment of all three gifts arrived August 24, 2026. Before any AGI-based floor or limit, how much is substantiated?",
+      "choices": [
+        { "label": "A", "text": "$770" },
+        { "label": "B", "text": "$460" },
+        { "label": "C", "text": "$0" },
+        { "label": "D", "text": "$310" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A contemporaneous written acknowledgment is required for any single contribution of $250 or more; separate gifts are not combined to reach $250. Only the $310 gift needs one. The $220 and $240 checks are substantiated by bank records. An acknowledgment is contemporaneous if obtained by the earlier of the date the return is filed or the return's due date including extensions. The acknowledgment arrived August 24, 2026, before both the September 8, 2026 filing date and the October 15, 2026 extended due date, so it is timely. Total: $220 + $240 + $310 = $770. $460 treats the acknowledgment as late because it came after April 15, ignoring the extension. $0 combines the gifts into one $770 contribution and also treats the acknowledgment as late. $310 wrongly assumes gifts under $250 cannot be deducted, although bank records substantiate them.",
+      "explanationJa": "同時の書面受領証（contemporaneous written acknowledgment）は、1回あたり $250 以上の寄附ごとに必要で、別々の寄附を合算して $250 を判定しない。受領証が必要なのは $310 の寄附だけで、$220 と $240 の小切手は銀行記録で立証できる。受領証が「同時」とされるのは、申告書の提出日と、延長を含む申告期限のうち早い方までに入手した場合である。受領証は 2026年8月24日に届き、提出日の2026年9月8日と延長後の期限2026年10月15日のどちらよりも前なので、期限内である。合計 $220 + $240 + $310 = $770。$460 は、延長を無視して4月15日より後の受領を遅延とした誤り。$0 は、寄附を合算して $770 の1件とみなし、さらに受領証を遅延とした誤り。$310 は、$250 未満の寄附は控除できないとした誤りで、銀行記録で立証できる。",
+      "references": [
+        "IRC §170(f)(8)(A)",
+        "IRC §170(f)(8)(C)",
+        "Treas. Reg. §1.170A-13(f)"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill1-027",
+      "topic": "Legal Duties & Privilege",
+      "subtopic": "§7525 Privilege: Proceedings in Which It May Be Asserted",
+      "stem": "A CPA gave Halden Co. confidential, non-shelter tax advice that would be privileged if given by an attorney. Halden never waived it. May Halden assert the §7525 privilege in each proceeding?\n\nIRS civil examination | Former partner's federal court suit",
+      "choices": [
+        { "label": "A", "text": "Yes | Yes" },
+        { "label": "B", "text": "No | No" },
+        { "label": "C", "text": "No | Yes" },
+        { "label": "D", "text": "Yes | No" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Section 7525 extends attorney-client confidentiality to tax advice from a federally authorized tax practitioner, but only in noncriminal tax matters before the IRS and in noncriminal tax proceedings in federal court brought by or against the United States. An IRS civil examination is a noncriminal tax matter before the IRS, so the privilege is available. A suit by a former business partner is a private dispute: the United States is not a party, so the privilege does not apply even though the court is a federal court. Answering no for the IRS examination confuses civil matters with criminal ones, where the privilege is unavailable. Answering yes for the partner's suit treats any federal court as covered.",
+      "explanationJa": "§7525 は、連邦の税務実務資格者による税務助言に弁護士・依頼人間と同じ秘匿の保護を与えるが、IRS での非刑事の税務事項と、合衆国が原告または被告となる連邦裁判所の非刑事の税務手続に限られる。IRS の民事調査は IRS での非刑事の税務事項なので、秘匿特権を主張できる。元事業パートナーによる訴訟は私人間の紛争で、合衆国が当事者でないため、連邦裁判所であっても対象外である。IRS 調査で「主張できない」とするのは、特権が使えない刑事事件と民事事件を混同している。パートナーの訴訟で「主張できる」とするのは、連邦裁判所なら何でも対象になると誤解している。",
+      "references": ["IRC §7525(a)(1)", "IRC §7525(a)(2)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill1-028",
+      "topic": "Tax Practice Ethics & Preparer Penalties",
+      "subtopic": "§6694(a) Penalty on a Nonsigning Preparer",
+      "stem": "Marlow, a CPA who did not sign Odessa's return, was paid $9,000 for advice determining a $70,000 deduction on a completed transaction. Odessa's AGI was $250,000. The undisclosed position lacked substantial authority, which Marlow should have known; he was not willful or reckless. What §6694 penalty applies?",
+      "choices": [
+        { "label": "A", "text": "$0" },
+        { "label": "B", "text": "$5,000" },
+        { "label": "C", "text": "$4,500" },
+        { "label": "D", "text": "$6,750" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "First, Marlow is a nonsigning preparer: the $70,000 deduction is not less than $10,000, and it equals 28% of AGI ($70,000 / $250,000), so the 20% test also fails and the de minimis rule does not apply. Second, an undisclosed position without substantial authority is an unreasonable position under §6694(a), and the penalty is the greater of $1,000 or 50% of the income derived from the return: 50% × $9,000 = $4,500, which exceeds $1,000. $0 wrongly applies the de minimis rule or assumes only signers are penalized. $5,000 and $6,750 are the §6694(b) amounts for willful or reckless conduct (the greater of $5,000 or 75% × $9,000), which the facts rule out.",
+      "explanationJa": "まず Marlow は署名しない作成者に当たる。$70,000 の控除は $10,000 未満ではなく、AGI に対する割合は $70,000 / $250,000 = 28% で20%基準も満たさないため、僅少ルールは適用されない。次に、開示していない立場で相当な根拠（substantial authority）がないものは §6694(a) の不合理な立場であり、罰則は $1,000 と、その申告書から得た報酬の50%のいずれか大きい方である：50% × $9,000 = $4,500 で $1,000 を上回る。$0 は僅少ルールを誤って適用したか、署名者しか罰せられないと考えた誤り。$5,000 と $6,750 は故意・無謀な行為に対する §6694(b) の金額（$5,000 と 75% × $9,000 の大きい方）で、問題文はこれを否定している。",
+      "references": [
+        "IRC §6694(a)",
+        "IRC §6694(b)",
+        "Treas. Reg. §301.7701-15(b)(3)(ii)"
+      ],
       "difficulty": "advanced",
       "source": "Original - REG Practice"
     }

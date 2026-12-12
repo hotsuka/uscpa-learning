@@ -2,7 +2,7 @@
   "id": "reg-drill-area3",
   "name": "New Drill: Property Transactions",
   "topic": "New Drill: Property Transactions",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "questions": [
     {
       "id": "reg-drill3-001",
@@ -857,6 +857,53 @@
       "explanation": "Organizational expenditures are $23,000 + $4,600 + $1,400 = $29,000. The total is under $50,000, so $5,000 is deducted at once, and the remaining $24,000 is amortized over 180 months from July: $24,000 / 180 × 6 = $800. Total: $5,800. $6,000 includes the bookkeeping, which is an ordinary operating expense; $6,600 amortizes for 12 months; and $967 omits the $5,000 deduction.",
       "explanationJa": "組織費は $23,000 + $4,600 + $1,400 = $29,000。$50,000 以下なので $5,000 を即時控除し、残り $24,000 は7月から180か月で償却：$24,000 ÷ 180 × 6 = $800。合計 $5,800。$6,000 は開業後の記帳代（通常の営業費用）を含めた誤り、$6,600 は12か月分の償却、$967 は $5,000 の控除漏れ。",
       "references": ["IRC §248(a), (b)", "Treas. Reg. §1.248-1"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-035",
+      "topic": "Basis of Assets",
+      "subtopic": "Alternate valuation: distribution within six months and holding period",
+      "stem": "Corinne bought investment land for $455,000 on January 10, 2026, and died on April 2, 2026. Her estate owed estate tax, and the executor elected alternate valuation, which reduced both the gross estate and the estate tax. The land was worth $500,000 at death, $470,000 on July 15, 2026, when it was distributed to her son Bram, and $440,000 on October 2, 2026. Bram sold it on November 20, 2026, for $455,000. What is Bram's gain or loss?",
+      "choices": [
+        { "label": "A", "text": "$15,000 long-term gain" },
+        { "label": "B", "text": "$15,000 long-term loss" },
+        { "label": "C", "text": "$45,000 long-term loss" },
+        { "label": "D", "text": "$15,000 short-term loss" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Alternate valuation was available because it reduced both the gross estate and the estate tax. Under the election, property distributed within six months after death is valued on the distribution date; property still held is valued six months after death. The land was distributed on July 15, 2026, within six months, so Bram's basis is $470,000. Loss: $455,000 − $470,000 = $15,000. Inherited property is treated as held more than one year, so the loss is long-term even though Corinne and Bram together held it less than a year. A $15,000 gain uses the six-month value of $440,000, which applies only to property not disposed of within six months. A $45,000 loss uses the date-of-death value, which the election replaced. A short-term loss ignores the automatic long-term holding period for inherited property.",
+      "explanationJa": "代替評価日は、遺産総額と遺産税の両方を減らすので選択できる。選択した場合、死亡後6か月以内に分配された財産は分配日の価額、6か月後も保有している財産は死亡の6か月後の価額で評価する。土地は6か月以内の2026年7月15日に分配されたので、Bram の取得価額は $470,000。損益は $455,000 − $470,000 = $15,000 の損失。相続財産は保有期間が1年超とみなされるので、Corinne と Bram の保有期間を合わせて1年未満でも長期となる。$15,000 の利益は6か月後の価額 $440,000 を使った誤りで、この価額は6か月以内に処分されなかった財産にだけ使う。$45,000 の損失は死亡日の価額を使った誤りで、選択によって置き換えられている。短期損失は、相続財産の保有期間が自動的に長期となることを無視している。",
+      "references": [
+        "IRC §2032(a)",
+        "IRC §2032(c)",
+        "IRC §1014(a)(2)",
+        "IRC §1223(9)"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill3-036",
+      "topic": "Cost Recovery",
+      "subtopic": "Qualified real property vs. bonus-eligible property",
+      "stem": "In 2026, Thornbury Corp. acquired and placed in service these improvements to an office building it has used in its business since 2012: a new roof, $140,000; a replacement HVAC system, $60,000; a nonstructural interior lobby renovation, $90,000; and an addition that enlarges the building, $300,000. Thornbury is well within the 2026 Section 179 dollar and taxable income limits. What amount is eligible for each?\n\nSection 179 | Bonus depreciation",
+      "choices": [
+        { "label": "A", "text": "$590,000 | $90,000" },
+        { "label": "B", "text": "$90,000 | $290,000" },
+        { "label": "C", "text": "$290,000 | $90,000" },
+        { "label": "D", "text": "$290,000 | $290,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 179 property includes qualified real property: qualified improvement property and, for nonresidential real property already placed in service, roofs, HVAC, fire protection and alarm systems, and security systems. The roof, HVAC system, and lobby renovation qualify: $140,000 + $60,000 + $90,000 = $290,000. Bonus depreciation requires a recovery period of 20 years or less. The lobby renovation is qualified improvement property with a 15-year recovery period, so $90,000 qualifies. The roof and HVAC are structural components of a 39-year building and do not qualify. The enlargement is neither qualified improvement property nor a listed improvement, so it qualifies for neither. $590,000 under Section 179 wrongly includes the enlargement. Reversing the two amounts confuses which rule covers roofs and HVAC. $290,000 of bonus depreciation treats the roof and HVAC as short-lived property.",
+      "explanationJa": "§179 の対象資産には qualified real property が含まれ、qualified improvement property（QIP）と、すでに事業の用に供している非居住用建物の屋根・空調（HVAC）・防火・警報設備・防犯設備がこれに当たる。屋根・HVAC・ロビー改装が該当し、$140,000 + $60,000 + $90,000 = $290,000。ボーナス償却は回収期間20年以下の資産が対象である。ロビー改装は回収期間15年の QIP なので $90,000 が対象になる。屋根と HVAC は39年の建物の構成部分なので対象外。増築は QIP にも列挙された改良にも当たらないので、どちらの対象にもならない。§179 で $590,000 とするのは増築を含めた誤り。2つの金額を逆にするのは、屋根・HVAC がどちらの規定の対象かを取り違えている。ボーナス償却で $290,000 とするのは、屋根と HVAC を回収期間の短い資産と扱った誤りである。",
+      "references": [
+        "IRC §179(d)(1)",
+        "IRC §179(e)",
+        "IRC §168(k)(2)(A)(i)",
+        "IRC §168(e)(3)(E)(vii)",
+        "IRC §168(e)(6)"
+      ],
       "difficulty": "intermediate",
       "source": "Original - REG Practice"
     }
