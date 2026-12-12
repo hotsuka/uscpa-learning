@@ -1,0 +1,171 @@
+{
+  "id": "reg-obbba-changes",
+  "subject": "REG",
+  "topic": "OBBBA Changes",
+  "name": "OBBBA 改正 新旧対照",
+  "version": "1",
+  "cards": [
+    {
+      "id": "reg-obbba-fc-001",
+      "category": "Bonus Depreciation",
+      "front": "ボーナス償却（§168(k)）：改正前と改正後の率は？ 取得日はどう判定するか？",
+      "back": "改正前（TCJA）: 毎年20ポイントずつ縮小。2023年80% → 2024年60% → 2025年40% → 2026年20% → 2027年0%\n改正後: 2025年1月19日より後に取得した資産は100%（恒久）\n取得日: 書面の拘束力ある契約（written binding contract）を結んだ日で判定する。契約が1月19日以前なら、使用開始が後でも改正前の縮小率のまま（2025年使用開始40%、2026年使用開始20%）\n選択: 2025年1月19日より後に終わる最初の課税年度は、100%の代わりに40%を選べる",
+      "note": "ひっかけ: 「使用開始が2025年1月20日以後だから100%」は誤り。判定するのは使用開始日でなく取得日（契約日）。\n改正前の「40%」は誤答の選択肢によく混ぜられる。",
+      "relatedQuestionIds": ["reg-drill3-011"],
+      "sources": [
+        "https://www.irs.gov/pub/irs-drop/n-26-11.pdf",
+        "https://www.irs.gov/newsroom/working-families-tax-cuts-businesses"
+      ]
+    },
+    {
+      "id": "reg-obbba-fc-002",
+      "category": "Section 179",
+      "front": "§179 の即時費用化：改正前と改正後の上限額・縮小が始まる閾値は？",
+      "back": "改正前（TCJA）: 上限 $1,000,000、閾値 $2,500,000（2018年基準。毎年インフレ調整）\n改正後: 上限 $2,500,000、閾値 $4,000,000（2025年1月1日以後に始まる課税年度。2026年以後はインフレ調整）\n縮小のしかた（変わらず）: 年間の使用開始額が閾値を超えた分だけ上限を1ドルずつ減らす（ゼロ未満にはならない）",
+      "note": "インフレ調整される金額なので本番では問題文に与えられる（ブループリント REG3）。覚えるのは「超過分だけ上限が減る」しくみと、事業所得を上限とする課税所得制限（超過分は繰越）のほう。",
+      "relatedQuestionIds": ["reg-drill3-012"],
+      "sources": [
+        "https://www.irs.gov/newsroom/working-families-tax-cuts-businesses"
+      ],
+      "taxYear": "2025"
+    },
+    {
+      "id": "reg-obbba-fc-003",
+      "category": "Business Interest Limitation",
+      "front": "§163(j) 事業利息の控除制限：上限の式と、調整後課税所得（ATI）の計算で減価償却を足し戻すか？",
+      "back": "上限 = 事業利息収益 + ATI × 30% + フロアプラン融資の利息\n改正前（2022〜2024年）: ATI は減価償却・償却・減耗を足し戻さない（EBIT ベース）\n改正後（2025年以後に始まる課税年度）: 減価償却・償却・減耗を足し戻す（EBITDA ベース）→ 上限が大きくなる\n控除できなかった利息は無期限に繰り越す\n小規模事業者（§448(c) の総収入基準を満たす）は適用除外",
+      "note": "ひっかけ: 2025年の問題で、ATI に減価償却を足し戻さずに計算した値（旧 EBIT ベース）が誤答に入る。",
+      "sources": ["https://www.law.cornell.edu/uscode/text/26/163"]
+    },
+    {
+      "id": "reg-obbba-fc-004",
+      "category": "Research & Experimental Costs",
+      "front": "研究開発費（§174 / §174A）：国内と国外で、改正前と改正後の扱いは？",
+      "back": "改正前（2022〜2024年）: 国内の研究開発費も5年（60か月）で償却。即時費用化は不可\n改正後（2024年12月31日より後に始まる課税年度）: 国内の研究開発費は即時費用化（§174A）。60か月以上で償却する選択も可\n国外の研究開発費: 改正後も15年で償却\n土地・減価償却資産の取得費は対象外",
+      "sources": [
+        "https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions"
+      ]
+    },
+    {
+      "id": "reg-obbba-fc-005",
+      "category": "SALT Limitation",
+      "front": "州・地方税（SALT）の項目別控除の上限：改正前と改正後は？ 高所得者の縮小のしかたは？",
+      "back": "改正前（2018〜2024年）: $10,000（夫婦個別申告 $5,000）\n改正後: 2025年 $40,000、2026年 $40,400、2027〜2029年は前年の101%、2030年以後は $10,000 に戻る\n縮小: 修正AGI（MAGI）が閾値（2025年 $500,000、2026年 $505,000）を超えた額の30%だけ上限を減らす。ただし $10,000 未満には下げない\n夫婦個別申告: 上限・閾値とも半分",
+      "note": "計算例（2026年・夫婦合算・MAGI $555,000）: $40,400 − 30% × ($555,000 − $505,000) = $25,400。\nひっかけ: 縮小額を「支払った税額」から引く誤り／縮小を忘れて $40,400 で判定する誤り／$10,000 の下限を上限と取り違える誤り。\n事業・§212活動の財産税はこの上限の対象外。",
+      "sources": ["https://www.law.cornell.edu/uscode/text/26/164"],
+      "taxYear": "2025・2026"
+    },
+    {
+      "id": "reg-obbba-fc-006",
+      "category": "Deduction for Seniors",
+      "front": "65歳以上の追加控除（2025〜2028年）：金額・所得による縮小・要件は？",
+      "back": "金額: 65歳以上の人1人につき $6,000（夫婦とも65歳以上なら2人分）\n期間: 2025〜2028年に始まる課税年度\n縮小: MAGI が $75,000（夫婦合算 $150,000）を超えた額の6%だけ減らす（ゼロ未満にはならない）\n要件: 本人の社会保障番号（SSN）を申告書に記載。夫婦は合算申告が必要\n項目別控除をしてもしなくても使える",
+      "note": "従来からある「65歳以上の標準控除の加算」とは別物で、両方を受けられる。\n夫婦個別申告では使えない。",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/26/151",
+        "https://www.irs.gov/newsroom/new-and-enhanced-deductions-for-individuals"
+      ],
+      "taxYear": "2025"
+    },
+    {
+      "id": "reg-obbba-fc-007",
+      "category": "QBI Deduction",
+      "front": "適格事業所得控除（QBI、§199A）：改正で何が変わったか？",
+      "back": "期限: 改正前は2025年末で終了予定 → 改正後は恒久化\n控除率: 20%のまま\n段階適用の幅（W-2賃金・資産の制限、特定サービス業 SSTB）: 閾値から $50,000（夫婦合算 $100,000）→ $75,000（夫婦合算 $150,000）に拡大（2026年以後に始まる課税年度）\n最低控除（2026年以後）: 実際に従事する事業（active）の QBI が合計 $1,000 以上なら、控除額は最低 $400（2027年以後はインフレ調整）",
+      "note": "閾値そのもの（課税所得の金額）はインフレ調整されるので、本番では問題文に与えられる。",
+      "sources": ["https://www.law.cornell.edu/uscode/text/26/199A"],
+      "taxYear": "2026"
+    },
+    {
+      "id": "reg-obbba-fc-008",
+      "category": "Charitable Contributions - Individuals",
+      "front": "個人の寄附金控除：2026年から何が変わるか？（項目別控除をしない人・する人）",
+      "back": "項目別控除をしない人: 2026年から、適格な公益団体への現金寄附を $1,000（夫婦合算 $2,000）まで控除できる。ドナー・アドバイズド・ファンド、支援団体（supporting organization）への寄附、現物寄附、過年度の繰越分は対象外\n項目別控除をする人: 2026年から、寄附の合計のうち寄附金控除の計算の基礎（contribution base ≒ AGI）の0.5%を超える部分だけ控除できる\n現金寄附の60%限度: 改正前は2025年までの時限 → 恒久化",
+      "note": "改正前は「項目別控除をしない人は寄附を控除できない」（2020・2021年の特例を除く）。",
+      "relatedQuestionIds": ["reg-drill4-030"],
+      "sources": [
+        "https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions",
+        "https://www.law.cornell.edu/uscode/text/26/170"
+      ],
+      "taxYear": "2026"
+    },
+    {
+      "id": "reg-obbba-fc-009",
+      "category": "Charitable Contributions - Corporations",
+      "front": "C法人の寄附金控除：2026年から加わった下限は？ 上限と繰越は？",
+      "back": "上限（変わらず）: 課税所得の10%\n下限（2026年以後に始まる課税年度）: 課税所得の1%を超える部分だけ控除できる\n上限を超えた分: 5年間繰り越せる（変わらず）",
+      "note": "1%の下限と10%の上限は、同じ「課税所得」（寄附金控除・DRD などを差し引く前の額）を基礎にする。",
+      "relatedQuestionIds": ["reg-drill5-004"],
+      "sources": ["https://www.law.cornell.edu/uscode/text/26/170"]
+    },
+    {
+      "id": "reg-obbba-fc-010",
+      "category": "Itemized Deductions",
+      "front": "項目別控除の全体制限（§68）と雑多な項目別控除（§67）：改正前と改正後は？",
+      "back": "§68 改正前: 2018〜2025年は停止（それ以前の Pease 制限は適用されない）\n§68 改正後（2026年以後に始まる課税年度）: 37%の税率帯に入る人は、「項目別控除の合計」と「37%の税率帯を超える課税所得」の少ない方の 2/37 だけ項目別控除を減らす。他の制限を当てはめた後に適用\n§67 雑多な項目別控除（2%ルールの対象だったもの）: 2018年以後の停止が恒久化。2026年から教員の経費は雑多な項目別控除から外れる\n人的控除（personal exemption）: 2018年以後ゼロのまま恒久化",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/26/68",
+        "https://www.law.cornell.edu/uscode/text/26/67",
+        "https://www.law.cornell.edu/uscode/text/26/151"
+      ]
+    },
+    {
+      "id": "reg-obbba-fc-011",
+      "category": "Mortgage Interest",
+      "front": "住宅ローン利子の控除：取得借入の上限、ホームエクイティ、住宅ローン保険料（PMI）の扱いは？",
+      "back": "取得借入の上限: $750,000（夫婦個別申告 $375,000）。改正前は2025年までの時限 → 恒久化\nホームエクイティ借入の利子: 住宅の取得・建築・改良に使わないものは控除不可（恒久化）\n住宅ローン保険料（PMI）: 改正前は2021年で期限切れ → 改正後は2026年から再び住宅ローン利子として扱う（所得による縮小あり）",
+      "note": "2017年12月15日以前の借入は旧上限 $1,000,000 のまま。",
+      "sources": ["https://www.law.cornell.edu/uscode/text/26/163"],
+      "taxYear": "2026"
+    },
+    {
+      "id": "reg-obbba-fc-012",
+      "category": "Wagering & Casualty Losses",
+      "front": "ギャンブル損失と個人の災害損失：改正前と改正後の扱いは？",
+      "back": "ギャンブル損失 改正前: 損失の全額を、その年のギャンブル利益の範囲で控除\nギャンブル損失 改正後（2026年以後に始まる課税年度）: 損失の90%を、その年のギャンブル利益の範囲で控除\n個人の災害損失: 連邦が宣言した災害に限る制限が恒久化。2026年から州が宣言した災害も対象に加わる",
+      "note": "計算例: ギャンブル利益 $20,000、損失 $20,000 → 2026年の控除は $18,000（$2,000 は課税される）。",
+      "relatedQuestionIds": ["reg-drill4-033"],
+      "sources": ["https://www.law.cornell.edu/uscode/text/26/165"],
+      "taxYear": "2026"
+    },
+    {
+      "id": "reg-obbba-fc-013",
+      "category": "Child Tax Credit",
+      "front": "子ども税額控除（CTC）：子ども1人あたりの額、所得による縮小の閾値、SSN要件は？",
+      "back": "1人あたり: 改正前 $2,000 → 改正後 $2,200（2025年から。2026年以後はインフレ調整）\n還付される部分: インフレ調整される金額（暗記不要）\n縮小の閾値: $200,000（夫婦合算 $400,000）。恒久化\n対象の子ども: 年末時点で17歳未満\nSSN: 子どものSSNに加え、本人（夫婦合算なら少なくとも一方）のSSNが必要\nその他の扶養家族の控除（ODC）: 1人 $500",
+      "relatedQuestionIds": ["reg-drill4-016"],
+      "sources": ["https://www.law.cornell.edu/uscode/text/26/24"],
+      "taxYear": "2025"
+    },
+    {
+      "id": "reg-obbba-fc-014",
+      "category": "Information Reporting",
+      "front": "Form 1099-NEC・1099-MISC の提出基準額：改正前と改正後は？",
+      "back": "改正前: 年 $600 以上の支払\n改正後: 2026年以後の支払から年 $2,000 以上（2027年以後はインフレ調整）",
+      "note": "ひっかけ: 2025年中の支払には $600 の基準のまま。支払った年で判定する。",
+      "sources": ["https://www.law.cornell.edu/uscode/text/26/6041"],
+      "taxYear": "2026"
+    },
+    {
+      "id": "reg-obbba-fc-015",
+      "category": "Health Savings Accounts",
+      "front": "HSA（医療貯蓄口座）：改正で HSA を使えるようになった医療保険は？",
+      "back": "遠隔医療（telehealth）を免責額に達する前に受けても HSA 適格のまま: 2025年1月1日以後に始まるプラン年度から恒久化\n州の保険取引所で買うブロンズプラン・カタストロフィックプラン: 2026年1月1日から HSA 適格\n一定の直接プライマリーケア契約（direct primary care）: 2026年1月1日から HSA と併用可",
+      "note": "改正前、ブロンズプランは高免責額プラン（HDHP）の要件を満たさないことがあり、HSA を使えなかった。",
+      "relatedQuestionIds": ["reg-drill4-007"],
+      "sources": [
+        "https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions"
+      ]
+    },
+    {
+      "id": "reg-obbba-fc-016",
+      "category": "Credits for Individuals",
+      "front": "個人向け税額控除のその他の改正（扶養家族の世話・保険料税額控除・養子・クリーンエネルギー）は？",
+      "back": "扶養家族の世話の税額控除（dependent care）: 最大の控除率 35% → 50%（2026年から）。対象費用の上限は $3,000（1人）／$6,000（2人以上）のまま\n保険料税額控除（PTC）: 前払いの超過分を返す額の上限を撤廃（2026年以後に始まる課税年度）\n養子の税額控除: 最大 $5,000（インフレ調整）まで還付される（2025年以後に始まる課税年度）\nクリーンエネルギー系: 新車・中古のクリーン車両（30D・25E）と商用（45W）は2025年9月30日より後の取得で不可。住宅の省エネ改修（25C）・住宅の再生エネ（25D）は2025年12月31日より後で不可",
+      "sources": [
+        "https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions"
+      ],
+      "taxYear": "2026"
+    }
+  ]
+}

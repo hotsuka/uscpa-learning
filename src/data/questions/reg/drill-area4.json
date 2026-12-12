@@ -2,7 +2,7 @@
   "id": "reg-drill-area4",
   "name": "New Drill: Individual Taxation",
   "topic": "New Drill: Individual Taxation",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "questions": [
     {
       "id": "reg-drill4-001",
@@ -917,6 +917,142 @@
       "explanationJa": "源泉税控除後の税額が $1,000 未満ならペナルティはない。$8,400 − $7,480 = $920。当年税額の90%（$7,560）にも前年税額の100%（$8,900）にも届かないが、残額が少額なので影響しない。給与所得者に一律の免除はない。",
       "references": ["IRC §6654(e)(1)"],
       "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-044",
+      "topic": "Gross Income",
+      "subtopic": "Income in respect of a decedent versus final return",
+      "stem": "Desmond, a cash-basis calendar-year employee, died on May 3, 2026. His wife received several amounts after his death. Which of the following is income in respect of a decedent, taxable to the person who receives it rather than reported on Desmond's final Form 1040?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Rent he collected in cash on April 1 for April through June"
+        },
+        {
+          "label": "B",
+          "text": "Gain on listed stock he sold in March, with the trade settled in March"
+        },
+        {
+          "label": "C",
+          "text": "A bonus for his work before death, paid by his employer to his wife in June"
+        },
+        {
+          "label": "D",
+          "text": "Life insurance proceeds on his life paid to his wife in June"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A cash-basis decedent's final return includes only amounts actually or constructively received before death. A bonus earned before death but paid afterward was never received by Desmond, so it is income in respect of a decedent under §691 and is taxed to his wife when she receives it. Rent collected in April was received before death and belongs on the final return, even though it covers later months. Gain on stock sold and settled in March was realized before death and also belongs on the final return. Life insurance proceeds paid by reason of death are excluded from gross income under §101, so they are not income to anyone.",
+      "explanationJa": "現金主義の被相続人の最終申告に含めるのは、死亡前に実際に受け取った（または受け取ったとみなされる）金額だけである。死亡前の勤務に対するボーナスでも、支払いが死亡後なら本人は受け取っていないので、§691の被相続人所得（IRD）となり、受け取った妻の所得になる。4月に受け取った家賃は、後の月の分を含んでいても死亡前に受領済みなので最終申告に含める。3月に売却・決済した株式の譲渡益も死亡前に実現しているので最終申告に含める。死亡を理由に支払われる生命保険金は§101で総所得から除外され、誰の所得にもならない。",
+      "references": [
+        "IRC §691(a)(1)",
+        "IRC §101(a)(1)",
+        "Treas. Reg. §1.451-1(b)(1)"
+      ],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-045",
+      "topic": "Gross Income",
+      "subtopic": "Recipient of IRD gets no basis step-up",
+      "stem": "Annika, a cash-basis freelance designer, died in 2025. Her son Bastian inherited directly:\n\nReceivable for designs billed before death | $18,000\nStock: Annika's cost | $20,000\nStock: fair market value at death | $50,000\n\nIn 2025 he collected the receivable and sold the stock for $52,000. No estate tax was due. What is Bastian's 2025 gross income?",
+      "choices": [
+        { "label": "A", "text": "$2,000" },
+        { "label": "B", "text": "$20,000" },
+        { "label": "C", "text": "$32,000" },
+        { "label": "D", "text": "$50,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The unpaid receivable is income in respect of a decedent. Under §1014(c) it receives no step-up in basis, so Bastian includes the full $18,000 when he collects it. The stock does receive a basis equal to its $50,000 fair market value at death, so his gain is $52,000 − $50,000 = $2,000. Gross income = $18,000 + $2,000 = $20,000. Reporting only $2,000 treats the receivable as a tax-free inheritance with a stepped-up basis. $32,000 uses Annika's $20,000 cost for the stock and leaves out the receivable. $50,000 combines the carryover-basis gain of $32,000 with the $18,000 receivable.",
+      "explanationJa": "未回収の売掛金は被相続人所得（IRD）である。§1014(c)によりIRDには取得価額のステップアップがないので、Bastianは回収した$18,000の全額を所得に含める。株式は死亡時の時価$50,000が取得価額になるので、譲渡益は $52,000 − $50,000 = $2,000。総所得 = $18,000 + $2,000 = $20,000。$2,000だけとするのは、売掛金を非課税の相続財産として取得価額がステップアップすると扱った誤り。$32,000は株式にAnnikaの取得価額$20,000を使い、売掛金を落とした誤り。$50,000は引継ぎ価額での譲渡益$32,000に売掛金$18,000を足した誤り。",
+      "references": ["IRC §691(a)(1)", "IRC §1014(a)(1)", "IRC §1014(c)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-046",
+      "topic": "Deductions & QBI",
+      "subtopic": "Schedule 1 adjustment versus Schedule C expense",
+      "stem": "Corvin operates a landscaping business as a sole proprietor and has four employees. He is not eligible for any employer-subsidized health plan. Which of the following, paid this year, is deducted as an adjustment to income on Schedule 1 rather than as a business expense on Schedule C?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Health insurance premiums for Corvin's own policy"
+        },
+        {
+          "label": "B",
+          "text": "Group health insurance premiums for his employees"
+        },
+        {
+          "label": "C",
+          "text": "SIMPLE IRA matching contributions for his employees"
+        },
+        {
+          "label": "D",
+          "text": "The employer share of FICA tax on his employees' wages"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Health insurance for the self-employed owner is deducted under §162(l) as an adjustment to income on Schedule 1, not on Schedule C, so it does not reduce net earnings from self-employment. Premiums for employees' group health coverage, retirement contributions made for employees, and the employer share of FICA on employee wages are ordinary costs of employing others and are deducted on Schedule C.",
+      "explanationJa": "自営業者本人の健康保険料は§162(l)により Schedule 1 の所得調整（AGI前控除）として控除し、Schedule C には入れない。そのため自営業所得を減らさない。従業員の団体健康保険料、従業員のための退職拠出、従業員給与に対する事業主負担のFICA税は、人を雇うための通常の費用なので Schedule C で控除する。",
+      "references": ["IRC §162(l)(1)", "IRC §162(l)(4)", "IRC §62(a)(1)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-047",
+      "topic": "Deductions & QBI",
+      "subtopic": "Self-employment tax after correcting Schedule C",
+      "stem": "Wenonah's draft Schedule C for her sole proprietorship deducted every item below. Assume a 15.3% self-employment tax rate and earnings below the Social Security wage base.\n\nGross receipts | $180,000\nEmployee wages and employer payroll taxes | 64,000\nOther operating expenses | 36,000\nSEP contribution for Wenonah's account | 8,000\nWenonah's own health insurance | 7,000\n\nWhat is her correct self-employment tax?",
+      "choices": [
+        { "label": "A", "text": "$9,184" },
+        { "label": "B", "text": "$12,240" },
+        { "label": "C", "text": "$10,315" },
+        { "label": "D", "text": "$11,304" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "The SEP contribution for the owner's own account and the owner's own health insurance are adjustments on Schedule 1, not Schedule C expenses, and neither reduces net earnings from self-employment. Schedule C net profit = $180,000 − $64,000 − $36,000 = $80,000. Self-employment tax = $80,000 × 92.35% × 15.3% = $11,304. $9,184 follows the draft and deducts both owner items ($65,000 × 92.35% × 15.3%). $10,315 removes only the SEP contribution and still deducts the health insurance ($73,000 × 92.35% × 15.3%). $12,240 applies 15.3% to the full $80,000 without the 92.35% factor.",
+      "explanationJa": "本人口座へのSEP拠出と本人の健康保険料は Schedule 1 の所得調整で、Schedule C の経費ではない。どちらも自営業所得を減らさない。Schedule C の純利益 = $180,000 − $64,000 − $36,000 = $80,000。自営業税 = $80,000 × 92.35% × 15.3% = $11,304。$9,184は下書きのまま本人分2項目を両方差し引いた値（$65,000 × 92.35% × 15.3%）。$10,315はSEP拠出だけを戻し、健康保険料を差し引いたままにした値（$73,000 × 92.35% × 15.3%）。$12,240は92.35%を掛けずに$80,000全額へ15.3%を掛けた値。",
+      "references": ["IRC §1402(a)(12)", "IRC §162(l)(4)", "IRC §1401(a)-(b)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-048",
+      "topic": "Deductions & QBI",
+      "subtopic": "State and local tax limitation phase-down (2026)",
+      "stem": "For 2026, Gwendara, a single filer, itemizes. She paid $26,000 of state income tax and $12,500 of real property tax. Her modified AGI is $560,000. For 2026, the $40,400 limit is reduced by 30% of modified AGI over $505,000, but not below $10,000. Ignore other itemized deduction limits. What amount of these taxes may she deduct?",
+      "choices": [
+        { "label": "A", "text": "$23,900" },
+        { "label": "B", "text": "$10,000" },
+        { "label": "C", "text": "$22,000" },
+        { "label": "D", "text": "$38,500" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Reduction = 30% × ($560,000 − $505,000) = $16,500. Reduced limit = $40,400 − $16,500 = $23,900, which is above the $10,000 floor. Taxes paid = $26,000 + $12,500 = $38,500, so the deduction is the lower amount, $23,900. $38,500 compares the taxes paid with the unreduced $40,400 limit. $22,000 subtracts the reduction from the taxes paid instead of from the limit. $10,000 applies the floor even though the reduced limit stays above it.",
+      "explanationJa": "縮小額 = 30% × ($560,000 − $505,000) = $16,500。縮小後の上限 = $40,400 − $16,500 = $23,900 で、下限$10,000を上回る。支払税額 = $26,000 + $12,500 = $38,500 なので、控除額は小さいほうの$23,900。$38,500は支払額を縮小前の上限$40,400と比べた誤り。$22,000は縮小額を上限ではなく支払額から引いた誤り。$10,000は、縮小後の上限が下限を上回っているのに下限を適用した誤り。",
+      "references": ["IRC §164(b)(6)", "IRC §164(b)(7)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-049",
+      "topic": "Deductions & QBI",
+      "subtopic": "AGI of a sole proprietor with employees",
+      "stem": "Keiran, a sole proprietor, had the 2025 items below. Net profit already reflects all employee wages, employee health insurance, and employee SEP contributions. He has no other income and no access to an employer health plan.\n\nSchedule C net profit | $120,000\nSelf-employment tax | 16,956\nSEP contribution for Keiran | 15,000\nKeiran's own health insurance | 9,000\n\nWhat is his AGI?",
+      "choices": [
+        { "label": "A", "text": "$79,044" },
+        { "label": "B", "text": "$87,522" },
+        { "label": "C", "text": "$96,522" },
+        { "label": "D", "text": "$102,522" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The owner's adjustments to income are one-half of self-employment tax, his own SEP contribution, and his own self-employed health insurance. AGI = $120,000 − ($16,956 × 50%) − $15,000 − $9,000 = $120,000 − $8,478 − $15,000 − $9,000 = $87,522. The employee items are already in Schedule C and are not deducted again. $79,044 deducts the full self-employment tax instead of one-half. $96,522 leaves out the health insurance, which is an adjustment rather than an itemized deduction. $102,522 leaves out the owner's SEP contribution.",
+      "explanationJa": "事業主本人の所得調整は、自営業税の半額、本人分のSEP拠出、本人の自営業者健康保険料の3つ。AGI = $120,000 − ($16,956 × 50%) − $15,000 − $9,000 = $120,000 − $8,478 − $15,000 − $9,000 = $87,522。従業員分の項目は Schedule C に反映済みなので、再度差し引かない。$79,044は自営業税を半額でなく全額差し引いた誤り。$96,522は健康保険料を落とした誤り（項目別控除ではなく所得調整である）。$102,522は本人分のSEP拠出を落とした誤り。",
+      "references": ["IRC §62(a)(6)", "IRC §164(f)", "IRC §162(l)"],
+      "difficulty": "intermediate",
       "source": "Original - REG Practice"
     }
   ]

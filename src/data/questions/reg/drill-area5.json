@@ -2,7 +2,7 @@
   "id": "reg-drill-area5",
   "name": "New Drill: Entity Taxation",
   "topic": "New Drill: Entity Taxation",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "questions": [
     {
       "id": "reg-drill5-001",
@@ -829,6 +829,230 @@
         "Treas. Reg. §301.7701-2(a)"
       ],
       "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-035",
+      "topic": "S Corporations",
+      "subtopic": "Separately stated item: section 1231 gain",
+      "stem": "Marrowgate Inc., a calendar-year S corporation that sells restaurant equipment, had the items below this year. Which one is separately stated on Schedule K rather than included in ordinary business income?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Bonus depreciation claimed on its delivery trucks"
+        },
+        {
+          "label": "B",
+          "text": "Salary paid to its sole shareholder, who serves as an officer"
+        },
+        { "label": "C", "text": "Employer payroll taxes on all wages it paid" },
+        {
+          "label": "D",
+          "text": "Gain on land used for four years as its customer parking lot"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Land used in a trade or business and held more than one year is section 1231 property, and §1231 gains and losses are separately stated because each shareholder nets them with other §1231 items. Land is not depreciable, so no part of the gain is ordinary recapture. Bonus depreciation, like regular MACRS, is an ordinary business deduction. Reasonable compensation paid to a shareholder-employee is wages deducted in ordinary business income, and the payroll taxes on all wages are also ordinary deductions.",
+      "explanationJa": "事業用に1年超保有した土地は§1231資産で、§1231損益は株主が他の§1231項目と通算するため別記する。土地は減価償却しないので、通常所得となる償却の取戻しもない。ボーナス償却は通常のMACRSと同じく通常所得（OBI）で控除する。株主兼従業員への妥当な報酬は給与として OBI で控除し、すべての給与に対する給与税も OBI で控除する。",
+      "references": [
+        "IRC §1366(a)(1)(A)",
+        "IRC §1231(b)",
+        "Form 1120-S Instructions, Schedule K line 9"
+      ],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-036",
+      "topic": "Partnerships",
+      "subtopic": "Guaranteed payment deducted in ordinary business income",
+      "stem": "Brackenridge Partners, a consulting partnership, paid or incurred the items below this year. Which one is deducted in computing ordinary business income on page 1 of Form 1065?",
+      "choices": [
+        { "label": "A", "text": "A cash contribution to a public charity" },
+        {
+          "label": "B",
+          "text": "Interest on a loan used to buy investment stock"
+        },
+        {
+          "label": "C",
+          "text": "A guaranteed payment to a partner for managing daily operations"
+        },
+        {
+          "label": "D",
+          "text": "A section 179 expense election for office furniture"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A guaranteed payment for services is deductible by the partnership under §707(c) in computing ordinary business income, and it is also reported to the recipient partner as ordinary income. Charitable contributions are separately stated because limits apply at the partner level. Investment interest is separately stated because it is limited to each partner's net investment income. The §179 deduction is separately stated because the dollar limit applies to each partner.",
+      "explanationJa": "役務に対する保証給付は§707(c)によりパートナーシップの通常所得（OBI）の計算で控除し、受け取ったパートナーには通常所得として別に報告する。寄附金はパートナー段階で限度額があるので別記する。投資利息は各パートナーの純投資所得が上限なので別記する。§179控除は金額上限が各パートナーに適用されるので別記する。",
+      "references": [
+        "IRC §707(c)",
+        "IRC §702(a)",
+        "Form 1065 Instructions, line 10"
+      ],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-037",
+      "topic": "Partnerships",
+      "subtopic": "Computing ordinary business income",
+      "stem": "Tamarack Outfitters LP reports for 2025:\n\nSales | $600,000\nCost of goods sold | 310,000\nWages to employees | 90,000\nGuaranteed payment to a partner | 48,000\nRegular MACRS depreciation | 22,000\nSection 179 deduction | 15,000\nCharitable contributions | 5,000\nNet short-term capital loss | 4,000\nForeign income taxes paid | 2,000\n\nWhat is Tamarack's ordinary business income?",
+      "choices": [
+        { "label": "A", "text": "$130,000" },
+        { "label": "B", "text": "$115,000" },
+        { "label": "C", "text": "$178,000" },
+        { "label": "D", "text": "$104,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Ordinary business income = $600,000 − $310,000 − $90,000 − $48,000 − $22,000 = $130,000. Wages, the guaranteed payment, and regular MACRS depreciation are deducted in ordinary business income. The §179 deduction, charitable contributions, the capital loss, and foreign taxes are separately stated. $115,000 also deducts the §179 amount. $178,000 fails to deduct the guaranteed payment. $104,000 nets every listed item into ordinary business income.",
+      "explanationJa": "通常所得（OBI）= $600,000 − $310,000 − $90,000 − $48,000 − $22,000 = $130,000。従業員給与、保証給付、通常のMACRS償却は OBI で控除する。§179控除、寄附金、キャピタルロス、外国税は別記項目。$115,000は§179控除まで差し引いた誤り。$178,000は保証給付を控除しなかった誤り。$104,000は列挙した項目をすべて OBI に混ぜた誤り。",
+      "references": ["IRC §702(a)", "IRC §707(c)", "IRC §179(d)(8)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-038",
+      "topic": "S Corporations",
+      "subtopic": "Computing ordinary business income",
+      "stem": "Hollowmere Corp., an S corporation, reports for 2025:\n\nGross receipts | $820,000\nCost of goods sold | 450,000\nCompensation of officers | 95,000\nOther salaries and wages | 120,000\nPayroll taxes | 16,000\nMACRS depreciation, including bonus | 40,000\nSection 1231 loss | 12,000\nInvestment interest expense | 3,000\nDividends received | 7,000\n\nWhat is Hollowmere's ordinary business income?",
+      "choices": [
+        { "label": "A", "text": "$87,000" },
+        { "label": "B", "text": "$91,000" },
+        { "label": "C", "text": "$194,000" },
+        { "label": "D", "text": "$99,000" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Ordinary business income = $820,000 − $450,000 − $95,000 − $120,000 − $16,000 − $40,000 = $99,000. Officer compensation, other wages, payroll taxes, and MACRS depreciation including bonus depreciation are deducted in ordinary business income. The §1231 loss, investment interest, and dividends are separately stated. $87,000 also deducts the §1231 loss. $91,000 nets every listed item into ordinary business income. $194,000 treats officer compensation as a distribution instead of a deductible wage.",
+      "explanationJa": "通常所得（OBI）= $820,000 − $450,000 − $95,000 − $120,000 − $16,000 − $40,000 = $99,000。役員報酬、その他の給与、給与税、ボーナス償却を含むMACRS償却は OBI で控除する。§1231損失、投資利息、配当は別記項目。$87,000は§1231損失まで差し引いた誤り。$91,000は列挙した項目をすべて OBI に混ぜた誤り。$194,000は役員報酬を控除できる給与ではなく分配として扱った誤り。",
+      "references": ["IRC §1363(b)", "IRC §1366(a)(1)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-039",
+      "topic": "Partnerships",
+      "subtopic": "Correcting a draft ordinary business income figure",
+      "stem": "A reviewer finds that the draft 2025 Form 1065 of Saltmarsh Partners reports ordinary business income of $210,000. In computing it, the preparer deducted a $25,000 section 179 expense and $8,000 of charitable contributions, included an $11,000 net long-term capital gain, and did not deduct a $30,000 guaranteed payment to a partner for services. What is the corrected ordinary business income?",
+      "choices": [
+        { "label": "A", "text": "$158,000" },
+        { "label": "B", "text": "$202,000" },
+        { "label": "C", "text": "$213,000" },
+        { "label": "D", "text": "$232,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Remove the separately stated items from the draft and deduct the guaranteed payment: $210,000 + $25,000 + $8,000 − $11,000 − $30,000 = $202,000. The §179 expense and charitable contributions were wrongly deducted, so they are added back. The capital gain was wrongly included, so it is removed. The guaranteed payment is deductible in ordinary business income. $158,000 deducts the section 179 expense and the contributions a second time and adds the capital gain again, instead of reversing those three items. $213,000 leaves the capital gain in ordinary business income. $232,000 removes the separately stated items but does not deduct the guaranteed payment.",
+      "explanationJa": "下書きから別記項目を取り除き、保証給付を控除する。$210,000 + $25,000 + $8,000 − $11,000 − $30,000 = $202,000。§179控除と寄附金は誤って控除されていたので足し戻す。キャピタルゲインは誤って含まれていたので取り除く。保証給付は OBI で控除する。$158,000は§179控除と寄附金をもう一度差し引き、キャピタルゲインをもう一度加えた誤り（3項目を取り消す向きが逆）。$213,000はキャピタルゲインを OBI に残した誤り。$232,000は別記項目は取り除いたが保証給付を控除しなかった誤り。",
+      "references": ["IRC §702(a)", "IRC §707(c)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-040",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Form 1120 Schedule M-1 computation",
+      "stem": "Rowanbrook Corp., a C corporation, reports for 2025 the items below. The books defer the advance rent to 2026. Using Schedule M-1, what is taxable income before the NOL and special deductions?\n\nNet income per books | $300,000\nFederal income tax expense | 63,000\nMunicipal bond interest | 9,000\nFine paid to a state agency | 4,000\nBook depreciation | 25,000\nTax depreciation | 41,000\nRent for 2026 collected in Dec. 2025 | 12,000",
+      "choices": [
+        { "label": "A", "text": "$330,000" },
+        { "label": "B", "text": "$291,000" },
+        { "label": "C", "text": "$354,000" },
+        { "label": "D", "text": "$386,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Taxable income = $300,000 + $63,000 + $4,000 + $12,000 − $9,000 − ($41,000 − $25,000) = $354,000. Federal income tax expense and the government fine reduce book income but are not deductible, so they are added. Rent received in advance is taxable when received but deferred on the books, so it is added. Municipal bond interest is in book income but tax-exempt, so it is subtracted. Tax depreciation exceeds book depreciation by $16,000, so that excess is subtracted. $330,000 subtracts the advance rent. $386,000 adds the depreciation difference. $291,000 fails to add back federal income tax expense.",
+      "explanationJa": "課税所得 = $300,000 + $63,000 + $4,000 + $12,000 − $9,000 − ($41,000 − $25,000) = $354,000。連邦法人税費用と行政機関への罰金は帳簿利益を減らしているが損金にならないので加算する。前受家賃は受領時に課税されるが帳簿では繰り延べているので加算する。地方債利息は帳簿利益に入っているが非課税なので減算する。税務償却が帳簿償却を$16,000上回るので、その超過額を減算する。$330,000は前受家賃を減算した誤り。$386,000は償却差額を加算した誤り。$291,000は連邦法人税費用を加算しなかった誤り。",
+      "references": [
+        "IRC §103(a)",
+        "IRC §162(f)",
+        "IRC §275(a)(1)",
+        "Treas. Reg. §1.61-8(b)"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-041",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Form 1065 Schedule M-1 omissions",
+      "stem": "Kittering Partners' books deduct $30,000 of guaranteed payments to a partner for services and include $5,000 of municipal bond interest. On the draft Form 1065 Schedule M-1, the preparer left out both items. Compared with the correct amount, how does each omission affect the income on Schedule M-1, line 9?\n\nGuaranteed payments | Municipal bond interest",
+      "choices": [
+        { "label": "A", "text": "Understated | Overstated" },
+        { "label": "B", "text": "Overstated | Understated" },
+        { "label": "C", "text": "Understated | Understated" },
+        { "label": "D", "text": "Overstated | Overstated" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Guaranteed payments reduce book income but are part of the partners' income on Schedule K and in the Analysis of Net Income, so Schedule M-1 adds them. Leaving out an addition makes line 9 too low, so it is understated. Municipal bond interest is in book income but is reported as tax-exempt income rather than on Schedule K, lines 1 through 11, so Schedule M-1 subtracts it. Leaving out a subtraction makes line 9 too high, so it is overstated. The other combinations reverse one or both directions.",
+      "explanationJa": "保証給付は帳簿利益を減らしているが、Schedule K と Analysis of Net Income ではパートナーの所得の一部なので、Schedule M-1 で加算する。加算を漏らすと line 9 は低くなる（過少）。地方債利息は帳簿利益に入っているが、Schedule K の line 1〜11 ではなく非課税所得として報告するので、Schedule M-1 で減算する。減算を漏らすと line 9 は高くなる（過大）。他の組合せは、どちらか一方または両方の向きが逆。",
+      "references": [
+        "IRC §707(c)",
+        "IRC §103(a)",
+        "Form 1065 Instructions, Schedule M-1"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-042",
+      "topic": "C Corporations",
+      "subtopic": "Corporate capital loss and NOL carryover periods",
+      "stem": "Ironvale Corp., a C corporation, has both a net capital loss and a net operating loss for 2025. It is not a farming business or an insurance company. Which carryback and carryforward periods apply to each?\n\nNet capital loss | Net operating loss",
+      "choices": [
+        {
+          "label": "A",
+          "text": "No carryback, forward indefinitely | Back 3, forward 5"
+        },
+        {
+          "label": "B",
+          "text": "Back 3, forward 5 | No carryback, forward indefinitely"
+        },
+        {
+          "label": "C",
+          "text": "Back 2, forward 20 | No carryback, forward indefinitely"
+        },
+        { "label": "D", "text": "Back 3, forward 5 | Back 2, forward 20" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A corporation's net capital loss is carried back 3 years and forward 5 years, as a short-term capital loss, and can offset only capital gains. A net operating loss arising after 2020 cannot be carried back (other than farming losses and certain insurance company losses) and is carried forward indefinitely, with the deduction limited to 80% of taxable income computed without it. No carryback with an indefinite carryforward is the rule for an individual's capital loss, not a corporation's. Back 2 and forward 20 was the NOL rule for losses arising before 2018.",
+      "explanationJa": "法人の純キャピタルロスは3年繰戻し・5年繰越しで、短期キャピタルロスとして扱い、キャピタルゲインとしか相殺できない。2020年より後に生じたNOLは繰戻しができず（農業損失と一部の保険会社を除く）、無期限に繰り越す。控除はNOL控除前の課税所得の80%が上限。繰戻しなし・無期限繰越しは個人のキャピタルロスの扱いで、法人ではない。2年繰戻し・20年繰越しは2018年より前に生じたNOLの扱い。",
+      "references": ["IRC §1212(a)(1)", "IRC §172(b)(1)(A)", "IRC §172(a)(2)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-043",
+      "topic": "State & Local Tax",
+      "subtopic": "Double-weighted sales apportionment with allocated income",
+      "stem": "Larchmont Corp. has total taxable income of $1,500,000, including $100,000 of nonbusiness interest income allocated entirely to State R, its commercial domicile. State R apportions business income using a three-factor formula with a double-weighted sales factor. Larchmont's State R factors are property 20%, payroll 30%, and sales 40%. What is its State R taxable income?",
+      "choices": [
+        { "label": "A", "text": "$420,000" },
+        { "label": "B", "text": "$487,500" },
+        { "label": "C", "text": "$555,000" },
+        { "label": "D", "text": "$520,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Apportionment percentage = (20% + 30% + 40% × 2) ÷ 4 = 32.5%. Business income = $1,500,000 − $100,000 = $1,400,000. State R taxable income = $1,400,000 × 32.5% + $100,000 = $455,000 + $100,000 = $555,000. $487,500 applies 32.5% to total income without separating the allocated interest. $420,000 uses equal weights, (20% + 30% + 40%) ÷ 3 = 30%, and omits the allocated interest. $520,000 uses equal weights but adds back the allocated interest.",
+      "explanationJa": "配賦割合 = (20% + 30% + 40% × 2) ÷ 4 = 32.5%。事業所得 = $1,500,000 − $100,000 = $1,400,000。State R の課税所得 = $1,400,000 × 32.5% + $100,000 = $455,000 + $100,000 = $555,000。$487,500は帰属させる利息を分けずに総所得へ32.5%を掛けた誤り。$420,000は等分の重み（(20% + 30% + 40%) ÷ 3 = 30%）を使い、帰属させる利息も加えなかった誤り。$520,000は等分の重みを使い、利息は加えた誤り。",
+      "references": ["UDITPA §§4-9", "Multistate Tax Compact Art. IV"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-044",
+      "topic": "Partnerships",
+      "subtopic": "Partner's share of ordinary business income on Schedule K-1",
+      "stem": "Fernhill LLP reports for 2025 the items below. Ysolde, a 25% partner, received the guaranteed payment for services.\n\nSales less cost of goods sold | $400,000\nOperating expenses (wages, rent) | 210,000\nGuaranteed payment to Ysolde | 36,000\nSection 179 deduction | 20,000\nNet long-term capital gain | 14,000\n\nWhat is Ysolde's share of ordinary business income on Schedule K-1?",
+      "choices": [
+        { "label": "A", "text": "$37,000" },
+        { "label": "B", "text": "$47,500" },
+        { "label": "C", "text": "$74,500" },
+        { "label": "D", "text": "$38,500" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Ordinary business income = $400,000 − $210,000 − $36,000 = $154,000, and Ysolde's 25% share is $154,000 × 25% = $38,500. The guaranteed payment is deducted by the partnership and reported to Ysolde separately as a guaranteed payment, not as part of her share of ordinary business income. The §179 deduction and the capital gain are separately stated. $37,000 nets the §179 deduction and capital gain into ordinary business income. $47,500 does not deduct the guaranteed payment. $74,500 adds the full guaranteed payment to her 25% share.",
+      "explanationJa": "通常所得（OBI）= $400,000 − $210,000 − $36,000 = $154,000、Ysolde の25%持分は $154,000 × 25% = $38,500。保証給付はパートナーシップで控除し、Ysolde には OBI の持分とは別に保証給付として報告する。§179控除とキャピタルゲインは別記項目。$37,000は§179控除とキャピタルゲインを OBI に混ぜた誤り。$47,500は保証給付を控除しなかった誤り。$74,500は25%持分に保証給付の全額を足した誤り。",
+      "references": ["IRC §702(a)", "IRC §707(c)"],
+      "difficulty": "intermediate",
       "source": "Original - REG Practice"
     }
   ]
