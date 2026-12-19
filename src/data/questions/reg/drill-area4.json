@@ -2,7 +2,7 @@
   "id": "reg-drill-area4",
   "name": "New Drill: Individual Taxation",
   "topic": "New Drill: Individual Taxation",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "questions": [
     {
       "id": "reg-drill4-001",
@@ -1053,6 +1053,157 @@
       "explanationJa": "事業主本人の所得調整は、自営業税の半額、本人分のSEP拠出、本人の自営業者健康保険料の3つ。AGI = $120,000 − ($16,956 × 50%) − $15,000 − $9,000 = $120,000 − $8,478 − $15,000 − $9,000 = $87,522。従業員分の項目は Schedule C に反映済みなので、再度差し引かない。$79,044は自営業税を半額でなく全額差し引いた誤り。$96,522は健康保険料を落とした誤り（項目別控除ではなく所得調整である）。$102,522は本人分のSEP拠出を落とした誤り。",
       "references": ["IRC §62(a)(6)", "IRC §164(f)", "IRC §162(l)"],
       "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-050",
+      "topic": "Deductions & QBI",
+      "subtopic": "Charitable contributions of property and AGI limits (2025)",
+      "stem": "For 2025, Rowena, a single filer who itemizes, has AGI of $60,000 and made the gifts below to her church, a public charity. She makes no special elections.\n\nCash | $6,000\nStock held 3 years (basis $9,000) | FMV 25,000\nStock held 5 months (basis $2,500) | FMV 4,000\n\nWhat is her 2025 charitable contribution deduction?",
+      "choices": [
+        { "label": "A", "text": "$33,500" },
+        { "label": "B", "text": "$28,000" },
+        { "label": "C", "text": "$26,500" },
+        { "label": "D", "text": "$17,500" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Cash: $6,000, well within the 60% limit. Short-term stock is ordinary income property, so the deduction is its $2,500 basis, not its $4,000 FMV. Long-term stock is capital gain property deducted at its $25,000 FMV but limited to 30% × $60,000 = $18,000. Total = $6,000 + $2,500 + $18,000 = $26,500, which is within the overall 50% and 60% limits. The $7,000 excess of the long-term stock carries forward up to 5 years. $33,500 ignores the 30% limit on capital gain property. $28,000 deducts the short-term stock at FMV instead of basis. $17,500 deducts the long-term stock at its $9,000 basis, which happens only if the taxpayer elects to reduce the deduction to basis; she made no election.",
+      "explanationJa": "現金 $6,000 は60%の限度内。保有5か月の株式は普通所得資産なので、時価$4,000ではなく取得価額$2,500が控除額。保有3年の株式はキャピタルゲイン資産で時価$25,000で評価するが、30% × $60,000 = $18,000 が限度。合計 = $6,000 + $2,500 + $18,000 = $26,500 で、全体の50%・60%限度にも収まる。長期保有株式の超過分$7,000は最長5年繰り越す。$33,500はキャピタルゲイン資産の30%限度を無視した誤り。$28,000は短期保有株式を取得価額ではなく時価で控除した誤り。$17,500は長期保有株式を取得価額$9,000で控除した誤りで、これは取得価額に減額する選択をした場合だけの扱い（本問は選択なし）。",
+      "references": [
+        "IRC §170(b)(1)(C)",
+        "IRC §170(b)(1)(G)",
+        "IRC §170(e)(1)(A)",
+        "IRC §170(d)(1)"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-051",
+      "topic": "Deductions & QBI",
+      "subtopic": "0.5% floor on individual charitable contributions (2026)",
+      "stem": "For 2026, Delphine, a single filer, itemizes deductions. Her AGI, which equals her contribution base, is $180,000, and her top marginal rate is 32%. Her only charitable gift in 2026 was $7,500 of cash to a public charity. For 2026, individual contributions are deductible only to the extent they exceed 0.5% of the contribution base. Ignore other limitations. What is her charitable deduction?",
+      "choices": [
+        { "label": "A", "text": "$6,600" },
+        { "label": "B", "text": "$7,500" },
+        { "label": "C", "text": "$5,700" },
+        { "label": "D", "text": "$7,600" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Floor = 0.5% × $180,000 = $900. Deduction = $7,500 − $900 = $6,600. The $7,500 is well below the 60% AGI limit for cash, so no other limit applies. $7,500 ignores the 0.5% floor that applies beginning in 2026. $5,700 uses a 1% floor, which is the corporate floor, not the individual floor. $7,600 adds the $1,000 deduction for cash gifts by taxpayers who do not itemize; that deduction is unavailable to a taxpayer who itemizes.",
+      "explanationJa": "下限 = 0.5% × $180,000 = $900。控除額 = $7,500 − $900 = $6,600。$7,500は現金寄附の60%限度を大きく下回るので、他の限度はかからない。$7,500は2026年から適用される0.5%の下限を無視した誤り。$5,700は法人の1%下限を使った誤り（個人は0.5%）。$7,600は項目別控除をしない人向けの現金寄附控除$1,000を足した誤りで、項目別控除をする人は使えない。",
+      "references": ["IRC §170(b)(1)(I)", "IRC §170(b)(1)(G)", "IRC §170(p)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-052",
+      "topic": "Loss Limitations",
+      "subtopic": "Section 1244 loss limit on a joint return",
+      "stem": "In 2026, Anselm and Priya, who file jointly, sold for $15,000 stock that Anselm bought directly from a qualifying small business corporation for $145,000. The stock meets all Section 1244 requirements. Their only other capital transaction was a $12,000 long-term capital gain. What ordinary loss and what capital loss deduction do they report for 2026?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$130,000 ordinary loss; $0 capital loss deduction"
+        },
+        {
+          "label": "B",
+          "text": "$50,000 ordinary loss; $3,000 capital loss deduction"
+        },
+        {
+          "label": "C",
+          "text": "$100,000 ordinary loss; $18,000 capital loss deduction"
+        },
+        {
+          "label": "D",
+          "text": "$100,000 ordinary loss; $3,000 capital loss deduction"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Loss = $145,000 − $15,000 = $130,000. On a joint return, Section 1244 ordinary loss is limited to $100,000 per year, even though only one spouse owned the stock. The remaining $30,000 is a capital loss. Netting with the $12,000 gain leaves an $18,000 net capital loss, of which $3,000 is deductible; $15,000 carries forward. $130,000 ignores the annual ordinary loss limit. $50,000 uses the limit for an unmarried taxpayer. An $18,000 capital loss deduction ignores the $3,000 annual limit on net capital losses.",
+      "explanationJa": "損失 = $145,000 − $15,000 = $130,000。夫婦合算申告では、株式を持っていたのが一方の配偶者だけでも、§1244の通常損失は年$100,000が限度。残りの$30,000はキャピタルロス。$12,000の利益と相殺すると純キャピタルロスは$18,000で、控除できるのは$3,000、$15,000は繰越。$130,000は通常損失の年間限度を無視した誤り。$50,000は単身者の限度を使った誤り。キャピタルロス控除$18,000は純キャピタルロスの年$3,000限度を無視した誤り。",
+      "references": [
+        "IRC §1244(a)",
+        "IRC §1244(b)",
+        "IRC §1211(b)",
+        "IRC §1212(b)"
+      ],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-053",
+      "topic": "Loss Limitations",
+      "subtopic": "Worthless securities and non-original-issue stock",
+      "stem": "On September 10, 2025, Corwin, an individual investor, paid $40,000 to the founder of Lattice Corp. for some of the founder's shares. Lattice is a small business corporation whose stock qualified under Section 1244 when originally issued. In March 2026, the shares became wholly worthless. How should Corwin treat the loss for 2026?",
+      "choices": [
+        { "label": "A", "text": "As a $40,000 ordinary loss" },
+        { "label": "B", "text": "As a $40,000 long-term capital loss" },
+        { "label": "C", "text": "As a $40,000 short-term capital loss" },
+        { "label": "D", "text": "As no loss until the shares are sold" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A security that becomes worthless during the year is treated as sold for $0 on the last day of that taxable year, December 31, 2026. Corwin held the shares from September 10, 2025, to December 31, 2026, more than one year, so the $40,000 loss is long-term capital loss. An ordinary loss is wrong because Section 1244 applies only to the original holder to whom the corporation issued the stock; Corwin bought from the founder. A short-term capital loss measures the holding period to the March 2026 date of worthlessness instead of year-end. No sale is needed; worthlessness itself triggers the deemed sale.",
+      "explanationJa": "年中に無価値となった有価証券は、その課税年度の末日（2026年12月31日）に$0で売却したものとみなす。保有期間は2025年9月10日から2026年12月31日までで1年を超えるため、$40,000は長期キャピタルロス。通常損失とするのは誤りで、§1244は会社から直接発行を受けた当初の保有者にしか適用されず、Corwin は創業者から買い取っている。短期キャピタルロスは、保有期間を年末ではなく無価値になった2026年3月で区切った誤り。売却しなくても、無価値になったこと自体でみなし売却が生じる。",
+      "references": [
+        "IRC §165(g)(1)",
+        "IRC §1244(a)",
+        "Treas. Reg. §1.1244(a)-1(b)"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-054",
+      "topic": "Deductions & QBI",
+      "subtopic": "Investment interest expense rules",
+      "stem": "Which statement about an individual's deduction for investment interest expense for 2026 is correct?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Tax-exempt municipal bond interest is included in net investment income."
+        },
+        {
+          "label": "B",
+          "text": "Investment interest that exceeds net investment income carries forward indefinitely."
+        },
+        {
+          "label": "C",
+          "text": "Qualified dividends are included in investment income and still taxed at preferential rates."
+        },
+        {
+          "label": "D",
+          "text": "Investment interest that exceeds net investment income carries forward for 5 years."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The deduction for investment interest is limited to net investment income, and the disallowed amount is treated as investment interest paid in the next year, with no time limit. Municipal bond interest is excluded from gross income, so it is not investment income. Qualified dividends and net capital gain count as investment income only if the taxpayer elects to include them, and the amount elected loses the preferential rate. A 5-year limit applies to charitable contribution carryovers, not to investment interest.",
+      "explanationJa": "投資利息の控除は純投資所得が限度で、控除できなかった額は翌年に支払った投資利息とみなされ、期限なく繰り越せる。地方債の利子は総所得から除外されるので投資所得に入らない。適格配当と純キャピタルゲインは、納税者が選択した場合に限り投資所得に入り、選択した分は優遇税率を失う。5年の期限は寄附金の繰越の話で、投資利息には無い。",
+      "references": ["IRC §163(d)(1)", "IRC §163(d)(2)", "IRC §163(d)(4)(B)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill4-055",
+      "topic": "Deductions & QBI",
+      "subtopic": "Election to treat net capital gain as investment income",
+      "stem": "For 2026, Ingrid, who itemizes, had $2,000 of taxable bond interest and a $10,000 net capital gain from stock sales. She paid $8,000 of investment interest and has a $1,500 investment interest carryforward from 2025. She has no investment expenses. She elects to treat just enough net capital gain as investment income to deduct all of her investment interest. How much net capital gain remains eligible for preferential rates?",
+      "choices": [
+        { "label": "A", "text": "$2,500" },
+        { "label": "B", "text": "$4,000" },
+        { "label": "C", "text": "$10,000" },
+        { "label": "D", "text": "$500" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Investment interest to deduct = $8,000 + $1,500 carryforward = $9,500. Investment income without the election = $2,000, so she must elect $9,500 − $2,000 = $7,500 of net capital gain. Gain still taxed at preferential rates = $10,000 − $7,500 = $2,500. $4,000 leaves out the carryforward ($10,000 − ($8,000 − $2,000)). $10,000 assumes the elected gain keeps the preferential rate. $500 forgets that the $2,000 of bond interest already supports part of the deduction ($10,000 − $9,500).",
+      "explanationJa": "控除したい投資利息 = $8,000 + 繰越 $1,500 = $9,500。選択前の投資所得は$2,000なので、純キャピタルゲインから選択すべき額は $9,500 − $2,000 = $7,500。優遇税率が残る利益 = $10,000 − $7,500 = $2,500。$4,000は繰越額を落とした誤り（$10,000 − ($8,000 − $2,000)）。$10,000は選択した利益にも優遇税率が残るとした誤り。$500は債券利子$2,000がすでに控除の一部を支えていることを忘れた誤り（$10,000 − $9,500）。",
+      "references": [
+        "IRC §163(d)(1)",
+        "IRC §163(d)(2)",
+        "IRC §163(d)(4)(B)",
+        "IRC §1(h)(2)"
+      ],
+      "difficulty": "advanced",
       "source": "Original - REG Practice"
     }
   ]

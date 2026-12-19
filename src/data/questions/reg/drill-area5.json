@@ -2,7 +2,7 @@
   "id": "reg-drill-area5",
   "name": "New Drill: Entity Taxation",
   "topic": "New Drill: Entity Taxation",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "questions": [
     {
       "id": "reg-drill5-001",
@@ -1052,6 +1052,205 @@
       "explanation": "Ordinary business income = $400,000 − $210,000 − $36,000 = $154,000, and Ysolde's 25% share is $154,000 × 25% = $38,500. The guaranteed payment is deducted by the partnership and reported to Ysolde separately as a guaranteed payment, not as part of her share of ordinary business income. The §179 deduction and the capital gain are separately stated. $37,000 nets the §179 deduction and capital gain into ordinary business income. $47,500 does not deduct the guaranteed payment. $74,500 adds the full guaranteed payment to her 25% share.",
       "explanationJa": "通常所得（OBI）= $400,000 − $210,000 − $36,000 = $154,000、Ysolde の25%持分は $154,000 × 25% = $38,500。保証給付はパートナーシップで控除し、Ysolde には OBI の持分とは別に保証給付として報告する。§179控除とキャピタルゲインは別記項目。$37,000は§179控除とキャピタルゲインを OBI に混ぜた誤り。$47,500は保証給付を控除しなかった誤り。$74,500は25%持分に保証給付の全額を足した誤り。",
       "references": ["IRC §702(a)", "IRC §707(c)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-045",
+      "topic": "Partnerships",
+      "subtopic": "Loss limited to basis increased by share of recourse debt",
+      "stem": "Quillon, a 40% general partner in Ashbury Partners, materially participates and bears 40% of its recourse debt. Her January 1, 2026, basis was $6,000. In 2026, Ashbury took out a $25,000 recourse bank loan still unpaid at year-end, distributed $3,000 cash to her, and had a $60,000 ordinary loss. Ignore at-risk, passive activity, and excess business loss rules. What loss may Quillon deduct?",
+      "choices": [
+        { "label": "A", "text": "$3,000" },
+        { "label": "B", "text": "$13,000" },
+        { "label": "C", "text": "$16,000" },
+        { "label": "D", "text": "$24,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Quillon's share of the new recourse loan is $25,000 × 40% = $10,000, which is treated as a cash contribution and increases her basis. Basis is adjusted for increases and distributions before the loss limit is applied: $6,000 + $10,000 − $3,000 = $13,000. Her $24,000 share of the loss ($60,000 × 40%) is deductible only to the extent of $13,000; basis cannot go below zero, and the remaining $11,000 is suspended and carried forward. $3,000 ignores her share of the partnership liability. $16,000 ignores the cash distribution, which reduces basis before the loss is tested. $24,000 deducts the full share and would drive basis below zero.",
+      "explanationJa": "新しいリコース借入のQuillon持分は $25,000 × 40% = $10,000 で、現金出資とみなされ basis を増やす。損失の上限を判定する前に、増加項目と分配で basis を調整する：$6,000 + $10,000 − $3,000 = $13,000。損失持分 $24,000（$60,000 × 40%）のうち控除できるのは $13,000 まで。basis は0未満にならず、残り $11,000 は停止損失として翌年以降へ繰り越す。$3,000はパートナーシップ負債の持分を basis に加えなかった誤り。$16,000は損失判定の前に basis を減らす現金分配を無視した誤り。$24,000は損失持分を全額控除し、basis をマイナスにしてしまう誤り。",
+      "references": [
+        "IRC §704(d)",
+        "IRC §752(a)",
+        "IRC §705(a)",
+        "Treas. Reg. §1.704-1(d)(2)"
+      ],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-046",
+      "topic": "Partnerships",
+      "subtopic": "Use of suspended partnership loss carryforward",
+      "stem": "Tobiah owns 25% of Marlowe LLC, taxed as a partnership, and materially participates. Marlowe has no liabilities. His basis on January 1, 2025, was $5,000, and his share of Marlowe's 2025 ordinary loss was $20,000. For 2026, his share of ordinary income is $12,000, and Marlowe distributed $2,000 cash to him. Ignore the at-risk, passive activity, and excess business loss rules.\n\nLoss deducted for 2026 from the 2025 carryforward | Basis at end of 2026",
+      "choices": [
+        { "label": "A", "text": "$12,000 | $0" },
+        { "label": "B", "text": "$15,000 | ($5,000)" },
+        { "label": "C", "text": "$0 | $10,000" },
+        { "label": "D", "text": "$10,000 | $0" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "2025: Tobiah deducts $5,000 of his $20,000 share (limited to basis), basis falls to $0, and $15,000 is suspended. 2026: basis is first increased by the $12,000 income and reduced by the $2,000 distribution, giving $10,000. The suspended loss is then deductible up to that basis, so $10,000 is deducted, basis ends at $0, and $5,000 remains suspended. $12,000 | $0 applies the loss before the distribution, which reverses the required order. $15,000 | ($5,000) deducts the whole carryforward and lets basis go negative, which is not allowed. $0 | $10,000 treats the excess loss as lost instead of carried forward.",
+      "explanationJa": "2025年：損失持分 $20,000 のうち basis の $5,000 まで控除し、basis は $0、$15,000 が停止損失になる。2026年：まず所得 $12,000 で basis を増やし、分配 $2,000 で減らして $10,000。そのうえで停止損失をこの basis まで控除するので $10,000 を控除し、期末 basis は $0、$5,000 は引き続き繰越。$12,000 | $0 は分配より先に損失を当てた誤り（順序が逆）。$15,000 | ($5,000) は繰越損失を全額控除し basis をマイナスにした誤り。$0 | $10,000 は超過損失が繰り越されず消えると考えた誤り。",
+      "references": [
+        "IRC §704(d)",
+        "IRC §705(a)",
+        "Treas. Reg. §1.704-1(d)(1)",
+        "Treas. Reg. §1.704-1(d)(2)"
+      ],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-047",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Bad debt allowance versus direct write-off on Schedule M-1",
+      "stem": "Tamsworth Corp., an accrual-method C corporation, uses the allowance method for financial reporting. Its 2026 bad debt expense per books is $610,000, and receivables actually written off as worthless in 2026 total $540,000, with no recoveries. How should Tamsworth treat bad debts in reconciling book income to taxable income on Schedule M-1?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Add $70,000 to book income as a temporary difference"
+        },
+        {
+          "label": "B",
+          "text": "Subtract $70,000 from book income as a temporary difference"
+        },
+        {
+          "label": "C",
+          "text": "Add $70,000 to book income as a permanent difference"
+        },
+        {
+          "label": "D",
+          "text": "Make no adjustment because the book expense is deductible"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "For tax purposes a C corporation deducts business bad debts only when specific accounts become worthless (direct write-off method), so the tax deduction is $540,000. Book expense of $610,000 exceeds the tax deduction by $70,000, so $70,000 is added back to book income. The difference reverses when the reserved accounts are later written off, so it is temporary. Subtracting $70,000 reverses the direction; that would apply only if write-offs exceeded the book provision. Calling it permanent is wrong because the same receivables are eventually deducted. Making no adjustment is wrong because the reserve (allowance) method is not allowed for tax.",
+      "explanationJa": "税務では、C法人の事業上の貸倒れは個別の債権が回収不能になった時点でのみ損金になる（直接償却法）ので、税務上の損金は $540,000。帳簿の費用 $610,000 は税務上の損金を $70,000 上回るので、$70,000 を帳簿利益に加算する。引当てた債権が後に償却されれば解消するので一時差異。$70,000 を減算するのは方向が逆で、償却額が帳簿の繰入額を上回る場合の処理。永久差異とするのは誤りで、同じ債権がいずれ損金になる。調整不要とするのは誤りで、税務では引当金（貸倒引当金）方式は認められない。",
+      "references": ["IRC §166(a)", "IRC §6012", "Form 1120 Schedule M-1"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-048",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Tax deduction for warranty reserve equals payments",
+      "stem": "Pellham Appliance Corp., an accrual-method C corporation, records a warranty liability. Its credit balance was $80,000 on January 1, 2026, and $61,000 on December 31, 2026. Pellham accrued $52,000 of estimated warranty expense in 2026, and all reductions of the liability were repair payments to customers. What warranty expense may Pellham deduct for 2026?",
+      "choices": [
+        { "label": "A", "text": "$52,000" },
+        { "label": "B", "text": "$19,000" },
+        { "label": "C", "text": "$71,000" },
+        { "label": "D", "text": "$33,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "For warranty liabilities, economic performance occurs only as payment is made, so the deduction equals the warranty costs actually paid. Payments = beginning balance + accrual − ending balance = $80,000 + $52,000 − $61,000 = $71,000. On Schedule M-1, $19,000 ($71,000 − $52,000) is subtracted from book income. $52,000 is the book accrual, which is not deductible as estimated. $19,000 is only the decrease in the liability (the M-1 adjustment), not the deduction. $33,000 subtracts the decrease in the liability from the accrual instead of adding it.",
+      "explanationJa": "製品保証の債務は支払った時点で経済的履行があったとされるので、損金は実際に支払った保証費用になる。支払額 = 期首残高 + 繰入額 − 期末残高 = $80,000 + $52,000 − $61,000 = $71,000。Schedule M-1 では $19,000（$71,000 − $52,000）を帳簿利益から減算する。$52,000は帳簿の見積繰入額で、見積りのままでは損金にならない。$19,000は引当金の減少額（M-1 の調整額）で、損金額そのものではない。$33,000は引当金の減少額を繰入額に足すべきところを引いた誤り。",
+      "references": ["IRC §461(h)", "Treas. Reg. §1.461-4(g)(5)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-049",
+      "topic": "S Corporations",
+      "subtopic": "Form 2553 deadline and effective year of a late S election",
+      "stem": "Kestrel Fabrication Inc., a calendar-year C corporation operating since 2022, filed Form 2553 on April 10, 2026, with written consents signed by all of its shareholders. Kestrel meets every S corporation eligibility requirement throughout 2026 and 2027, and it does not request relief for a late election. When does Kestrel's S corporation status first take effect?",
+      "choices": [
+        { "label": "A", "text": "January 1, 2026" },
+        { "label": "B", "text": "April 10, 2026" },
+        {
+          "label": "C",
+          "text": "Never, because the election was filed after the deadline"
+        },
+        { "label": "D", "text": "January 1, 2027" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "To be effective for the current tax year, Form 2553 must be filed no later than the 15th day of the third month of that year (2 months and 15 days after it begins; March 15 for a calendar-year corporation), and every shareholder must consent. Kestrel's shareholders all consented, but the April 10, 2026 filing is after the 2026 deadline, so the election is treated as made for the following tax year and takes effect January 1, 2027. January 1, 2026 would be correct only if the form had been filed by the deadline (or late-election relief were granted). April 10, 2026 is wrong because an S election takes effect at the beginning of a tax year, not on the filing date. A late filing does not void the election; it simply applies to the next tax year, so no new form is needed.",
+      "explanationJa": "当年度から有効にするには、Form 2553 をその課税年度の3か月目の15日（開始から2か月15日以内。暦年法人なら3月15日）までに提出し、かつ株主全員が同意する必要がある。Kestrel は株主全員が同意しているが、2026年4月10日の提出は2026年度の期限後なので、選択は翌課税年度について行ったものとみなされ、2027年1月1日から有効になる。2026年1月1日は期限内に提出していた場合（または期限後選択の救済が認められた場合）に正しい。2026年4月10日は誤りで、S選択は提出日ではなく課税年度の初日から有効になる。期限後の提出でも選択は無効にならず、翌年度に適用されるだけなので、再提出は不要。",
+      "references": ["IRC §1362(a)(2)", "IRC §1362(b)(1)", "IRC §1362(b)(3)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-050",
+      "topic": "S Corporations",
+      "subtopic": "Revocation consent and five-year wait to reelect",
+      "stem": "Corvale Inc., a calendar-year S corporation, revoked its S election effective January 1, 2024. Shareholders owning 70% of the outstanding shares consented to the revocation; the others objected. Corvale has not requested IRS consent to an early reelection. Which statement is correct?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "The revocation is valid, and the earliest year Corvale can again be an S corporation begins January 1, 2029."
+        },
+        {
+          "label": "B",
+          "text": "The revocation is valid, and the earliest year Corvale can again be an S corporation begins January 1, 2028."
+        },
+        {
+          "label": "C",
+          "text": "The revocation is invalid because shareholders owning all of the shares must consent, so Corvale is still an S corporation."
+        },
+        {
+          "label": "D",
+          "text": "The revocation is valid, and Corvale may reelect for any later year because the waiting period applies only to involuntary terminations."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A revocation needs the consent of shareholders holding more than one-half of the shares, so 70% is enough. After a termination, including a voluntary revocation, the corporation cannot make a new election for any tax year before its fifth tax year beginning after the first tax year for which the termination is effective, unless the IRS consents. The first such year is 2024; the fifth tax year beginning after it is 2029 (2025, 2026, 2027, 2028, 2029). January 1, 2028 counts 2024 itself as the first of the five years. Unanimous consent is required to make an election, not to revoke one. The five-year rule covers revocations as well as terminations caused by failing the eligibility rules.",
+      "explanationJa": "S選択の撤回には、株式の過半（2分の1超）を保有する株主の同意が必要で、70% で足りる。撤回による任意の終了を含め、終了後は、終了が有効となった最初の課税年度の後に始まる5番目の課税年度より前の年度について、IRS の同意がない限り再選択できない。最初の年度は2024年で、その後に始まる5番目の課税年度は2029年（2025・2026・2027・2028・2029）。2028年1月1日は2024年自体を5年の1年目に数えた誤り。全員の同意が必要なのは選択の時であり、撤回ではない。5年ルールは要件違反による終了だけでなく撤回にも適用される。",
+      "references": ["IRC §1362(d)(1)(B)", "IRC §1362(g)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-051",
+      "topic": "C Corporations",
+      "subtopic": "Accrued expenses owed to related cash-method payees",
+      "stem": "Brookhurst Corp., an accrual-method calendar-year C corporation that is not a personal service corporation, had the items below accrued and unpaid at December 31, 2026. All were paid on February 15, 2027, and every payee uses the cash method.\n\nBonus to Adair (owns 60% of the stock) | $40,000\nBonus to unrelated employee (no stock) | 25,000\nInterest owed to Adair's brother (no stock) | 6,000\n\nWhat amount of these items may Brookhurst deduct for 2026?",
+      "choices": [
+        { "label": "A", "text": "$71,000" },
+        { "label": "B", "text": "$31,000" },
+        { "label": "C", "text": "$25,000" },
+        { "label": "D", "text": "$65,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Under §267(a)(2), an accrual-method payer cannot deduct an amount owed to a related cash-method payee until the payee includes it in income. Adair owns more than 50% of the stock, so her $40,000 bonus is deductible in 2027. Adair's brother constructively owns her 60% under the family attribution rules, so he is also related and the $6,000 interest is deductible in 2027. The unrelated employee's bonus, paid within 2½ months after year-end, is deductible in 2026: $25,000. $71,000 ignores §267(a)(2) entirely. $31,000 treats the brother as unrelated because he owns no stock directly. $65,000 assumes the 2½-month rule for compensation overrides §267(a)(2) for Adair's bonus.",
+      "explanationJa": "§267(a)(2) により、発生主義の支払者は現金主義の関連者に対する未払額を、相手が所得に算入するまで損金にできない。Adair は株式の50%超を保有するので、$40,000 の賞与は2027年の損金。Adair の兄弟は家族のみなし保有で Adair の60%を保有するとみなされ関連者になるので、$6,000 の利息も2027年の損金。関連のない従業員の賞与は期末から2か月半以内に支払われたので2026年に損金算入でき、$25,000。$71,000は§267(a)(2)を無視した誤り。$31,000は直接株式を持たない兄弟を関連者でないとした誤り。$65,000は報酬の2か月半ルールが Adair の賞与についても§267(a)(2)に優先すると考えた誤り。",
+      "references": [
+        "IRC §267(a)(2)",
+        "IRC §267(b)(2)",
+        "IRC §267(c)(2)",
+        "IRC §267(c)(4)",
+        "IRC §404(a)(5)"
+      ],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-drill5-052",
+      "topic": "C Corporations",
+      "subtopic": "Accrued bonus to employee-owner of a personal service corporation",
+      "stem": "Halverson Design Group, an accrual-method calendar-year personal service corporation, accrued a $30,000 bonus on December 31, 2026, for Priya, a cash-method architect it employs who owns 12% of its stock. No other stock is attributed to Priya. The bonus was paid on February 5, 2027. In which year may Halverson deduct the bonus?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "2026, because the bonus was paid within 2½ months after year-end"
+        },
+        {
+          "label": "B",
+          "text": "2027, the year Priya includes the bonus in her income"
+        },
+        {
+          "label": "C",
+          "text": "2026, because Priya does not own more than 50% of the stock"
+        },
+        {
+          "label": "D",
+          "text": "Never, because a bonus paid to a shareholder is a dividend"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "For §267(a)(2), a personal service corporation and any employee-owner are treated as related, regardless of the more-than-50% test. An employee-owner is an employee who owns more than 10% of the stock on any day of the year, so Priya (12%) qualifies. The accrued bonus is therefore deductible only in 2027, when Priya includes it in income. The 2½-month rule for accrued compensation does not override the related-party matching rule. The more-than-50% test applies to ordinary corporations, not to a personal service corporation and its employee-owners. Reasonable compensation for services is deductible; nothing in the facts makes it a dividend.",
+      "explanationJa": "§267(a)(2) では、人的役務法人（PSC）とその employee-owner は、50%超基準にかかわらず関連者として扱われる。employee-owner とは年度中のいずれかの日に株式の10%超を保有する従業員で、12%の Priya は該当する。したがって未払賞与は、Priya が所得に算入する2027年にしか損金にならない。未払報酬の2か月半ルールは関連者の対応ルールに優先しない。50%超基準は通常の法人に適用されるもので、PSC と employee-owner の間には適用されない。役務に対する相当な報酬は損金になり、配当とみなす事実は問題文にない。",
+      "references": ["IRC §267(a)(2)", "IRC §269A(b)(2)", "IRC §441(i)(2)"],
       "difficulty": "intermediate",
       "source": "Original - REG Practice"
     }
