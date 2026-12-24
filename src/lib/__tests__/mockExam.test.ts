@@ -185,16 +185,16 @@ describe("buildMockExam（REG）", () => {
 })
 
 describe("buildFreshMockExam（REG初見模試）", () => {
-  it("未解答の専用問題144問を、36問×4回に余りなく重複なく使い切る（配分は A・B 交互）", () => {
+  it("未解答の専用問題180問を、36問×5回に余りなく重複なく使い切る（配分は A・B 交互）", () => {
     const freshIds = new Set(
       regFreshMockQuestionSets.flatMap(({ set }) => set.questions.map((q) => q.id)),
     )
-    expect(freshIds.size).toBe(144)
-    expect(countFreshMockRuns(new Set(), "REG")).toBe(4)
+    expect(freshIds.size).toBe(180)
+    expect(countFreshMockRuns(new Set(), "REG")).toBe(5)
     const attempted = new Set<string>()
     const quotasUsed: string[] = []
-    for (let run = 0; run < 4; run++) {
-      expect(countFreshMockRuns(attempted, "REG")).toBe(4 - run)
+    for (let run = 0; run < 5; run++) {
+      expect(countFreshMockRuns(attempted, "REG")).toBe(5 - run)
       const exam = buildFreshMockExam(attempted, "REG")!
       expect(exam).toHaveLength(36)
       const byArea: Record<string, number> = {}
@@ -206,12 +206,12 @@ describe("buildFreshMockExam（REG初見模試）", () => {
       quotasUsed.push(JSON.stringify(Object.entries(byArea).sort()))
       for (const { question } of exam) attempted.add(question.id)
     }
-    expect(attempted.size).toBe(144)
+    expect(attempted.size).toBe(180)
     expect(new Set(quotasUsed).size).toBe(2)
     expect(buildFreshMockExam(attempted, "REG")).toBeNull()
   })
 
-  it("旧72問の初見模試を1回解いた後でも、残り72問を36問×2回で使い切れる", () => {
+  it("旧72問の初見模試を1回解いた後でも、残り108問を36問×3回で使い切れる", () => {
     // 旧仕様で1回目（72問・配分11/14/7/19/21）を解いた状態を再現する
     const attempted = new Set<string>()
     const quota: Record<string, number> = { I: 11, II: 14, III: 7, IV: 19, V: 21 }
@@ -223,7 +223,7 @@ describe("buildFreshMockExam（REG初見模試）", () => {
       }
     }
     expect(attempted.size).toBe(72)
-    expect(countFreshMockRuns(attempted, "REG")).toBe(2)
+    expect(countFreshMockRuns(attempted, "REG")).toBe(3)
   })
 })
 

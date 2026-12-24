@@ -1,0 +1,893 @@
+[
+  {
+    "id": "reg-tbs-aaa-001",
+    "subject": "REG",
+    "topic": "Entity Taxation",
+    "title": "S Corporation Items and the Accumulated Adjustments Account",
+    "scenario": "Reyes is the sole shareholder of Alder Corp., a calendar-year corporation that was a C corporation before it elected S status. **Exhibit 1** shows Alder's balances at January 1, 2025, and its 2025 activity. Reyes's stock basis is greater than all of the amounts shown. Alder makes no elections regarding the source of its distributions and has no previously taxed income. Alder owes no corporate-level tax for 2025.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Alder Corp. Balances and 2025 Activity",
+        "content": "| Item | Amount |\n| --- | --- |\n| AAA, January 1, 2025 | $20,000 |\n| Accumulated E&P from C corporation years | $30,000 |\n| Ordinary business income | $45,000 |\n| Net long-term capital gain | $6,000 |\n| Tax-exempt interest income | $4,000 |\n| Section 179 deduction | $12,000 |\n| Fine paid to a city | $2,000 |\n| Charitable contributions | $3,000 |\n| Cash distributions to Reyes | $62,000 |\n\nOrdinary business income does not include any of the other items listed. No expenses relate to the tax-exempt interest. The Section 179 deduction is allowed in full."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Effect on the AAA",
+        "instruction": "For the first six rows, enter the effect of each 2025 item on Alder's accumulated adjustments account (AAA). Enter increases as positive numbers and decreases as negative numbers. If an item has no effect, enter a zero (0). In the last two rows, enter the AAA available for distributions (after the 2025 items but before the distributions) and the amount of the distributions that Reyes reports as dividend income. Use whole dollars.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Amount"],
+          "rows": [
+            "Ordinary business income",
+            "Net long-term capital gain",
+            "Tax-exempt interest income",
+            "Section 179 deduction",
+            "Fine paid to a city",
+            "Charitable contributions",
+            "AAA available for distributions",
+            "Dividend income to Reyes"
+          ],
+          "cells": [
+            {
+              "rowLabel": "Ordinary business income",
+              "colLabel": "Amount",
+              "correctValue": 45000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Net long-term capital gain",
+              "colLabel": "Amount",
+              "correctValue": 6000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Tax-exempt interest income",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Section 179 deduction",
+              "colLabel": "Amount",
+              "correctValue": -12000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Fine paid to a city",
+              "colLabel": "Amount",
+              "correctValue": -2000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Charitable contributions",
+              "colLabel": "Amount",
+              "correctValue": -3000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "AAA available for distributions",
+              "colLabel": "Amount",
+              "correctValue": 54000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Dividend income to Reyes",
+              "colLabel": "Amount",
+              "correctValue": 8000,
+              "tolerance": 1
+            }
+          ]
+        },
+        "explanation": "Ordinary business income: taxable income increases the AAA by $45,000.\nNet long-term capital gain: a separately stated income item also increases the AAA, by $6,000.\nTax-exempt interest income: $0. It increases the shareholder's stock basis, but it is not added to the AAA. It is tracked in the other adjustments account.\nSection 179 deduction: a separately stated deduction decreases the AAA by $12,000.\nFine paid to a city: a nondeductible, noncapital expense decreases the AAA by $2,000. The exceptions cover only expenses related to tax-exempt income and federal taxes of C corporation years.\nCharitable contributions: a separately stated deduction decreases the AAA by $3,000.\nAAA available for distributions: $20,000 + $45,000 + $6,000 − $12,000 − $2,000 − $3,000 = $54,000.\nDividend income: distributions come first from the AAA ($54,000, tax-free because stock basis is sufficient) and then from accumulated E&P. $62,000 − $54,000 = $8,000, which is less than the $30,000 of accumulated E&P, so all $8,000 is a dividend.",
+        "explanationJa": "通常の事業所得: 課税所得なのでAAAを$45,000増やす。\n純長期キャピタルゲイン: 区分表示される所得もAAAに加算する。+$6,000。\n非課税利子: **0**。株式の基礎価額は増えるが、AAAには入らない（その他調整勘定 OAA で管理する）。\n§179控除: 区分表示される控除なのでAAAを$12,000減らす。\n罰金: 損金不算入でもAAAは減る。−$2,000。減らない例外は、非課税所得に関連する費用とC法人時代の連邦税だけ。\n寄附金: 区分表示される控除なのでAAAを$3,000減らす。\n分配に使えるAAA: $20,000 + $45,000 + $6,000 − $12,000 − $2,000 − $3,000 = $54,000。\n配当所得: 分配はまずAAA（$54,000。株式の基礎価額が十分あるので非課税）、次にE&Pから出たものとみなす。$62,000 − $54,000 = $8,000 はE&P $30,000の範囲内なので、全額が配当。分配の総額$62,000を配当としないこと。",
+        "references": [
+          "IRC §1368(c)",
+          "IRC §1368(e)(1)",
+          "Treas. Reg. §1.1368-2(a)"
+        ]
+      }
+    ],
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-ptrbasis-002",
+    "subject": "REG",
+    "topic": "Entity Taxation",
+    "title": "Partner's Basis: Schedule K-1 Items and Liabilities",
+    "scenario": "Ortega is a 25% general partner in Birch Partners, a calendar-year partnership, and shares all partnership items and liabilities at 25%. Ortega's basis in the partnership interest was $30,000 on January 1, 2025. That amount includes Ortega's share of partnership liabilities at that date. **Exhibit 1** shows partnership totals for 2025, and **Exhibit 2** shows amounts for Ortega alone.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Birch Partners, 2025 (Partnership Totals)",
+        "content": "| Item | Partnership total |\n| --- | --- |\n| Ordinary business income | $96,000 |\n| Tax-exempt interest income | $4,000 |\n| Net long-term capital loss | $6,000 |\n| Charitable contributions | $8,000 |\n| Liabilities, January 1, 2025 | $40,000 |\n| Liabilities, December 31, 2025 | $64,000 |\n\nOrdinary business income is stated after the deduction for the guaranteed payment to Ortega and does not include the other items listed."
+      },
+      {
+        "id": "ex-2",
+        "title": "Exhibit 2: Amounts for Ortega Alone, 2025",
+        "content": "| Item | Amount |\n| --- | --- |\n| Guaranteed payment for services | $12,000 |\n| Cash distribution (not a guaranteed payment) | $10,000 |\n| Share of ordinary income less distribution | $14,000 |"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Changes in Ortega's Basis",
+        "instruction": "For the first seven rows, enter the effect of each item on Ortega's basis in the partnership interest. Enter increases as positive numbers and decreases as negative numbers. If an item has no direct effect on basis, enter a zero (0). In the last row, enter Ortega's basis at December 31, 2025. Use whole dollars.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Amount"],
+          "rows": [
+            "Ordinary business income",
+            "Guaranteed payment to Ortega",
+            "Tax-exempt interest income",
+            "Net long-term capital loss",
+            "Charitable contributions",
+            "Change in partnership liabilities",
+            "Cash distribution to Ortega",
+            "Ortega's basis at December 31, 2025"
+          ],
+          "cells": [
+            {
+              "rowLabel": "Ordinary business income",
+              "colLabel": "Amount",
+              "correctValue": 24000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Guaranteed payment to Ortega",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Tax-exempt interest income",
+              "colLabel": "Amount",
+              "correctValue": 1000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Net long-term capital loss",
+              "colLabel": "Amount",
+              "correctValue": -1500,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Charitable contributions",
+              "colLabel": "Amount",
+              "correctValue": -2000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Change in partnership liabilities",
+              "colLabel": "Amount",
+              "correctValue": 6000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Cash distribution to Ortega",
+              "colLabel": "Amount",
+              "correctValue": -10000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Ortega's basis at December 31, 2025",
+              "colLabel": "Amount",
+              "correctValue": 47500,
+              "tolerance": 1
+            }
+          ]
+        },
+        "explanation": "Ordinary business income: $96,000 × 25% = $24,000. The full share increases basis whether or not it is distributed. The $14,000 figure is net of cash distributed and is not the income share.\nGuaranteed payment: $0. The partnership already deducted it in computing ordinary business income. The payment is income to Ortega, but it is not a distribution or a distributive share.\nTax-exempt interest income: $4,000 × 25% = $1,000 increase, which preserves the exclusion.\nNet long-term capital loss: $6,000 × 25% = $1,500 decrease.\nCharitable contributions: $8,000 × 25% = $2,000 decrease.\nChange in partnership liabilities: ($64,000 − $40,000) × 25% = $6,000. An increase in a partner's share of liabilities is treated as a contribution of money.\nCash distribution: $10,000 decrease.\nEnding basis: $30,000 + $24,000 + $1,000 + $6,000 − $10,000 − $1,500 − $2,000 = $47,500.",
+        "explanationJa": "通常の事業所得: $96,000 × 25% = $24,000。分配の有無にかかわらず持分の全額を加算する。資料2の$14,000は現金分配を引いた後の額で、所得の持分ではない。\n保証支払: **0**。パートナーシップの通常所得を計算する段階で控除済み。Ortegaの所得にはなるが、分配でも損益の持分でもないので、直接は基礎価額を動かさない。\n非課税利子: $4,000 × 25% = $1,000を加算。加算しないと、後で売却したときに非課税の効果が失われる。\n純長期キャピタルロス: $6,000 × 25% = $1,500を減算。\n寄附金: $8,000 × 25% = $2,000を減算。\n負債の増加: ($64,000 − $40,000) × 25% = $6,000を加算。負債の持分が増えると、現金を出資したものとみなす。\n現金分配: $10,000を減算。\n期末残高: $30,000 + $24,000 + $1,000 + $6,000 − $10,000 − $1,500 − $2,000 = $47,500。",
+        "references": ["IRC §705(a)", "IRC §707(c)", "IRC §733", "IRC §752(a)"]
+      }
+    ],
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-ccorpded-002",
+    "subject": "REG",
+    "topic": "Entity Taxation",
+    "title": "C Corporation Deductions and the Charitable Contribution Limit",
+    "scenario": "Cedar Corp. is an accrual-basis, calendar-year C corporation. **Exhibit 1** lists all of Cedar's 2025 income and expenses. Cedar has no carryovers from other years, received no dividends, and does not carry any 2025 loss back to an earlier year.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Cedar Corp. 2025 Income and Expenses",
+        "content": "| Item | Amount |\n| --- | --- |\n| Gross profit on sales | $300,000 |\n| Long-term capital gain | $5,000 |\n| Long-term capital loss | $17,000 |\n| Salaries (fully deductible) | $90,000 |\n| Rent and utilities (fully deductible) | $37,000 |\n| State income tax | $9,000 |\n| Restaurant meals with customers | $8,000 |\n| Tickets to sporting events with customers | $6,000 |\n| Fine for a safety violation | $3,000 |\n| Federal income tax expense | $35,000 |\n| Charitable contributions | $30,000 |\n\nThe meals were ordinary and necessary, were not lavish, and were attended by Cedar employees to discuss business. The tickets were purchased separately from any food. The fine was paid to a state agency as punishment for violating a law. The contributions were paid in cash to public charities during 2025."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Deductions and Limitation Base",
+        "instruction": "For each row except the seventh, enter the amount that Cedar may deduct in computing 2025 taxable income. For the net capital loss, enter the amount that may be deducted against Cedar's other income. In the seventh row, enter the taxable income to which the 10% charitable contribution limit is applied. If no amount is deductible, enter a zero (0). Use whole dollars and positive numbers.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Amount"],
+          "rows": [
+            "State income tax",
+            "Business meals with customers",
+            "Tickets to sporting events",
+            "Fine for a safety violation",
+            "Federal income tax expense",
+            "Net capital loss",
+            "Taxable income used for the 10% limit",
+            "Charitable contribution deduction"
+          ],
+          "cells": [
+            {
+              "rowLabel": "State income tax",
+              "colLabel": "Amount",
+              "correctValue": 9000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Business meals with customers",
+              "colLabel": "Amount",
+              "correctValue": 4000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Tickets to sporting events",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Fine for a safety violation",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Federal income tax expense",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Net capital loss",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Taxable income used for the 10% limit",
+              "colLabel": "Amount",
+              "correctValue": 160000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Charitable contribution deduction",
+              "colLabel": "Amount",
+              "correctValue": 16000,
+              "tolerance": 1
+            }
+          ]
+        },
+        "explanation": "State income tax: $9,000 is fully deductible by a corporation.\nBusiness meals: $8,000 × 50% = $4,000.\nTickets to sporting events: $0. Entertainment is not deductible, even when it is related to business.\nFine: $0. A fine paid to a government for violating a law is not deductible.\nFederal income tax expense: $0. Federal income tax is not deductible in computing federal taxable income.\nNet capital loss: the $17,000 loss offsets the $5,000 gain. The remaining $12,000 cannot offset ordinary income of a corporation, so $0 is deductible in 2025. The $3,000 allowance applies only to individuals.\nTaxable income used for the 10% limit: $300,000 − $90,000 − $37,000 − $9,000 − $4,000 = $160,000, computed before the charitable contribution deduction. The nondeductible items do not reduce this amount.\nCharitable contribution deduction: the lesser of $30,000 paid or $160,000 × 10% = $16,000. The excess $14,000 carries forward for up to five years. The 1% floor on corporate contributions begins with tax years after 2025.",
+        "explanationJa": "州所得税: 法人は$9,000を全額控除できる。\n飲食費: $8,000 × 50% = $4,000。\nスポーツ観戦チケット: **0**。娯楽費は事業に関連していても控除できない。\n罰金: **0**。法令違反で政府に払う罰金は控除できない。\n連邦所得税費用: **0**。連邦課税所得の計算で連邦所得税は引けない。\n純キャピタルロス: 損失$17,000はまず利益$5,000と相殺する。残る$12,000は法人では通常所得から引けないので、当期の控除は**0**。$3,000まで引けるのは個人だけ。\n10%制限の計算基礎: $300,000 − $90,000 − $37,000 − $9,000 − $4,000 = $160,000。寄附金控除を引く前の課税所得を使い、控除できない項目は引かない。\n寄附金控除: 支払額$30,000と $160,000 × 10% = $16,000 の少ない方。超過額$14,000は5年間繰り越せる。法人の寄附金の1%下限は2026年以後に始まる年度からなので、2025年には関係しない。",
+        "references": [
+          "IRC §164",
+          "IRC §274(a)",
+          "IRC §274(n)",
+          "IRC §162(f)",
+          "IRC §275",
+          "IRC §1211(a)",
+          "IRC §170(b)(2)"
+        ]
+      }
+    ],
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-bookto-tax-002",
+    "subject": "REG",
+    "topic": "Entity Taxation",
+    "title": "Book-to-Tax Adjustments of a C Corporation",
+    "scenario": "Dogwood Corp. is an accrual-basis, calendar-year C corporation. Its 2025 net income per books is stated after every item in **Exhibit 1**. Determine how each item is treated in reconciling net income per books to taxable income.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Items Recorded in Dogwood's 2025 Books",
+        "content": "1. **Federal income tax expense.** Dogwood recorded federal income tax expense of $42,000.\n2. **Bad debts.** Dogwood uses the allowance method for books and recorded bad debt expense of $9,000. Specific customer accounts of $6,000 became worthless and were written off against the allowance during 2025. There were no recoveries.\n3. **Premiums on officer's life insurance.** Dogwood paid and expensed $4,000 of premiums on a term policy on the life of its president. Dogwood is the beneficiary.\n4. **Life insurance proceeds received.** Dogwood's vice president died in 2025 while employed by Dogwood. Dogwood was the beneficiary of a term policy on her life and recorded the $100,000 proceeds as income. All notice and consent requirements for employer-owned life insurance were met before the policy was issued.\n5. **Employee group-term life insurance.** Dogwood paid and expensed $7,000 of premiums for coverage of its employees. The employees' families are the beneficiaries, and the premiums are reasonable compensation.\n6. **Depreciation.** Book depreciation was $20,000. Tax depreciation was $32,000."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Book-to-Tax Adjustments",
+        "instruction": "For each item, select the adjustment made to net income per books to arrive at taxable income. Each choice may be used once, more than once, or not at all. Where an amount is requested, enter the amount of the adjustment as a positive whole-dollar number. If there is no adjustment, enter a zero (0).",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Adjustment", "Amount"],
+          "rows": [
+            "Federal income tax expense",
+            "Bad debts",
+            "Premiums on officer's life insurance",
+            "Life insurance proceeds received",
+            "Employee group-term life insurance",
+            "Depreciation"
+          ],
+          "cells": [
+            {
+              "rowLabel": "Federal income tax expense",
+              "colLabel": "Adjustment",
+              "correctValue": "Add to book income",
+              "options": [
+                "Add to book income",
+                "Subtract from book income",
+                "No adjustment"
+              ]
+            },
+            {
+              "rowLabel": "Federal income tax expense",
+              "colLabel": "Amount",
+              "correctValue": 42000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Bad debts",
+              "colLabel": "Adjustment",
+              "correctValue": "Add to book income",
+              "options": [
+                "Add to book income",
+                "Subtract from book income",
+                "No adjustment"
+              ]
+            },
+            {
+              "rowLabel": "Bad debts",
+              "colLabel": "Amount",
+              "correctValue": 3000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Premiums on officer's life insurance",
+              "colLabel": "Adjustment",
+              "correctValue": "Add to book income",
+              "options": [
+                "Add to book income",
+                "Subtract from book income",
+                "No adjustment"
+              ]
+            },
+            {
+              "rowLabel": "Life insurance proceeds received",
+              "colLabel": "Adjustment",
+              "correctValue": "Subtract from book income",
+              "options": [
+                "Add to book income",
+                "Subtract from book income",
+                "No adjustment"
+              ]
+            },
+            {
+              "rowLabel": "Employee group-term life insurance",
+              "colLabel": "Adjustment",
+              "correctValue": "No adjustment",
+              "options": [
+                "Add to book income",
+                "Subtract from book income",
+                "No adjustment"
+              ]
+            },
+            {
+              "rowLabel": "Employee group-term life insurance",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "Depreciation",
+              "colLabel": "Adjustment",
+              "correctValue": "Subtract from book income",
+              "options": [
+                "Add to book income",
+                "Subtract from book income",
+                "No adjustment"
+              ]
+            },
+            {
+              "rowLabel": "Depreciation",
+              "colLabel": "Amount",
+              "correctValue": 12000,
+              "tolerance": 1
+            }
+          ]
+        },
+        "explanation": "Federal income tax expense: the expense reduced book income but is not deductible, so add back $42,000.\nBad debts: tax law requires the specific charge-off method. The deduction is the $6,000 written off, not the $9,000 expense. Add $9,000 − $6,000 = $3,000.\nPremiums on officer's life insurance: premiums are not deductible when the corporation is a beneficiary, so the $4,000 expense is added back.\nLife insurance proceeds: the $100,000 was included in book income but is excluded from gross income because the notice and consent requirements were met and the insured was an employee at death. Subtract it.\nEmployee group-term life insurance: Dogwood is not a beneficiary and the premiums are compensation. They are deductible for both book and tax purposes, so there is no adjustment ($0).\nDepreciation: the tax deduction exceeds the book expense by $32,000 − $20,000 = $12,000. Subtract $12,000.",
+        "explanationJa": "連邦所得税費用: 会計では費用だが税務では控除できない。会計利益に$42,000を**加算**する。\n貸倒れ: 税務は直接償却法で、控除できるのは実際に貸倒処理した$6,000。会計の費用$9,000との差$3,000を**加算**する。引当金の繰入額そのものは控除できない。\n役員の生命保険料: 会社が受取人なので保険料は控除できない。費用にした$4,000を**加算**する。\n受け取った生命保険金: 会計では収益$100,000だが、通知・同意の要件を満たし、死亡時に従業員だったので総所得に含めない。**減算**する。\n従業員の団体定期保険: 受取人は従業員の家族で、保険料は報酬として税務でも控除できる。会計と税務が同じなので**調整なし**、金額は0。\n減価償却: 税務の償却費が会計より $32,000 − $20,000 = $12,000 多い。控除が増えるので**減算**する。",
+        "references": [
+          "IRC §275",
+          "IRC §166",
+          "IRC §264(a)(1)",
+          "IRC §101(a)",
+          "IRC §101(j)",
+          "IRC §162",
+          "IRC §168"
+        ]
+      }
+    ],
+    "difficulty": "intermediate",
+    "estimatedMinutes": 13,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-basis-002",
+    "subject": "REG",
+    "topic": "Property Transactions",
+    "title": "Tax Basis of Purchased, Gifted, Inherited, and Converted Property",
+    "scenario": "Each item in **Exhibit 1** is independent of the others and relates to property owned by Lowell, an individual who files as single. All transactions occurred in 2025 unless stated otherwise. No gift tax was paid on any gift. Lowell is not a dealer in securities.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Lowell's Property",
+        "content": "1. **Packaging machine.** Lowell bought a machine for use in a sole proprietorship. The invoice price was $18,000. Lowell also paid sales tax of $1,200, freight of $500, installation of $800, and $600 for a one-year maintenance contract that began after the machine was placed in service.\n2. **Xeno stock.** Lowell received the stock as a gift from an aunt. The aunt's basis was $9,000, and the fair market value at the date of the gift was $14,000. Lowell sold the stock for $15,000.\n3. **Yarrow stock.** Lowell received the stock as a gift from a friend. The friend's basis was $12,000, and the fair market value at the date of the gift was $8,000. Lowell sold the stock for $7,000.\n4. **Zephyr stock.** Lowell inherited the stock from a grandparent who died on March 3, 2025. The grandparent's basis was $10,000. The fair market value was $26,000 at the date of death and $29,000 six months later. The alternate valuation date was not elected.\n5. **Residence.** Lowell moved out of a personal residence and converted it to rental property. The building cost $200,000, and Lowell later added a $20,000 room. The fair market value of the building at the date of conversion was $190,000. All amounts exclude the land.\n6. **Piano.** Lowell began using a personal piano solely in a music-teaching business. Its cost was $7,500, and its fair market value at the date of conversion was $9,200.\n7. **Wren stock.** On June 2, Lowell sold 100 shares of Wren common stock for $3,800. The shares had a basis of $5,000. On June 20, Lowell bought 100 shares of Wren common stock for $4,100."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Tax Basis",
+        "instruction": "Enter the tax basis requested for each item. For item 1, enter the initial basis before any depreciation or expensing. For items 2 and 3, enter the basis used to compute Lowell's gain or loss on the sale. For item 4, enter Lowell's basis in the inherited stock. For items 5 and 6, enter the basis for computing depreciation. For item 7, enter the basis of the 100 shares bought on June 20. Use whole dollars.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Basis"],
+          "rows": [
+            "1. Packaging machine",
+            "2. Xeno stock received as a gift",
+            "3. Yarrow stock received as a gift",
+            "4. Zephyr stock inherited",
+            "5. Residence converted to rental",
+            "6. Piano converted to business use",
+            "7. Replacement Wren stock"
+          ],
+          "cells": [
+            {
+              "rowLabel": "1. Packaging machine",
+              "colLabel": "Basis",
+              "correctValue": 20500,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "2. Xeno stock received as a gift",
+              "colLabel": "Basis",
+              "correctValue": 9000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "3. Yarrow stock received as a gift",
+              "colLabel": "Basis",
+              "correctValue": 8000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "4. Zephyr stock inherited",
+              "colLabel": "Basis",
+              "correctValue": 26000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "5. Residence converted to rental",
+              "colLabel": "Basis",
+              "correctValue": 190000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "6. Piano converted to business use",
+              "colLabel": "Basis",
+              "correctValue": 7500,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "7. Replacement Wren stock",
+              "colLabel": "Basis",
+              "correctValue": 5300,
+              "tolerance": 1
+            }
+          ]
+        },
+        "explanation": "1. Cost includes the amounts paid to acquire the machine and make it ready for use: $18,000 + $1,200 + $500 + $800 = $20,500. The maintenance contract is an operating expense.\n2. The donee takes the donor's basis of $9,000 to compute a gain. Appreciation before the gift does not increase basis.\n3. When fair market value at the gift date is less than the donor's basis, the basis for computing a loss is that fair market value, $8,000. The sale at $7,000 produces a loss of $1,000.\n4. Inherited property takes its fair market value at the date of death, $26,000, because the alternate valuation date was not elected.\n5. The basis for depreciation is the lesser of adjusted basis at conversion ($200,000 + $20,000 = $220,000) or fair market value at conversion ($190,000), so it is $190,000.\n6. The lesser of adjusted basis ($7,500) or fair market value ($9,200) is $7,500.\n7. The purchase was within 30 days after the sale, so the $5,000 − $3,800 = $1,200 loss is disallowed and added to the cost of the replacement shares: $4,100 + $1,200 = $5,300.",
+        "explanationJa": "1. 取得して使える状態にするまでの支出を含める: $18,000 + $1,200 + $500 + $800 = $20,500。保守契約$600は使用開始後の費用なので含めない。\n2. 贈与で受けた資産を利益が出る価額で売る場合は、贈与者の基礎価額$9,000を引き継ぐ。贈与時の時価$14,000は使わない。\n3. 贈与時の時価$8,000が贈与者の基礎価額$12,000を下回り、時価より安い$7,000で売ったので、損失計算用の基礎価額は時価の$8,000。損失は$1,000。\n4. 相続した資産は死亡日の時価$26,000。代替評価日を選んでいないので、6か月後の時価$29,000は使わない。\n5. 個人用から賃貸用へ転用した資産の償却の基礎は、転用時の調整後基礎価額（$200,000 + $20,000 = $220,000）と時価$190,000の**低い方**で$190,000。\n6. ここでは調整後基礎価額$7,500が時価$9,200より低いので$7,500。値上がり分は償却できない。\n7. 売却から30日以内に同じ株式を買ったので、損失 $5,000 − $3,800 = $1,200 は認められない。その分を買った株式の取得価額に足す: $4,100 + $1,200 = $5,300。",
+        "references": [
+          "IRC §1012",
+          "IRC §1015(a)",
+          "IRC §1014(a)",
+          "Treas. Reg. §1.167(g)-1",
+          "Treas. Reg. §1.168(i)-4(b)",
+          "IRC §1091(d)"
+        ]
+      }
+    ],
+    "difficulty": "intermediate",
+    "estimatedMinutes": 13,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-macrs-001",
+    "subject": "REG",
+    "topic": "Property Transactions",
+    "title": "MACRS Recovery Periods, Conventions, and Bonus Depreciation",
+    "scenario": "Elm Co. is a calendar-year business that provides professional services and also owns rental property. **Exhibit 1** lists all property that Elm placed in service in 2025. Elm uses the general depreciation system (GDS) for all property.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Property Placed in Service in 2025",
+        "content": "| Asset | Placed in service | Cost |\n| --- | --- | --- |\n| 1. Light delivery truck | March 10 | $40,000 |\n| 2. Office desks and file cabinets | April 22 | $30,000 |\n| 3. Paved parking lot | June 5 | $50,000 |\n| 4. Apartment building | November 14 | $500,000 |\n| 5. Office building | December 3 | $700,000 |\n| 6. Land under the office building | December 3 | $150,000 |\n\n- All property was bought new from unrelated sellers under contracts signed after January 31, 2025.\n- The parking lot is next to Elm's existing office and is used by its customers.\n- All rental income from the apartment building is from residential tenants with one-year leases.\n- Elm uses the office building only for its administrative offices.\n- Elm claimed no Section 179 deduction and made no elections for any of the property."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "MACRS Classification",
+        "instruction": "For each asset, select the requested information from the list in each cell. Each choice may be used once, more than once, or not at all. For bonus depreciation, select whether the cost qualifies for the special depreciation allowance under IRC Section 168(k).",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Recovery period", "Convention", "Bonus depreciation"],
+          "rows": [
+            "1. Light delivery truck",
+            "2. Office desks and file cabinets",
+            "3. Paved parking lot",
+            "4. Apartment building",
+            "5. Office building",
+            "6. Land under the office building"
+          ],
+          "cells": [
+            {
+              "rowLabel": "1. Light delivery truck",
+              "colLabel": "Recovery period",
+              "correctValue": "5 years",
+              "options": [
+                "3 years",
+                "5 years",
+                "7 years",
+                "15 years",
+                "20 years",
+                "27.5 years",
+                "39 years",
+                "Not depreciable"
+              ]
+            },
+            {
+              "rowLabel": "2. Office desks and file cabinets",
+              "colLabel": "Recovery period",
+              "correctValue": "7 years",
+              "options": [
+                "3 years",
+                "5 years",
+                "7 years",
+                "15 years",
+                "20 years",
+                "27.5 years",
+                "39 years",
+                "Not depreciable"
+              ]
+            },
+            {
+              "rowLabel": "2. Office desks and file cabinets",
+              "colLabel": "Convention",
+              "correctValue": "Half-year",
+              "options": ["Half-year", "Mid-quarter", "Mid-month"]
+            },
+            {
+              "rowLabel": "3. Paved parking lot",
+              "colLabel": "Recovery period",
+              "correctValue": "15 years",
+              "options": [
+                "3 years",
+                "5 years",
+                "7 years",
+                "15 years",
+                "20 years",
+                "27.5 years",
+                "39 years",
+                "Not depreciable"
+              ]
+            },
+            {
+              "rowLabel": "3. Paved parking lot",
+              "colLabel": "Bonus depreciation",
+              "correctValue": "Eligible",
+              "options": ["Eligible", "Not eligible"]
+            },
+            {
+              "rowLabel": "4. Apartment building",
+              "colLabel": "Recovery period",
+              "correctValue": "27.5 years",
+              "options": [
+                "3 years",
+                "5 years",
+                "7 years",
+                "15 years",
+                "20 years",
+                "27.5 years",
+                "39 years",
+                "Not depreciable"
+              ]
+            },
+            {
+              "rowLabel": "4. Apartment building",
+              "colLabel": "Convention",
+              "correctValue": "Mid-month",
+              "options": ["Half-year", "Mid-quarter", "Mid-month"]
+            },
+            {
+              "rowLabel": "5. Office building",
+              "colLabel": "Recovery period",
+              "correctValue": "39 years",
+              "options": [
+                "3 years",
+                "5 years",
+                "7 years",
+                "15 years",
+                "20 years",
+                "27.5 years",
+                "39 years",
+                "Not depreciable"
+              ]
+            },
+            {
+              "rowLabel": "5. Office building",
+              "colLabel": "Bonus depreciation",
+              "correctValue": "Not eligible",
+              "options": ["Eligible", "Not eligible"]
+            },
+            {
+              "rowLabel": "6. Land under the office building",
+              "colLabel": "Recovery period",
+              "correctValue": "Not depreciable",
+              "options": [
+                "3 years",
+                "5 years",
+                "7 years",
+                "15 years",
+                "20 years",
+                "27.5 years",
+                "39 years",
+                "Not depreciable"
+              ]
+            }
+          ]
+        },
+        "explanation": "1. Automobiles and light trucks are 5-year property.\n2. Office furniture is 7-year property. The half-year convention applies unless more than 40% of the year's depreciable basis is placed in service in the last quarter. Buildings and land are not counted in that test. The truck, furniture, and parking lot were all placed in service in the first two quarters, so the half-year convention applies.\n3. A parking lot is a land improvement with a 15-year recovery period. Property with a recovery period of 20 years or less qualifies for bonus depreciation.\n4. A building with at least 80% of its gross rental income from dwelling units is residential rental property: 27.5 years, mid-month convention.\n5. An office building is nonresidential real property with a 39-year recovery period. That exceeds 20 years, so it is not eligible for bonus depreciation. Administrative offices also do not qualify as qualified production property.\n6. Land does not wear out and is not depreciable.",
+        "explanationJa": "1. 乗用車・小型トラックは**5年**。\n2. 事務用家具は**7年**。動産は原則 half-year。最終四半期に使い始めた分が年間の40%を超えると mid-quarter になるが、この判定に建物と土地は入れない。トラック・家具・駐車場はすべて前半に使い始めているので **half-year**。11月・12月の建物につられて mid-quarter を選ばないこと。\n3. 駐車場の舗装は土地改良で**15年**。回収期間20年以下なのでボーナス償却の**対象**。\n4. 賃料の80%以上が住居からの建物は居住用賃貸で**27.5年**。不動産なので **mid-month**。\n5. 事務所ビルは非居住用不動産で**39年**。20年を超えるのでボーナス償却の**対象外**。管理部門の事務所なので、製造用建物の特例（qualified production property）にも当たらない。\n6. 土地は減耗しないので**償却なし**。",
+        "references": [
+          "IRC §168(c)",
+          "IRC §168(d)",
+          "IRC §168(e)",
+          "IRC §168(k)",
+          "Treas. Reg. §1.168(d)-1",
+          "Treas. Reg. §1.167(a)-2"
+        ]
+      }
+    ],
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-grossinc-002",
+    "subject": "REG",
+    "topic": "Individual Taxation",
+    "title": "Amounts Included in Gross Income",
+    "scenario": "Harper is a single, cash-basis taxpayer who was 48 years old on December 31, 2025. **Exhibit 1** describes amounts that Harper received, or benefits provided to Harper, during 2025.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Harper's 2025 Receipts and Benefits",
+        "content": "1. **Life insurance proceeds.** Harper received a lump sum of $50,000 as beneficiary of a policy on the life of Harper's father, who died in 2025. The father had owned the policy since it was issued.\n2. **Group-term life insurance.** Harper's employer paid for $90,000 of nondiscriminatory group-term coverage on Harper's life for all 12 months. Harper paid nothing for the coverage. The IRS uniform premium for ages 45 through 49 is $0.15 per month for each $1,000 of coverage.\n3. **Lawsuit award.** Harper was physically injured in a car accident. The court awarded $20,000 for the physical injuries and $15,000 of punitive damages, and both were paid in 2025. Harper had not deducted any related medical expenses.\n4. **State income tax refund.** Harper received a $900 refund of 2024 state income tax. For 2024, Harper itemized deductions of $15,100, which included all of the state income tax paid. The 2024 standard deduction for a single taxpayer was $14,600. All itemized deductions reduced Harper's 2024 taxable income.\n5. **Guaranteed payment.** Harper is a partner in a calendar-year partnership that is unrelated to Harper's employer. The partnership paid Harper a $12,000 guaranteed payment for services performed in 2025 and deducted it in 2025.\n6. **Interest income.** Harper received $300 of interest on U.S. Treasury notes and $400 of interest on city general obligation bonds.\n7. **Employer-paid health insurance.** Harper's employer paid $6,000 of premiums for Harper's coverage under the employer's group health plan.\n8. **Casino winnings.** Harper won $800 at a casino on one visit and lost $500 on a visit in a different month. Harper is not a professional gambler."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Gross Income",
+        "instruction": "For each item, enter the amount that Harper must include in 2025 gross income. Consider only gross income, not deductions. If no amount is included, enter a zero (0). Use whole dollars.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Amount"],
+          "rows": [
+            "1. Life insurance proceeds",
+            "2. Group-term life insurance",
+            "3. Lawsuit award",
+            "4. State income tax refund",
+            "5. Guaranteed payment",
+            "6. Interest income",
+            "7. Employer-paid health insurance",
+            "8. Casino winnings"
+          ],
+          "cells": [
+            {
+              "rowLabel": "1. Life insurance proceeds",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "2. Group-term life insurance",
+              "colLabel": "Amount",
+              "correctValue": 72,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "3. Lawsuit award",
+              "colLabel": "Amount",
+              "correctValue": 15000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "4. State income tax refund",
+              "colLabel": "Amount",
+              "correctValue": 500,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "5. Guaranteed payment",
+              "colLabel": "Amount",
+              "correctValue": 12000,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "6. Interest income",
+              "colLabel": "Amount",
+              "correctValue": 300,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "7. Employer-paid health insurance",
+              "colLabel": "Amount",
+              "correctValue": 0,
+              "tolerance": 1
+            },
+            {
+              "rowLabel": "8. Casino winnings",
+              "colLabel": "Amount",
+              "correctValue": 800,
+              "tolerance": 1
+            }
+          ]
+        },
+        "explanation": "1. $0. Life insurance proceeds paid because of the insured's death are excluded.\n2. Only the cost of coverage above $50,000 is included: ($90,000 − $50,000) ÷ $1,000 × $0.15 × 12 = $72.\n3. Damages for physical injuries are excluded, but punitive damages are taxable. Include $15,000.\n4. Under the tax benefit rule, the refund is included only to the extent the prior deduction reduced tax. Itemizing exceeded the standard deduction by $15,100 − $14,600 = $500, so $500 of the $900 refund is included.\n5. A guaranteed payment for services is ordinary income to the partner. Include $12,000.\n6. Treasury interest is taxable for federal purposes; interest on city general obligation bonds is excluded. Include $300.\n7. $0. Employer contributions to an accident or health plan are excluded from the employee's income.\n8. The $800 of winnings is included in full. Losses from other sessions do not reduce gross income; they are considered only as an itemized deduction.",
+        "explanationJa": "1. **0**。被保険者の死亡で受け取る生命保険金は総所得に含めない。\n2. 含めるのは$50,000を超える補償の費用だけ: ($90,000 − $50,000) ÷ $1,000 × $0.15 × 12か月 = $72。補償額の超過分$40,000そのものを含めないこと。\n3. 身体の傷害に対する賠償$20,000は含めないが、懲罰的損害賠償は課税。$15,000。\n4. Tax benefit rule により、前年の控除で税が減った範囲だけを含める。項目別控除が標準控除を上回ったのは $15,100 − $14,600 = $500 なので、還付$900のうち$500。\n5. 役務に対する保証支払は、パートナーの通常所得になる。$12,000。\n6. 米国債の利子$300は連邦税の対象。市の一般財源債の利子$400は非課税。\n7. **0**。雇用主が払う医療保険料は従業員の総所得に含めない。\n8. 当たった$800は全額含める。別の日の損失$500は総所得から引かず、項目別控除で考える。",
+        "references": [
+          "IRC §101(a)",
+          "IRC §79",
+          "Treas. Reg. §1.79-3",
+          "IRC §104(a)(2)",
+          "IRC §111",
+          "IRC §707(c)",
+          "IRC §103",
+          "IRC §106",
+          "IRC §165(d)"
+        ]
+      }
+    ],
+    "difficulty": "intermediate",
+    "estimatedMinutes": 13,
+    "source": "REG TBS Practice (original)"
+  },
+  {
+    "id": "reg-tbs-bankruptcy-002",
+    "subject": "REG",
+    "topic": "Business Law",
+    "title": "Chapter 7 Claims of an Individual Business Owner",
+    "scenario": "Quinn, an individual who operated a sole proprietorship, filed a voluntary Chapter 7 petition on June 2, 2025, and stopped operating the business on that date. The court later granted Quinn a general discharge. **Exhibit 1** describes the claims against Quinn. No creditor holds collateral or a lien unless stated. Quinn did not reaffirm any debt, committed no fraud, and has not filed for bankruptcy before.",
+    "exhibits": [
+      {
+        "id": "ex-1",
+        "title": "Exhibit 1: Claims Against Quinn at June 2, 2025",
+        "content": "1. **Child support.** Quinn owes a former spouse $7,000 of past-due child support under a 2022 court order.\n2. **Employee wages.** Quinn owes a former employee $4,000 for wages earned in April 2025. The wage priority limit is $17,150 for each employee for wages earned within 180 days before the petition.\n3. **2021 federal income tax.** Quinn owes $5,000 of income tax for 2021. The return was due on April 18, 2022, with no extension. Quinn filed an accurate return on that date, and the IRS assessed the tax on June 6, 2022. Quinn did not try to evade the tax, and the IRS has not filed a tax lien. No offer in compromise was made.\n4. **Equipment loan.** Quinn owes a bank $22,000. The bank holds a perfected security interest in business equipment worth $30,000.\n5. **Student loan.** Quinn owes $18,000 on a federal student loan that paid for Quinn's own degree. Quinn has not asked the court to find that repayment would be an undue hardship."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "workTab": "Work Tab 1",
+        "title": "Classification and Discharge of Claims",
+        "instruction": "For each claim, select its classification in the bankruptcy case. Then select whether the general discharge releases Quinn from personal liability for any part of the debt that is not paid in the case. Each choice may be used once, more than once, or not at all.",
+        "answerType": "table",
+        "tableConfig": {
+          "columns": ["Classification", "Personal liability"],
+          "rows": [
+            "1. Child support",
+            "2. Employee wages",
+            "3. 2021 federal income tax",
+            "4. Equipment loan",
+            "5. Student loan"
+          ],
+          "cells": [
+            {
+              "rowLabel": "1. Child support",
+              "colLabel": "Classification",
+              "correctValue": "Priority unsecured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "1. Child support",
+              "colLabel": "Personal liability",
+              "correctValue": "Not discharged",
+              "options": ["Discharged", "Not discharged"]
+            },
+            {
+              "rowLabel": "2. Employee wages",
+              "colLabel": "Classification",
+              "correctValue": "Priority unsecured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "2. Employee wages",
+              "colLabel": "Personal liability",
+              "correctValue": "Discharged",
+              "options": ["Discharged", "Not discharged"]
+            },
+            {
+              "rowLabel": "3. 2021 federal income tax",
+              "colLabel": "Classification",
+              "correctValue": "General unsecured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "3. 2021 federal income tax",
+              "colLabel": "Personal liability",
+              "correctValue": "Discharged",
+              "options": ["Discharged", "Not discharged"]
+            },
+            {
+              "rowLabel": "4. Equipment loan",
+              "colLabel": "Classification",
+              "correctValue": "Secured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "4. Equipment loan",
+              "colLabel": "Personal liability",
+              "correctValue": "Discharged",
+              "options": ["Discharged", "Not discharged"]
+            },
+            {
+              "rowLabel": "5. Student loan",
+              "colLabel": "Classification",
+              "correctValue": "General unsecured",
+              "options": ["Secured", "Priority unsecured", "General unsecured"]
+            },
+            {
+              "rowLabel": "5. Student loan",
+              "colLabel": "Personal liability",
+              "correctValue": "Not discharged",
+              "options": ["Discharged", "Not discharged"]
+            }
+          ]
+        },
+        "explanation": "1. Child support is a domestic support obligation. It has first priority among unsecured claims and is never discharged.\n2. Wages of $4,000 were earned within 180 days before the petition and are within the $17,150 limit, so the claim has priority. Priority does not mean nondischargeable: unpaid wages are not among the exceptions to discharge.\n3. The return was due more than three years before the petition (April 18, 2022, is before June 2, 2022), and the tax was assessed more than 240 days before the petition. The tax therefore has no priority. Because the return was filed on time and there was no fraud or evasion, the tax is discharged.\n4. The equipment is worth more than the debt, so the claim is fully secured. The discharge releases Quinn's personal liability, although the bank's security interest in the equipment survives.\n5. The loan has no collateral and no statutory priority, so it is a general unsecured claim. Student loans are not discharged unless the court finds undue hardship.",
+        "explanationJa": "1. 養育費は扶養義務で、無担保債権の中で最優先。**免責されない**。\n2. 申立前180日以内に稼いだ賃金$4,000は限度額$17,150以内なので**優先**。ただし賃金は免責の例外に入っていないので**免責される**。「優先＝免責されない」ではない。\n3. 申告期限の2022年4月18日は申立日の3年前（2022年6月2日）より前で、賦課も申立前240日より前。優先権がないので**一般無担保**。期限どおりに申告し、不正も脱税もないので**免責される**。\n4. 担保の価値$30,000が債務$22,000を上回るので全額**担保付**。Quinn個人の支払義務は**免責される**が、設備に対する銀行の担保権は残る。\n5. 担保も法定の優先権もないので**一般無担保**。学生ローンは、過度の困難（undue hardship）を裁判所が認めない限り**免責されない**。",
+        "references": [
+          "11 U.S.C. §506(a)",
+          "11 U.S.C. §507(a)",
+          "11 U.S.C. §523(a)",
+          "11 U.S.C. §524(a)",
+          "11 U.S.C. §727"
+        ]
+      }
+    ],
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "source": "REG TBS Practice (original)"
+  }
+]

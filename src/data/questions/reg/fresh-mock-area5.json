@@ -2,7 +2,7 @@
   "id": "reg-fresh-mock-area5",
   "name": "初見模試 Area V",
   "topic": "初見模試 Area V",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "questions": [
     {
       "id": "reg-fresh5-001",
@@ -1273,6 +1273,186 @@
       "explanationJa": "会員共通の事業上の利益を促進する業界団体・商工会議所などは§501(c)(6)に当たる。§501(c)(3)は慈善・教育・宗教などの公益目的、§501(c)(4)は地域全体の社会福祉の促進、§501(c)(7)は会員の娯楽・レクリエーションを目的とする団体である。",
       "references": ["IRC §501(c)(6)"],
       "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-043",
+      "topic": "Book-Tax Differences",
+      "subtopic": "Taxable income from book income",
+      "stem": "Merrowdale Corp., a C corporation, reports net income per books of $240,000 for the current year. In computing that amount, it deducted $64,000 of federal income tax expense and $9,000 of fines paid to a city for safety violations, and it included $7,000 of tax-exempt municipal bond interest. There are no other book-tax differences. What is Merrowdale's taxable income?",
+      "choices": [
+        { "label": "A", "text": "$242,000" },
+        { "label": "B", "text": "$288,000" },
+        { "label": "C", "text": "$306,000" },
+        { "label": "D", "text": "$320,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Federal income tax expense and fines are not deductible, so both are added back; municipal bond interest is not taxable, so it is subtracted: $240,000 + $64,000 + $9,000 − $7,000 = $306,000. $242,000 omits the add-back of federal income tax, $288,000 subtracts the fines instead of adding them, and $320,000 adds the municipal interest.",
+      "explanationJa": "連邦所得税費用と罰金は損金にならないので加算し、地方債利子は非課税なので減算する。$240,000＋$64,000＋$9,000−$7,000＝$306,000。$242,000 は連邦所得税の加算漏れ、$288,000 は罰金を加算せず減算した誤り、$320,000 は地方債利子を加算した誤り。",
+      "references": ["IRC §275(a)(1)", "IRC §162(f)", "IRC §103(a)", "Form 1120, Schedule M-1"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-044",
+      "topic": "C Corporations",
+      "subtopic": "Charitable contribution limit and carryover (2025)",
+      "stem": "For 2025, Pinehollow Corp., a calendar-year C corporation, had taxable income of $350,000 before any charitable contribution deduction. It received no dividends and had no loss carryovers or carrybacks. It gave $28,000 cash to public charities in 2025 and has a $12,000 contribution carryover from 2023. What are its 2025 deduction and its carryover to 2026?\n2025 deduction | Carryover to 2026",
+      "choices": [
+        { "label": "A", "text": "$28,000 | $12,000" },
+        { "label": "B", "text": "$35,000 | $5,000" },
+        { "label": "C", "text": "$35,000 | $0" },
+        { "label": "D", "text": "$40,000 | $0" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "For 2025 the deduction is limited to 10% of taxable income before the contribution deduction: 10% × $350,000 = $35,000. Current-year gifts of $28,000 are used first, then $7,000 of the 2023 carryover. The unused $12,000 − $7,000 = $5,000 is carried forward, since the carryover period is five years. Deducting only $28,000 leaves available limit unused, a $0 carryover ignores the five-year period, and $40,000 exceeds the limit.",
+      "explanationJa": "2025年の控除限度額は、寄附金控除前の課税所得の10%で、10%×$350,000＝$35,000。当年分 $28,000 を先に使い、次に2023年からの繰越のうち $7,000 を使う。残り $12,000−$7,000＝$5,000 は、繰越期間が5年なので2026年へ繰り越される。$28,000 だけの控除は限度額の枠を余らせており、繰越 $0 は5年の繰越期間を無視した誤り、$40,000 は限度額を超えている。",
+      "references": ["IRC §170(b)(2)", "IRC §170(d)(2)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-045",
+      "topic": "C Corporations",
+      "subtopic": "Corporate net capital loss",
+      "stem": "For 2025, Garnetfield Corp., a C corporation, had $200,000 of income from operations, an $8,000 capital gain, and a $30,000 capital loss. It had no other items. What is its 2025 taxable income, and to which years may it apply the unused capital loss?\n2025 taxable income | Unused capital loss",
+      "choices": [
+        { "label": "A", "text": "$200,000 | Back 3 years, then forward 5 years" },
+        { "label": "B", "text": "$178,000 | None remains to carry" },
+        { "label": "C", "text": "$197,000 | Back 3 years, then forward 5 years" },
+        { "label": "D", "text": "$200,000 | Forward indefinitely, no carryback" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A corporation deducts capital losses only against capital gains. The $8,000 gain is fully offset, and the remaining $30,000 − $8,000 = $22,000 is not deductible against operating income, so taxable income is $200,000. The unused loss is carried back 3 years and then forward 5 years. $178,000 deducts the net loss in full, $197,000 applies the $3,000 allowance available only to individuals, and an indefinite carryforward without a carryback is the rule for individuals.",
+      "explanationJa": "法人のキャピタルロスはキャピタルゲインからしか控除できない。利得 $8,000 は全額相殺され、残り $30,000−$8,000＝$22,000 は事業所得から引けないので、課税所得は $200,000。未使用の損失は3年繰り戻し、その後5年繰り越す。$178,000 は純損失を全額控除した誤り、$197,000 は個人だけに認められる $3,000 の控除を使った誤り。繰戻なしの無期限繰越は個人の規則である。",
+      "references": ["IRC §1211(a)", "IRC §1212(a)(1)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-046",
+      "topic": "C Corporations",
+      "subtopic": "Dividends-received deduction percentage",
+      "stem": "For 2025, Solbrook Corp., a C corporation, had $300,000 of income from operations and received a $60,000 dividend from a taxable domestic corporation in which it has owned 45% of the voting power and value for several years. The stock is not debt-financed, and the corporations are not members of an affiliated group. What is Solbrook's taxable income?",
+      "choices": [
+        { "label": "A", "text": "$300,000" },
+        { "label": "B", "text": "$318,000" },
+        { "label": "C", "text": "$330,000" },
+        { "label": "D", "text": "$321,000" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Ownership of at least 20% but less than 80% gives a 65% dividends-received deduction: 65% × $60,000 = $39,000. Taxable income is $300,000 + $60,000 − $39,000 = $321,000; the taxable income limitation does not apply at this income level. $300,000 uses the 100% deduction for affiliated corporations, $330,000 uses the 50% rate for ownership below 20%, and $318,000 uses a 70% rate from prior law.",
+      "explanationJa": "持株割合が20%以上80%未満なので受取配当控除は65%。65%×$60,000＝$39,000。課税所得は $300,000＋$60,000−$39,000＝$321,000 で、この所得水準では課税所得による制限はかからない。$300,000 は関連グループ向けの100%控除、$330,000 は20%未満保有の50%、$318,000 は旧法の70%を使った誤り。",
+      "references": ["IRC §243(a)", "IRC §243(c)", "IRC §246(b)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-047",
+      "topic": "State & Local Tax",
+      "subtopic": "Three-factor apportionment of business income",
+      "stem": "Thornquay Corp. has total income of $660,000, including $60,000 of nonbusiness royalties allocated entirely to State R. State J apportions business income using equally weighted property, payroll, and sales factors.\nItem | State J | Everywhere\nProperty | $300,000 | $1,200,000\nPayroll | $200,000 | $500,000\nSales | $1,000,000 | $4,000,000\nWhat is Thornquay's State J taxable income?",
+      "choices": [
+        { "label": "A", "text": "$180,000" },
+        { "label": "B", "text": "$150,000" },
+        { "label": "C", "text": "$198,000" },
+        { "label": "D", "text": "$240,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Nonbusiness income is allocated, not apportioned: business income is $660,000 − $60,000 = $600,000. The factors are property 25%, payroll 40%, and sales 25%, for an average of 90% ÷ 3 = 30%. State J taxable income is $600,000 × 30% = $180,000. $150,000 uses only the sales factor, $198,000 apportions the royalties as well, and $240,000 adds to State J the royalties that belong to State R.",
+      "explanationJa": "nonbusiness income は配賦ではなく個別に配分する。事業所得は $660,000−$60,000＝$600,000。各要素は資産25%、給与40%、売上25%で、平均は 90%÷3＝30%。J州の課税所得は $600,000×30%＝$180,000。$150,000 は売上要素だけを使った誤り、$198,000 はロイヤルティまで配賦した誤り、$240,000 はR州に帰属するロイヤルティをJ州に加えた誤り。",
+      "references": ["UDITPA §4", "UDITPA §9"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-048",
+      "topic": "S Corporations",
+      "subtopic": "Ordinary business income versus separately stated items",
+      "stem": "An S corporation sells office furniture. Which of the following reduces the ordinary business income reported on its Form 1120-S?",
+      "choices": [
+        { "label": "A", "text": "Section 179 expense on a delivery van" },
+        { "label": "B", "text": "Bonus depreciation on a delivery van" },
+        { "label": "C", "text": "Cash contributions to a public charity" },
+        { "label": "D", "text": "Interest on a loan used to buy investments" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Depreciation, including bonus depreciation, is deducted by the corporation in computing ordinary business income. Items subject to limitations at the shareholder level are separately stated instead: §179 expense (dollar and business income limits), charitable contributions (AGI limits), and investment interest expense (net investment income limit).",
+      "explanationJa": "ボーナス償却を含む減価償却費は、法人側で通常所得の計算上控除される。株主側で制限の判定が必要な項目は別記となる。§179費用（金額・事業所得の制限）、慈善寄附（AGI による制限）、投資利子（純投資所得による制限）がこれに当たる。",
+      "references": ["IRC §1363(b)", "IRC §1366(a)(1)", "IRC §168(k)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-049",
+      "topic": "S Corporations",
+      "subtopic": "Distribution before loss in basis ordering",
+      "stem": "Kasimira owns all the stock of a calendar-year S corporation that has always been an S corporation. Her stock basis was $20,000 on January 1, and she has never lent money to the corporation. During the year she received a $9,000 cash distribution, and the corporation had an $18,000 ordinary loss and no other items. She materially participates. What are the tax-free part of her distribution and her deductible loss?\nTax-free distribution | Deductible loss",
+      "choices": [
+        { "label": "A", "text": "$2,000 | $18,000" },
+        { "label": "B", "text": "$9,000 | $18,000" },
+        { "label": "C", "text": "$9,000 | $11,000" },
+        { "label": "D", "text": "$0 | $18,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Stock basis is reduced by distributions before losses. The distribution is fully covered by basis and is tax-free: $20,000 − $9,000 = $11,000. The loss is then deductible only up to the remaining $11,000, and $18,000 − $11,000 = $7,000 is suspended. Treating $2,000 as tax-free applies the loss before the distribution. Allowing the full $18,000 loss with a $9,000 tax-free distribution uses $27,000 of basis when only $20,000 exists. A distribution within basis is not taxable, so $0 is wrong.",
+      "explanationJa": "株式基礎価額は、損失より先に分配で減額する。分配 $9,000 は基礎価額の範囲内なので全額非課税で、残りは $20,000−$9,000＝$11,000。損失はこの $11,000 まで控除でき、$18,000−$11,000＝$7,000 は繰り越される。非課税を $2,000 とするのは損失を先に引いた誤り。分配 $9,000 と損失 $18,000 の両方を認めると、$20,000 しかない基礎価額を $27,000 使うことになる。基礎価額内の分配は課税されないので $0 も誤り。",
+      "references": ["IRC §1366(d)(1)", "IRC §1367(a)(2)", "IRC §1368(b)", "Treas. Reg. §1.1367-1(f)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-050",
+      "topic": "S Corporations",
+      "subtopic": "Guaranteed bank loan and debt basis",
+      "stem": "Ottilie is the sole shareholder of an S corporation. Her stock basis is zero, and she has never lent money to the corporation. The corporation borrowed $60,000 from a bank, and Ottilie personally guaranteed the loan. Which of the following events would give her basis in indebtedness of the corporation?",
+      "choices": [
+        { "label": "A", "text": "The bank requires her guarantee as a condition of making the loan." },
+        { "label": "B", "text": "She pledges her vacation home to the bank as added collateral." },
+        { "label": "C", "text": "The corporation becomes unable to make its scheduled payments." },
+        { "label": "D", "text": "She pays $15,000 to the bank from her own funds as guarantor." }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A shareholder has basis only in debt that the corporation owes directly to the shareholder. Guaranteeing a corporate loan does not create basis, but a payment made as guarantor does, to the extent of the payment ($15,000). A guarantee required as a condition of the loan, a pledge of her property, and the corporation's inability to pay leave the bank as the only creditor, because she has made no economic outlay.",
+      "explanationJa": "株主が貸付基礎価額を持てるのは、法人が株主に直接負っている債務だけである。法人の借入を保証しても基礎価額は生じないが、保証人として実際に支払えば、その支払額（$15,000）だけ生じる。銀行が保証を融資の条件としたこと、別荘を担保に入れたこと、法人が返済できなくなったことだけでは、株主の実際の支出がなく、債権者は銀行のままである。",
+      "references": ["IRC §1366(d)(1)(B)", "Treas. Reg. §1.1366-2(a)(2)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-051",
+      "topic": "Partnerships",
+      "subtopic": "Outside basis with an increase in liabilities",
+      "stem": "On January 1, Leofric, a general partner, had an outside basis of $40,000, which included his $12,000 share of partnership liabilities. During the year his share of ordinary business income was $15,000, and he received a $9,000 cash distribution. On December 31, his share of partnership liabilities was $19,000. What is his outside basis on December 31?",
+      "choices": [
+        { "label": "A", "text": "$39,000" },
+        { "label": "B", "text": "$46,000" },
+        { "label": "C", "text": "$65,000" },
+        { "label": "D", "text": "$53,000" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Basis increases for the share of income and for the increase in the share of liabilities ($19,000 − $12,000 = $7,000, treated as a cash contribution) and decreases for distributions: $40,000 + $15,000 + $7,000 − $9,000 = $53,000. $39,000 subtracts the liability increase, $46,000 ignores it, and $65,000 adds the entire $19,000 even though $12,000 is already in the opening basis.",
+      "explanationJa": "基礎価額は、所得の持分と負債持分の増加（$19,000−$12,000＝$7,000、現金出資とみなす）で増え、分配で減る。$40,000＋$15,000＋$7,000−$9,000＝$53,000。$39,000 は負債の増加を減算した誤り、$46,000 は負債の増加を無視した誤り、$65,000 は期首基礎価額に $12,000 が既に含まれているのに $19,000 全額を加えた誤り。",
+      "references": ["IRC §705(a)", "IRC §752(a)", "IRC §733"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh5-052",
+      "topic": "Partnerships",
+      "subtopic": "Ordinary business income: deductible versus separately stated",
+      "stem": "Before considering the items below, a retail partnership's ordinary business income is $210,000.\nGuaranteed payment for use of capital | $24,000\nSection 179 expense | $30,000\nCash gifts to public charities | $6,000\nRepairs to the store | $11,000\nWhat ordinary business income should the partnership report on Form 1065?",
+      "choices": [
+        { "label": "A", "text": "$145,000" },
+        { "label": "B", "text": "$169,000" },
+        { "label": "C", "text": "$175,000" },
+        { "label": "D", "text": "$199,000" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The guaranteed payment and the repairs are business deductions of the partnership: $210,000 − $24,000 − $11,000 = $175,000. The §179 expense and charitable contributions are separately stated because limits apply at the partner level. $145,000 also deducts the §179 expense, $169,000 also deducts the contributions, and $199,000 fails to deduct the guaranteed payment.",
+      "explanationJa": "保証支払と修繕費はパートナーシップの事業上の控除になる。$210,000−$24,000−$11,000＝$175,000。§179費用と慈善寄附は、パートナー側で制限を判定するため別記となる。$145,000 は §179費用まで、$169,000 は寄附まで控除した誤り、$199,000 は保証支払の控除漏れ。",
+      "references": ["IRC §702(a)", "IRC §703(a)", "IRC §707(c)"],
+      "difficulty": "intermediate",
       "source": "Original - REG Practice"
     }
   ]

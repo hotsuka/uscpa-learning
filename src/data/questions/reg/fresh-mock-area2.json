@@ -2,7 +2,7 @@
   "id": "reg-fresh-mock-area2",
   "name": "初見模試 Area II",
   "topic": "初見模試 Area II",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "questions": [
     {
       "id": "reg-fresh2-001",
@@ -727,6 +727,132 @@
       "explanation": "A person admitted into an existing partnership is not personally liable for obligations incurred before admission. The contribution, however, is partnership property and may be used to satisfy them, so Imani may lose the $30,000. The contribution is therefore exposed. Personal liability, whether limited to a share or joint and several, does not extend to preadmission debts.",
       "explanationJa": "既存の組合に加入したパートナーは、加入前の債務について個人責任を負わない。ただし出資額は組合財産となって債務の弁済に充てられるため、$30,000 は失う可能性がある。よって出資額まで保護されるわけではない。按分責任も無限連帯責任も、加入前の債務には及ばない。",
       "references": ["RUPA §306(b)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh2-029",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Contribution When a Cosurety Is Bankrupt",
+      "stem": "Varga, Weil, and Xiong are cosureties, each liable for the full amount of a $90,000 loan. The debtor defaulted owing $90,000 and has no assets. Xiong's obligation was discharged in bankruptcy, and Xiong's estate paid nothing. Varga then paid the lender $90,000. How much may Varga recover from Weil?",
+      "choices": [
+        { "label": "A", "text": "$30,000" },
+        { "label": "B", "text": "$45,000" },
+        { "label": "C", "text": "$60,000" },
+        { "label": "D", "text": "$90,000" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A cosurety who pays more than its share has a right of contribution from the other cosureties. When one cosurety's obligation is discharged in bankruptcy, its share is spread over the remaining cosureties in proportion to their undertakings. Varga and Weil have equal undertakings, so each bears $90,000 ÷ 2 = $45,000. Varga recovers $45,000 from Weil. The $30,000 figure divides the loss by three and leaves Xiong's share entirely with Varga. The $60,000 figure shifts Xiong's share entirely to Weil. The $90,000 figure ignores Varga's own share.",
+      "explanationJa": "自分の負担分を超えて支払った共同保証人は、他の共同保証人に求償(contribution)できる。共同保証人の1人が破産で免責された場合、その負担分は残りの共同保証人が保証額の割合で引き受ける。Varga と Weil の保証額は同じなので、負担は各 $90,000 ÷ 2 = $45,000 となり、Varga は Weil に $45,000 を求償できる。$30,000 は3人で割って Xiong の分を Varga だけに負わせた額、$60,000 は Xiong の分を Weil だけに負わせた額、$90,000 は Varga 自身の負担分を無視した額である。",
+      "references": ["Restatement (Third) of Suretyship and Guaranty §55, §57"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh2-030",
+      "topic": "Contracts",
+      "subtopic": "Owner's Expectation Damages",
+      "stem": "Under common law, Pavlos agreed to pay a contractor $70,000 to remodel an office. After Pavlos had paid $20,000, the contractor unjustifiably quit. Pavlos promptly paid another contractor a reasonable $62,000 to finish the same work. There were no other losses. What are Pavlos's expectation damages?",
+      "choices": [
+        { "label": "A", "text": "$12,000" },
+        { "label": "B", "text": "$20,000" },
+        { "label": "C", "text": "$32,000" },
+        { "label": "D", "text": "$62,000" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Expectation damages put the injured party where full performance would have. Pavlos paid $62,000 to finish the work but avoided paying the $50,000 balance of the original price ($70,000 - $20,000). Damages are $62,000 - $50,000 = $12,000. As a check, total payments of $82,000 exceed the $70,000 contract price by $12,000. The $20,000 figure only returns the payment already made. The $32,000 figure adds that payment to the correct loss, which counts it twice. The $62,000 figure ignores the balance Pavlos no longer owes.",
+      "explanationJa": "期待利益の賠償は、契約どおり履行されていた場合と同じ状態に置くためのもの。Pavlos は完成のために $62,000 を支払ったが、当初契約の残金 $50,000($70,000 - $20,000)の支払いを免れた。損害は $62,000 - $50,000 = $12,000。検算すると、支払総額 $82,000 は契約価格 $70,000 を $12,000 上回る。$20,000 は既払額を取り戻すだけの額、$32,000 は正しい損害に既払額を足した二重計上、$62,000 は支払いを免れた残金を差し引いていない額である。",
+      "references": ["Restatement (Second) of Contracts §347"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh2-031",
+      "topic": "Contracts",
+      "subtopic": "Risk of Loss Under F.O.B. Destination",
+      "stem": "Under a UCC contract, a merchant in Denver sold conforming ovens to a restaurant \"F.O.B. buyer's restaurant, Tulsa.\" The buyer paid in advance. The seller delivered the ovens to a carrier, and a flood destroyed them on the way to Tulsa. The contract said nothing else about risk. Who bears the risk of loss?",
+      "choices": [
+        { "label": "A", "text": "The buyer, because the ovens were delivered to the carrier" },
+        { "label": "B", "text": "The buyer, because the price had been fully paid" },
+        { "label": "C", "text": "The carrier, because title passed to it during shipment" },
+        { "label": "D", "text": "The seller, because the ovens were not tendered in Tulsa" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "\"F.O.B.\" followed by the buyer's location creates a destination contract. Risk passes to the buyer only when conforming goods are duly tendered at that destination. The ovens never reached Tulsa, so the risk stayed with the seller. Risk passes on delivery to the carrier only in a shipment contract, such as F.O.B. the seller's city. Advance payment does not shift the risk, and a carrier does not take title to goods it transports.",
+      "explanationJa": "F.O.B. の後に買主の所在地が書かれていれば、仕向地契約(destination contract)となる。危険負担は、契約に適合する商品が仕向地で適切に提供(tender)された時に買主へ移る。オーブンは Tulsa に届いていないので、危険は売主に残ったままである。運送人への引渡しで危険が移るのは、F.O.B. 売主の所在地のような積地契約(shipment contract)の場合である。前払いをしても危険は移らず、運送人が商品の所有権を得ることもない。",
+      "references": ["UCC §2-319(1)(b)", "UCC §2-509(1)(b)"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh2-032",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "Preferential Transfer to a General Creditor",
+      "stem": "Brisk Corp., a wholesaler, filed a Chapter 7 petition on June 30. It had been insolvent all year, and general unsecured creditors will receive 10% of their claims. Brisk made four $40,000 payments, each to a different unrelated party. Which payment may the trustee most likely avoid as a preference?",
+      "choices": [
+        { "label": "A", "text": "January 10, to a supplier on an overdue unsecured account" },
+        { "label": "B", "text": "May 20, to an unsecured lender on a long-overdue loan after a threat of suit" },
+        { "label": "C", "text": "June 1, to a dealer in exchange for equipment delivered that day" },
+        { "label": "D", "text": "June 5, to a bank on a loan fully secured by a perfected lien on equipment" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A preference is a transfer to a creditor on an antecedent debt, made while the debtor was insolvent and, for a noninsider, within 90 days before filing, that gives the creditor more than it would get in a Chapter 7 liquidation. The May 20 payment meets each element, and a late payment made under threat of suit is not an ordinary course payment. The January 10 payment falls outside the 90 days. The June 1 payment was a contemporaneous exchange for new value, not payment of an old debt. The fully secured bank would have been paid in full in a liquidation, so its payment did not improve its position.",
+      "explanationJa": "偏頗行為(preference)は、支払不能の間に既存の債務について行われた譲渡で、内部者以外なら申立前90日以内に行われ、Chapter 7 の清算で受け取る額より多くを債権者に与えるものをいう。5月20日の支払いはすべての要件を満たし、訴訟の警告を受けた後の大幅に遅れた返済なので、通常の業務過程での支払いにも当たらない。1月10日の支払いは90日より前である。6月1日の支払いは同時に新たな価値を受け取る取引で、既存債務の返済ではない。全額担保された銀行は清算でも全額回収できたので、支払いで有利になっていない。",
+      "references": ["11 U.S.C. §547(b)", "11 U.S.C. §547(c)(1)", "11 U.S.C. §547(c)(2)"],
+      "difficulty": "advanced",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh2-033",
+      "topic": "Agency",
+      "subtopic": "Apparent Authority Despite a Secret Limit",
+      "stem": "Drover Supply hired Kemi as store manager and told her not to place any order over $5,000. Managers of similar stores usually have no such limit. Kemi ordered $9,000 of ordinary stock in Drover's name from Tolland, who knew she was the manager but did not know of the limit. Why is Drover bound?",
+      "choices": [
+        { "label": "A", "text": "Kemi had implied actual authority from her position." },
+        { "label": "B", "text": "Kemi had express actual authority to order stock." },
+        { "label": "C", "text": "Kemi had apparent authority from her position." },
+        { "label": "D", "text": "Drover ratified the order when Kemi signed it." }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Apparent authority exists when the principal's conduct leads a third party to reasonably believe that the agent has authority. By making Kemi store manager, Drover led Tolland to believe she could place ordinary stock orders, and Tolland did not know of the limit. Kemi had no actual authority, express or implied, because Drover told her not to place an order of this size, and implied authority cannot contradict an express instruction. Ratification requires the principal's approval after the act, not the agent's signature.",
+      "explanationJa": "表見代理(apparent authority)は、本人の行為によって、代理人に権限があると第三者が合理的に信じた場合に成立する。Drover は Kemi を店長に就けることで、通常の仕入れを発注できると Tolland に信じさせ、Tolland は制限を知らなかった。Drover はこの規模の発注を禁じていたので、明示・黙示を問わず実際の代理権はない。黙示の権限は、明示の指示に反しては成立しない。追認(ratification)には行為後の本人の承認が必要で、代理人の署名では足りない。",
+      "references": ["Restatement (Third) of Agency §2.01", "Restatement (Third) of Agency §2.03"],
+      "difficulty": "basic",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh2-034",
+      "topic": "Debtor-Creditor Relationships",
+      "subtopic": "PMSI in Equipment: 20-Day Rule",
+      "stem": "Elm Bank holds a security interest, perfected by filing last year, in all present and after-acquired equipment of Tovar Printing. On June 1, Kessel Co. sold and delivered a printing press to Tovar on credit under a signed agreement keeping a security interest in the press. Kessel filed a proper financing statement on June 15 and never notified Elm. Who has priority in the press?",
+      "choices": [
+        { "label": "A", "text": "Elm, because it filed its financing statement first" },
+        { "label": "B", "text": "Elm, because Kessel did not notify it of the sale" },
+        { "label": "C", "text": "Kessel, because its interest was perfected automatically on June 1" },
+        { "label": "D", "text": "Kessel, because it filed within 20 days after delivery" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Kessel sold the press on credit and kept a security interest in it, so it holds a purchase money security interest (PMSI). A PMSI in equipment has priority over a conflicting earlier interest if it is perfected when the debtor receives possession or within 20 days afterward. Kessel filed 14 days after delivery. The general first-to-file-or-perfect rule yields to this PMSI rule. Notice to the earlier secured party is required for a PMSI in inventory, not equipment. Automatic perfection on attachment applies to a PMSI in consumer goods, so Kessel had to file.",
+      "explanationJa": "Kessel は印刷機を掛けで売り、その印刷機に担保権を留保したので、購入代金担保権(PMSI)を持つ。設備に対する PMSI は、債務者が占有を得た時またはその後20日以内に perfect すれば、先に成立していた担保権に優先する。Kessel は引渡しの14日後に登録している。先に登録または perfect した者が優先する一般原則より、この PMSI の特則が優先する。先順位の担保権者への通知が必要なのは在庫の PMSI であり、設備では不要。自動的に perfect するのは消費者用品の PMSI なので、Kessel には登録が必要だった。",
+      "references": ["UCC §9-324(a)", "UCC §9-322(a)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh2-035",
+      "topic": "Federal Laws & Regulations",
+      "subtopic": "Employer and Employee Payroll Taxes",
+      "stem": "For the current year, an employee's wages are $60,000, all below the Social Security wage base. Which tax must the employer withhold from the employee's wages and also match with an equal amount of its own?",
+      "choices": [
+        { "label": "A", "text": "Federal income tax" },
+        { "label": "B", "text": "Federal unemployment tax" },
+        { "label": "C", "text": "Social Security tax" },
+        { "label": "D", "text": "Additional Medicare tax" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "FICA consists of Social Security tax and Medicare tax. The employer withholds the employee's share of Social Security tax (6.2%) and pays an equal 6.2% itself. Federal income tax is withheld but not matched. Federal unemployment tax is paid only by the employer and is not withheld. The additional Medicare tax has no employer match, and withholding for it starts only when wages exceed $200,000.",
+      "explanationJa": "FICA は社会保障税(Social Security tax)とメディケア税からなる。雇用主は従業員負担分の社会保障税6.2%を源泉徴収し、同じ6.2%を自らも負担する。連邦所得税は源泉徴収するが、雇用主の同額負担はない。連邦失業税(FUTA)は雇用主だけが負担し、賃金から差し引かない。追加メディケア税には雇用主負担がなく、源泉徴収も賃金が $200,000 を超えてから始まる。",
+      "references": ["IRC §3101", "IRC §3102", "IRC §3111", "IRC §3301"],
       "difficulty": "basic",
       "source": "Original - REG Practice"
     }
