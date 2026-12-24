@@ -72,7 +72,7 @@ export const MOCK_EXAM_AREA_QUOTA = {
 } satisfies Record<MockExamSubject, AreaQuota>;
 
 // 配分の候補。REGは A と B を足すと72問の配分（11/14/7/19/21）になる。
-// 初見模試（144問＝72問配分の2回分）を A・B 交互に組めば4回分を余りなく使い切れる
+// 初見模試（180問＝72問配分の2.5回分）を A・B 交互に組めば5回分を余りなく使い切れる
 export const MOCK_EXAM_AREA_QUOTAS: Record<MockExamSubject, AreaQuota[]> = {
   FAR: [MOCK_EXAM_AREA_QUOTA.FAR],
   BAR: [MOCK_EXAM_AREA_QUOTA.BAR],

@@ -2,7 +2,7 @@
   "id": "reg-fresh-mock-area3",
   "name": "初見模試 Area III",
   "topic": "初見模試 Area III",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "questions": [
     {
       "id": "reg-fresh3-001",
@@ -293,6 +293,60 @@
       "explanationJa": "§179 控除は能動的な事業からの課税所得が上限なので、2026年は $210,000。超過額 $260,000 − $210,000 = $50,000 は無期限に繰り越す。$260,000 全額の控除は §179 で損失を作ることになり認められない。超過額は消滅せず、売却もないためキャピタルロスにもならない。",
       "references": ["IRC §179(b)(3)"],
       "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh3-015",
+      "topic": "Basis of Assets",
+      "subtopic": "Gift of Loss Property Sold at a Gain",
+      "stem": "In 2023, Mireille bought stock for $58,000. In March 2026, when the stock was worth $50,000, she gave it to her son, Bastien. No gift tax was paid. In July 2026, Bastien sold the stock for $63,000. What gain does Bastien recognize?",
+      "choices": [
+        { "label": "A", "text": "$13,000 short-term capital gain" },
+        { "label": "B", "text": "$13,000 long-term capital gain" },
+        { "label": "C", "text": "$5,000 short-term capital gain" },
+        { "label": "D", "text": "$5,000 long-term capital gain" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "When the value at the gift date is below the donor's basis, the donee uses the donor's basis to measure gain and the lower gift-date value to measure loss. The $63,000 price exceeds the donor's basis, so gain is $63,000 - $58,000 = $5,000. Because Bastien's basis is determined by reference to Mireille's basis, her holding period since 2023 is added to his, and the gain is long-term. The $13,000 figure uses the $50,000 gift-date value, which applies only to measure loss. Short-term treatment would ignore the donor's holding period.",
+      "explanationJa": "贈与時の時価が贈与者の基礎価額より低い場合、受贈者は、利益の計算には贈与者の基礎価額を、損失の計算には低い方の贈与時の時価を使う。売価 $63,000 は贈与者の基礎価額を上回るので、利益は $63,000 - $58,000 = $5,000。Bastien の基礎価額は Mireille の基礎価額を引き継ぐため、2023年からの保有期間も通算され、長期となる。$13,000 は損失の計算にだけ使う贈与時の時価 $50,000 を用いた額である。短期とするのは、贈与者の保有期間を無視した誤りである。",
+      "references": ["IRC §1015(a)", "Treas. Reg. §1.1015-1(a)", "IRC §1223(2)"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh3-016",
+      "topic": "Cost Recovery",
+      "subtopic": "First-Year Depreciation of an Apartment Building",
+      "stem": "In May 2026, Quillan bought an apartment building for $650,000, of which $130,000 was properly allocated to land, and immediately rented all units to tenants as their homes. The first-year MACRS rates for real property placed in service in the fifth month are:\n\nProperty | Rate\nResidential rental | 2.273%\nNonresidential real | 1.605%\n\nRounded to the nearest dollar, what is the 2026 depreciation?",
+      "choices": [
+        { "label": "A", "text": "$8,346" },
+        { "label": "B", "text": "$11,820" },
+        { "label": "C", "text": "$14,775" },
+        { "label": "D", "text": "$18,909" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Land is not depreciable, so the depreciable basis is $650,000 - $130,000 = $520,000. An apartment building rented as homes is residential rental property, so depreciation is $520,000 × 2.273% = $11,820. The rate already reflects the 27.5-year life and the mid-month convention. The $8,346 figure uses the nonresidential rate. The $14,775 figure depreciates the land as well. The $18,909 figure takes a full year ($520,000 ÷ 27.5) and ignores the mid-month convention.",
+      "explanationJa": "土地は減価償却できないので、償却対象額は $650,000 - $130,000 = $520,000。住居として貸すアパートは居住用賃貸不動産に当たり、減価償却費は $520,000 × 2.273% = $11,820 となる。この率には27.5年の償却期間と月央基準(mid-month convention)が織り込まれている。$8,346 は非居住用の率を使った額、$14,775 は土地も償却した額、$18,909 は月央基準を無視して1年分($520,000 ÷ 27.5)を計上した額である。",
+      "references": ["IRC §168(c)", "IRC §168(d)(2)", "IRS Publication 946, Tables A-6 and A-7a"],
+      "difficulty": "intermediate",
+      "source": "Original - REG Practice"
+    },
+    {
+      "id": "reg-fresh3-017",
+      "topic": "Cost Recovery",
+      "subtopic": "Used Equipment: Section 179 and Bonus Eligibility",
+      "stem": "In February 2026, Tarrant Machining, a profitable corporation, contracted to buy a used 7-year milling machine from an unrelated dealer for $85,000 cash. It placed the machine in service in its business that month. Tarrant had never used the machine before and is well within all Section 179 limits. For which deductions is the machine eligible?\n\nSection 179 | Bonus depreciation",
+      "choices": [
+        { "label": "A", "text": "Yes | Yes" },
+        { "label": "B", "text": "Yes | No" },
+        { "label": "C", "text": "No | Yes" },
+        { "label": "D", "text": "No | No" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Section 179 covers tangible personal property acquired by purchase for use in an active trade or business, and the property may be new or used. Bonus depreciation covers MACRS property with a recovery period of 20 years or less. Used property qualifies if the taxpayer had not used it before and bought it from an unrelated party. The machine meets both sets of rules, and it was acquired after January 19, 2025, so the bonus rate is 100%. Denying either deduction because the machine is used is the common error.",
+      "explanationJa": "§179 は、事業で使うために購入(purchase)した有形動産を対象とし、新品か中古かを問わない。ボーナス償却は、償却期間が20年以下の MACRS 資産を対象とし、中古でも、納税者が過去に使用したことがなく、関連者以外から購入したものなら認められる。この機械は両方の要件を満たし、2025年1月19日より後に取得しているので、ボーナス償却率は100%となる。中古であることを理由にどちらかを否定するのが典型的な誤りである。",
+      "references": ["IRC §179(d)(1)", "IRC §168(k)(2)(E)(ii)", "IRC §168(k)(6)"],
+      "difficulty": "basic",
       "source": "Original - REG Practice"
     }
   ]
